@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Cadastrar sessão | Atlas de Estudos{% endblock %}
+{% block content %}
+<h1>Cadastrar sessão de estudo</h1>
+{% if error %}<p role="alert">{{ error }}</p>{% endif %}
+<form method="post">
+  <label>Matéria <input name="materia" required maxlength="120" value="{{ materia }}"></label>
+  <label>Tópico <input name="topico" required maxlength="160" value="{{ topico }}"></label>
+  <label>Minutos <input name="minutos" type="number" min="1" max="1440" required value="{{ minutos }}"></label>
+  <button>Salvar sessão</button>
+</form>
+{% endblock %}

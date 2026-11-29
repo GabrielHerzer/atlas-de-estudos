@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Sessões de estudo | Atlas de Estudos{% endblock %}
+{% block content %}
+<h1>Sessões de estudo</h1>
+{% if registros %}
+<table>
+  <thead><tr><th scope="col">ID</th><th scope="col">Matéria</th><th scope="col">Tópico</th><th scope="col">Minutos</th></tr></thead>
+  <tbody>
+    {% for id, materia, topico, minutos in registros %}
+      <tr><td>{{ id }}</td><td>{{ materia }}</td><td>{{ topico }}</td><td>{{ minutos }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>Nenhuma sessão cadastrada. <a href="{{ url_for('cadastro_estudo') }}">Cadastrar a primeira sessão</a></p>
+{% endif %}
+{% endblock %}

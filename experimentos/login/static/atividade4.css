@@ -1,0 +1,18 @@
+:root {
+  color-scheme: light;
+  font: 100%/1.5 system-ui, sans-serif;
+  color: #173126;
+  background: #f7f8f3;
+}
+
+body { max-width: 48rem; margin: 2rem auto; padding: 0 1rem; }
+nav { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; }
+a { color: #246047; }
+main { margin-block: 2rem; }
+form { display: grid; gap: 0.75rem; max-width: 28rem; }
+label { display: grid; gap: 0.25rem; }
+input, button { font: inherit; padding: 0.5rem; border: 1px solid #668073; border-radius: 0.25rem; }
+button { justify-self: start; color: white; background: #246047; cursor: pointer; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 0.5rem; border-bottom: 1px solid #c4d2c9; overflow-wrap: anywhere; }
+footer { border-top: 1px solid #c4d2c9; padding-block: 1rem; }

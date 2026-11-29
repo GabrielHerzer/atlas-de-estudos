@@ -4,6 +4,8 @@
 
 Veja o [guia de contribuição](CONTRIBUTING.md) para criar branches, escrever commits e abrir pull requests.
 
+Para executar a Atividade 4 com Flask, PostgreSQL e Docker na EC2, siga o [roteiro da Atividade 4](experimentos/login/README.md).
+
 Abra **index.html** no navegador para usar o Atlas. Todos os arquivos desta pasta precisam ficar juntos, incluindo a pasta **dados**. O funcionamento é offline, com acesso à internet necessário para abrir as fontes e provas externas.
 
 ## Onde editar

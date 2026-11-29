@@ -148,6 +148,28 @@ class LoginTest(unittest.TestCase):
         self.start_server()
         self.assertIn("Tópico 5", self.request("/listar"))
 
+    def test_reenvio_nao_sobrescreve_progresso_recente(self):
+        self.request("/cadastro", email=self.email, password=self.password)
+        campo = '["items","topico","stars"]'
+        headers = {
+            "Origin": self.url,
+            "Content-Type": "application/json",
+            "X-Atlas-Account": hashlib.sha256(self.email.encode()).hexdigest(),
+            "X-Atlas-Sync-Version": "2",
+        }
+
+        def enviar(identificador, estrelas):
+            payload = {campo: {"id": identificador, "value": estrelas}}
+            req = urllib.request.Request(
+                self.url + "/progresso", json.dumps(payload).encode(), headers=headers
+            )
+            with self.client.open(req, timeout=10) as response:
+                return json.load(response)
+
+        self.assertEqual(enviar("a" * 32, 3), {campo: 3})
+        self.assertEqual(enviar("b" * 32, 5), {campo: 5})
+        self.assertEqual(enviar("a" * 32, 3), {campo: 5})
+
 
 if __name__ == "__main__":
     unittest.main()

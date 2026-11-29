@@ -30,6 +30,8 @@ sudo docker compose --env-file .env -f experimentos/login/compose.yaml exec db s
 
 Os registros de demonstração são públicos na listagem. Reserve os formulários de login para contas de teste enquanto a aplicação estiver acessível em HTTP. O cadastro de sessões fica em `/sessoes/cadastro`. O cadastro de contas continua em `/cadastro`.
 
+Os anexos são locais ao navegador. Anexos gravados antes da separação por conta permanecem disponíveis no modo visitante desse navegador.
+
 Para a entrega, reúna os links da raiz, de `/listar` e da branch do GitHub, além do print do SELECT. Na montagem em uma EC2, o print do Security Group e a saída do Compose evidenciam que apenas a porta da aplicação é pública e o banco está na rede interna. Mantenha a EC2 disponível para a correção.
 
 ## Rodar os testes

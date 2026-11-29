@@ -47,6 +47,11 @@ def initialize(db):
             minutos INTEGER NOT NULL CHECK (minutos BETWEEN 1 AND 1440)
         );
         CREATE TABLE IF NOT EXISTS progress(email TEXT, field TEXT, value TEXT, PRIMARY KEY(email,field));
+        CREATE TABLE IF NOT EXISTS progress_operations (
+            email TEXT NOT NULL,
+            operation_id CHAR(32) NOT NULL,
+            PRIMARY KEY (email, operation_id)
+        );
         CREATE TABLE IF NOT EXISTS users(email TEXT PRIMARY KEY, salt BYTEA, password BYTEA);
         CREATE TABLE IF NOT EXISTS sessions(token BYTEA PRIMARY KEY, email TEXT, expires BIGINT);
         CREATE TABLE IF NOT EXISTS resets(email TEXT PRIMARY KEY, digest BYTEA, expires BIGINT, tries INTEGER);
@@ -229,17 +234,37 @@ def account():
 
 @app.post("/progresso")
 def progress():
+    versioned = request.headers.get("X-Atlas-Sync-Version") == "2"
     try:
         patch = json.loads(request.get_data())
         if not isinstance(patch, dict) or any(len(key) > 1024 for key in patch):
             abort(400)
+        for key, edit in patch.items():
+            field = json.loads(key)
+            if (not isinstance(field, list) or len(field) != 3
+                    or not all(isinstance(part, str) and "\x00" not in part for part in field)
+                    or field[0] not in {"items", "calendarPlans", "calendarDone", "studyHistory"}):
+                abort(400)
+            if versioned and (
+                not isinstance(edit, dict) or "value" not in edit
+                or not isinstance(edit.get("id"), str) or not re.fullmatch(r"[0-9a-f]{32}", edit["id"])
+            ):
+                abort(400)
     except (ValueError, RecursionError):
         abort(400)
     with connect() as db:
         _, email = session(db)
         if not email or request.headers.get("X-Atlas-Account") != token_hash(email).hex():
             abort(401)
-        for key, value in sorted(patch.items()):
+        for key, edit in sorted(patch.items()):
+            if versioned:
+                operation = db.execute("""
+                    INSERT INTO progress_operations (email, operation_id) VALUES (%s,%s)
+                    ON CONFLICT DO NOTHING RETURNING operation_id
+                """, (email, edit["id"])).fetchone()
+                if operation is None:
+                    continue
+            value = edit["value"] if versioned else edit
             if value is None:
                 db.execute("DELETE FROM progress WHERE email=%s AND field=%s", (email, key))
             else:

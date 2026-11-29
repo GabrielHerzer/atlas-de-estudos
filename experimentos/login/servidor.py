@@ -3,32 +3,49 @@ import hashlib
 import hmac
 import html
 import json
-import mimetypes
 import os
 import re
 import secrets
 import smtplib
-import psycopg
 import ssl
 import time
 from concurrent.futures import ThreadPoolExecutor
 from email.message import EmailMessage
-from http.cookies import CookieError, SimpleCookie
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import parse_qs, urlsplit
+
+import psycopg
+from dotenv import load_dotenv
+from flask import Flask, abort, jsonify, redirect, render_template, request, send_from_directory, url_for
 
 ROOT = Path(__file__).resolve().parents[2]
+load_dotenv(ROOT / ".env")
 DATA = Path(os.getenv("ATLAS_DATA", Path.home() / ".atlas-login"))
-PORT = int(os.getenv("ATLAS_PORT", "8080"))
-ORIGIN = os.getenv("ATLAS_ORIGIN", f"http://127.0.0.1:{PORT}").rstrip("/")
+PORT = int(os.getenv("ATLAS_PORT", "5000"))
+ORIGIN = os.getenv("ATLAS_ORIGIN", "").rstrip("/")
 MAIL = ThreadPoolExecutor(max_workers=2)
 YEAR = 365 * 86400
 ASSETS = {"/estilos.css", "/aplicativo.js", "/simbolo.svg", "/dados/conteudos.js", "/dados/vestibulares.js"}
 
 
+app = Flask(__name__)
+app.config.update(MAX_CONTENT_LENGTH=8_000_000, MAX_FORM_MEMORY_SIZE=4096)
+
+
+def connect():
+    mapping = {"host": "DB_HOST", "port": "DB_PORT", "dbname": "DB_NAME",
+               "user": "DB_USER", "password": "DB_PASSWORD"}
+    options = {key: os.environ[var] for key, var in mapping.items() if os.getenv(var)}
+    return psycopg.connect(connect_timeout=5, **options)
+
+
 def initialize(db):
     db.execute("""
+        CREATE TABLE IF NOT EXISTS sessoes_estudo (
+            id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+            materia VARCHAR(120) NOT NULL,
+            topico VARCHAR(160) NOT NULL,
+            minutos INTEGER NOT NULL CHECK (minutos BETWEEN 1 AND 1440)
+        );
         CREATE TABLE IF NOT EXISTS progress(email TEXT, field TEXT, value TEXT, PRIMARY KEY(email,field));
         CREATE TABLE IF NOT EXISTS users(email TEXT PRIMARY KEY, salt BYTEA, password BYTEA);
         CREATE TABLE IF NOT EXISTS sessions(token BYTEA PRIMARY KEY, email TEXT, expires BIGINT);
@@ -105,170 +122,220 @@ PAGES = {
 TEMPLATE = Path(__file__).with_name("conta.html").read_text(encoding="utf-8")
 
 
-class Atlas(BaseHTTPRequestHandler):
-    timeout = 15
+@app.cli.command("init-db")
+def init_db():
+    DATA.mkdir(parents=True, exist_ok=True)
+    with connect() as db:
+        initialize(db)
 
-    def reply(self, body="", status=200, mime="text/html; charset=utf-8", headers=()):
-        data = body.encode() if isinstance(body, str) else body
-        self.send_response(status)
-        for name, value in headers:
-            self.send_header(name, value)
-        self.send_header("Content-Type", mime)
-        self.send_header("Cache-Control", "no-store")
-        self.send_header("X-Content-Type-Options", "nosniff")
-        self.send_header("Content-Length", str(len(data)))
-        self.end_headers()
-        self.wfile.write(data)
 
-    def redirect(self, path, cookie=None):
-        headers = [("Location", path)]
-        if cookie:
-            headers.append(("Set-Cookie", cookie))
-        self.reply(status=303, headers=headers)
+@app.before_request
+def check_origin():
+    if request.method == "POST":
+        public_origin = ORIGIN or request.host_url.rstrip("/")
+        if request.headers.get("Origin") != public_origin:
+            abort(403, description="Origem incorreta")
 
-    def cookie(self, value, age):
-        secure = "; Secure" if ORIGIN.startswith("https://") else ""
-        return f"atlas_session={value}; Path=/; HttpOnly; SameSite=Lax; Max-Age={age}{secure}"
 
-    def session(self, db):
-        jar = SimpleCookie()
-        try:
-            jar.load(self.headers.get("Cookie", ""))
-        except CookieError:
-            pass
-        token = jar["atlas_session"].value if "atlas_session" in jar else ""
-        digest = token_hash(token)
-        row = db.execute("SELECT email FROM sessions WHERE token=%s AND expires>%s", (digest,time.time())).fetchone()
-        return digest, row[0] if row else None
+@app.after_request
+def response_headers(response):
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    if request.endpoint not in {"static", "atlas_asset"}:
+        response.headers["Cache-Control"] = "no-store"
+    return response
 
-    def page(self, path, notice="", email=None):
-        if path == "/conta" and email:
-            title, fields, button, links = "Minha conta", "", "Sair", ""
-            path = "/sair"
-            notice = f"Você entrou como {email}."
-        else:
-            title, fields, button, links = PAGES[path]
-        body = TEMPLATE.replace("{title}", title).replace("{action}", path).replace("{fields}", fields)
-        self.reply(body.replace("{button}", button).replace("{links}", links).replace("{notice}", html.escape(notice)))
 
-    def do_GET(self):
-        path = urlsplit(self.path).path
-        if path == "/conta-sync.js":
-            return self.reply(Path(__file__).with_name("conta-sync.js").read_bytes(), mime="text/javascript")
-        if path in ASSETS:
-            mime = "text/javascript" if path.endswith(".js") else mimetypes.guess_type(path)[0]
-            return self.reply((ROOT / path[1:]).read_bytes(), mime=mime)
-        if path not in {"/", "/index.html", *PAGES}:
-            return self.send_error(404)
-        with psycopg.connect() as db:
-            _, email = self.session(db)
-        if path in PAGES:
-            return self.page(path, email=email)
-        body = (ROOT / "index.html").read_text(encoding="utf-8")
-        button = 'id="sidebar-login" type="button">Login'
-        label = "Minha conta" if email else "Login"
-        if email:
-            account = token_hash(email).hex()
-            body = body.replace('<script src="aplicativo.js">', f'<script src="/conta-sync.js" data-account="{account}"></script><script src="aplicativo.js">')
-        self.reply(body.replace(button, f'id="sidebar-login" data-conta="/conta" type="button">{label}'))
+def account_redirect(value, age):
+    response = redirect("/", code=303)
+    response.set_cookie("atlas_session", value, max_age=age, httponly=True,
+                        samesite="Lax", secure=ORIGIN.startswith("https://") or request.is_secure)
+    return response
 
-    def do_POST(self):
-        if self.headers.get("Origin") != ORIGIN:
-            return self.send_error(403, "Origem incorreta")
-        if self.path == "/progresso":
-            return self.progress()
-        if self.path not in {*PAGES, "/sair"}:
-            return self.send_error(404)
-        try:
-            size = int(self.headers.get("Content-Length", "0"))
-            if not 0 <= size <= 4096:
-                return self.send_error(413)
-            form = parse_qs(self.rfile.read(size).decode(), max_num_fields=5)
-        except (ValueError, UnicodeError):
-            return self.send_error(400)
-        with psycopg.connect() as db:
-            self.submit(db, form)
 
-    def progress(self):
-        try:
-            size = int(self.headers.get("Content-Length", "0"))
-            if not 0 < size <= 8_000_000:
-                return self.send_error(413)
-            patch = json.loads(self.rfile.read(size))
-            if not isinstance(patch, dict) or any(len(k) > 1024 for k in patch):
-                return self.send_error(400)
-        except (ValueError, RecursionError):
-            return self.send_error(400)
-        with psycopg.connect() as db:
-            _, email = self.session(db)
-            if not email or self.headers.get("X-Atlas-Account") != token_hash(email).hex():
-                return self.send_error(401)
-            for key, value in sorted(patch.items()):
-                if value is None:
-                    db.execute("DELETE FROM progress WHERE email=%s AND field=%s", (email,key))
-                else:
-                    db.execute("INSERT INTO progress VALUES(%s,%s,%s) ON CONFLICT(email,field) DO UPDATE SET value=EXCLUDED.value", (email,key,json.dumps(value)))
-            rows = db.execute("SELECT field,value FROM progress WHERE email=%s", (email,))
-            state = {k: json.loads(v) for k,v in rows}
+def session(db):
+    token = request.cookies.get("atlas_session", "")
+    digest = token_hash(token)
+    if not token:
+        return digest, None
+    row = db.execute(
+        "SELECT email FROM sessions WHERE token=%s AND expires>%s", (digest, int(time.time()))
+    ).fetchone()
+    return digest, row[0] if row else None
+
+
+def page(path, notice="", email=None):
+    if path == "/conta" and email:
+        title, fields, button, links = "Minha conta", "", "Sair", ""
+        path = "/sair"
+        notice = f"Você entrou como {email}."
+    else:
+        title, fields, button, links = PAGES[path]
+    body = TEMPLATE.replace("{title}", title).replace("{action}", path).replace("{fields}", fields)
+    return body.replace("{button}", button).replace("{links}", links).replace("{notice}", html.escape(notice))
+
+
+@app.get("/health")
+def health():
+    with connect() as db:
+        db.execute("SELECT 1 FROM sessoes_estudo LIMIT 1")
+    return jsonify(status="ok")
+
+
+@app.get("/")
+@app.get("/index.html")
+def index():
+    email = None
+    if request.cookies.get("atlas_session"):
+        with connect() as db:
+            _, email = session(db)
+    body = (ROOT / "index.html").read_text(encoding="utf-8")
+    body = body.replace('id="sidebar-login" type="button">Login',
+                        'id="sidebar-login" data-conta="/conta" type="button">'
+                        + ("Minha conta" if email else "Login"))
+    body = body.replace('<div class="sidebar-account">',
+                        '<div class="sidebar-account"><a href="/listar">Sessões de estudo</a>', 1)
+    if email:
+        script = f'<script src="/conta-sync.js" data-account="{token_hash(email).hex()}"></script>'
+        body = body.replace('<script src="aplicativo.js">', script + '<script src="aplicativo.js">')
+    return body
+
+
+@app.get("/conta-sync.js")
+def account_sync_script():
+    return send_from_directory(Path(__file__).parent, "conta-sync.js")
+
+
+@app.get("/<path:filename>")
+def atlas_asset(filename):
+    if "/" + filename not in ASSETS:
+        abort(404)
+    return send_from_directory(ROOT, filename)
+
+
+@app.route("/conta", methods=["GET", "POST"])
+@app.route("/cadastro", methods=["GET", "POST"])
+@app.route("/recuperar", methods=["GET", "POST"])
+@app.route("/redefinir", methods=["GET", "POST"])
+@app.post("/sair")
+def account():
+    if request.content_length and request.content_length > 4096:
+        abort(413)
+    with connect() as db:
+        if request.method == "POST":
+            return submit(db, request.form)
+        _, email = session(db)
+        return page(request.path, email=email)
+
+
+@app.post("/progresso")
+def progress():
+    try:
+        patch = json.loads(request.get_data())
+        if not isinstance(patch, dict) or any(len(key) > 1024 for key in patch):
+            abort(400)
+    except (ValueError, RecursionError):
+        abort(400)
+    with connect() as db:
+        _, email = session(db)
+        if not email or request.headers.get("X-Atlas-Account") != token_hash(email).hex():
+            abort(401)
+        for key, value in sorted(patch.items()):
+            if value is None:
+                db.execute("DELETE FROM progress WHERE email=%s AND field=%s", (email, key))
+            else:
+                db.execute("""
+                    INSERT INTO progress VALUES (%s,%s,%s)
+                    ON CONFLICT (email,field) DO UPDATE SET value=EXCLUDED.value
+                """, (email, key, json.dumps(value)))
+        rows = db.execute("SELECT field,value FROM progress WHERE email=%s", (email,))
+        return jsonify({key: json.loads(value) for key, value in rows})
+
+
+@app.route("/sessoes/cadastro", methods=["GET", "POST"])
+def cadastro_estudo():
+    if request.method == "GET":
+        return render_template("cadastro.html")
+    materia = request.form.get("materia", "").strip()
+    topico = request.form.get("topico", "").strip()
+    minutos = request.form.get("minutos", type=int)
+    if (not 1 <= len(materia) <= 120 or not 1 <= len(topico) <= 160
+            or "\x00" in materia + topico or minutos is None or not 1 <= minutos <= 1440):
+        return render_template(
+            "cadastro.html", materia=materia, topico=topico, minutos=request.form.get("minutos", ""),
+            error="Informe a matéria, o tópico e uma duração entre 1 e 1440 minutos.",
+        ), 400
+    with connect() as db:
+        db.execute(
+            "INSERT INTO sessoes_estudo (materia, topico, minutos) VALUES (%s, %s, %s)",
+            (materia, topico, minutos),
+        )
+    return redirect(url_for("listar_estudos"), code=303)
+
+
+@app.get("/listar")
+def listar_estudos():
+    with connect() as db:
+        registros = db.execute(
+            "SELECT id, materia, topico, minutos FROM sessoes_estudo ORDER BY id"
+        ).fetchall()
+    return render_template("listar.html", registros=registros)
+
+
+def submit(db, form):
+    path = request.path
+    digest, _ = session(db)
+    if path == "/sair":
+        db.execute("DELETE FROM sessions WHERE token=%s", (digest,))
+        return account_redirect("", 0)
+    email = form.get("email", "").strip().lower()
+    password = form.get("password", "")
+    if len(email)>254 or not re.fullmatch(r"[^\s@<>\x00-\x1f]+@[^\s@<>\x00-\x1f]+\.[^\s@<>\x00-\x1f]+", email):
+        return page(path, "Informe um e-mail válido.")
+    if limited(db, path, "ip:"+(request.remote_addr or ''), 60):
+        return page(path, "Muitas tentativas. Tente novamente em 10 minutos.")
+    if path in {"/cadastro", "/redefinir"} and not 12 <= len(password) <= 128:
+        return page(path, "Escolha uma senha entre 12 e 128 caracteres.")
+    db.execute("SELECT pg_advisory_xact_lock(hashtextextended(%s,0))", (email,))
+    user = db.execute("SELECT salt,password FROM users WHERE email=%s", (email,)).fetchone()
+    if path == "/recuperar":
+        frequent = limited(db, path, email, 3)
+        if user and not frequent:
+            code = f"{secrets.randbelow(10**8):08d}"
+            db.execute("INSERT INTO resets VALUES(%s,%s,%s,5) ON CONFLICT(email) DO UPDATE SET digest=EXCLUDED.digest, expires=EXCLUDED.expires, tries=5", (email,code_hash(db,email,code),int(time.time())+600))
             db.commit()
-        self.reply(json.dumps(state), mime="application/json")
-
-    def submit(self, db, form):
-        path = self.path
-        digest, _ = self.session(db)
-        if path == "/sair":
-            db.execute("DELETE FROM sessions WHERE token=%s", (digest,))
-            return self.redirect("/", self.cookie("", 0))
-        email = form.get("email", [""])[0].strip().lower()
-        password = form.get("password", [""])[0]
-        if len(email)>254 or not re.fullmatch(r"[^\s@<>\x00-\x1f]+@[^\s@<>\x00-\x1f]+\.[^\s@<>\x00-\x1f]+", email):
-            return self.page(path, "Informe um e-mail válido.")
-        if limited(db, path, "ip:"+self.client_address[0], 60):
-            return self.page(path, "Muitas tentativas. Tente novamente em 10 minutos.")
-        if path in {"/cadastro", "/redefinir"} and not 12 <= len(password) <= 128:
-            return self.page(path, "Escolha uma senha entre 12 e 128 caracteres.")
-        db.execute("SELECT pg_advisory_xact_lock(hashtextextended(%s,0))", (email,))
-        user = db.execute("SELECT salt,password FROM users WHERE email=%s", (email,)).fetchone()
-        if path == "/recuperar":
-            frequent = limited(db, path, email, 3)
-            if user and not frequent:
-                code = f"{secrets.randbelow(10**8):08d}"
-                db.execute("INSERT INTO resets VALUES(%s,%s,%s,5) ON CONFLICT(email) DO UPDATE SET digest=EXCLUDED.digest, expires=EXCLUDED.expires, tries=5", (email,code_hash(db,email,code),int(time.time())+600))
-                db.commit()
-                MAIL.submit(deliver, email, code)
-            return self.page("/redefinir", "Se houver uma conta para esse e-mail, você receberá um código.")
-        if path == "/redefinir":
-            code = form.get("code", [""])[0]
-            record = db.execute("SELECT digest FROM resets WHERE email=%s AND expires>%s AND tries>0", (email,time.time())).fetchone()
-            if not record or not hmac.compare_digest(record[0], code_hash(db,email,code)):
-                db.execute("UPDATE resets SET tries=GREATEST(tries-1,0) WHERE email=%s", (email,))
-                return self.page(path, "Código inválido ou expirado.")
-            salt = secrets.token_bytes(16)
-            db.execute("UPDATE users SET salt=%s,password=%s WHERE email=%s", (salt,password_hash(password,salt),email))
-            db.execute("DELETE FROM resets WHERE email=%s", (email,))
-            db.execute("DELETE FROM sessions WHERE email=%s", (email,))
-            return self.page("/conta", "Senha alterada. Entre com a nova senha.")
-        if path == "/cadastro":
-            if user:
-                return self.page(path, "Não foi possível cadastrar esse e-mail. Tente entrar ou recuperar sua senha.")
-            salt = secrets.token_bytes(16)
-            db.execute("INSERT INTO users VALUES(%s,%s,%s)", (email,salt,password_hash(password,salt)))
-        else:
-            if limited(db, path, email, 10):
-                return self.page(path, "Muitas tentativas. Tente novamente em 10 minutos.")
-            check = password_hash(password, user[0] if user else bytes(16))
-            if not user or not hmac.compare_digest(check,user[1]):
-                return self.page(path, "E-mail ou senha incorretos.")
-        token = secrets.token_urlsafe(32)
-        db.execute("DELETE FROM sessions WHERE token=%s OR expires<=%s", (digest,time.time()))
-        db.execute("INSERT INTO sessions VALUES(%s,%s,%s)", (token_hash(token),email,int(time.time())+YEAR))
-        db.commit()
-        self.redirect("/", self.cookie(token, YEAR))
+            MAIL.submit(deliver, email, code)
+        return page("/redefinir", "Se houver uma conta para esse e-mail, você receberá um código.")
+    if path == "/redefinir":
+        code = form.get("code", "")
+        record = db.execute("SELECT digest FROM resets WHERE email=%s AND expires>%s AND tries>0", (email,time.time())).fetchone()
+        if not record or not hmac.compare_digest(record[0], code_hash(db,email,code)):
+            db.execute("UPDATE resets SET tries=GREATEST(tries-1,0) WHERE email=%s", (email,))
+            return page(path, "Código inválido ou expirado.")
+        salt = secrets.token_bytes(16)
+        db.execute("UPDATE users SET salt=%s,password=%s WHERE email=%s", (salt,password_hash(password,salt),email))
+        db.execute("DELETE FROM resets WHERE email=%s", (email,))
+        db.execute("DELETE FROM sessions WHERE email=%s", (email,))
+        return page("/conta", "Senha alterada. Entre com a nova senha.")
+    if path == "/cadastro":
+        if user:
+            return page(path, "Não foi possível cadastrar esse e-mail. Tente entrar ou recuperar sua senha.")
+        salt = secrets.token_bytes(16)
+        db.execute("INSERT INTO users VALUES(%s,%s,%s)", (email,salt,password_hash(password,salt)))
+    else:
+        if limited(db, path, email, 10):
+            return page(path, "Muitas tentativas. Tente novamente em 10 minutos.")
+        check = password_hash(password, user[0] if user else bytes(16))
+        if not user or not hmac.compare_digest(check,user[1]):
+            return page(path, "E-mail ou senha incorretos.")
+    token = secrets.token_urlsafe(32)
+    db.execute("DELETE FROM sessions WHERE token=%s OR expires<=%s", (digest,time.time()))
+    db.execute("INSERT INTO sessions VALUES(%s,%s,%s)", (token_hash(token),email,int(time.time())+YEAR))
+    db.commit()
+    return account_redirect(token, YEAR)
 
 
 if __name__ == "__main__":
     DATA.mkdir(parents=True, exist_ok=True)
-    with psycopg.connect() as connection:
-        initialize(connection)
-    print(f"Atlas em {ORIGIN} | Dados em {DATA}", flush=True)
-    ThreadingHTTPServer((os.getenv("ATLAS_BIND", "127.0.0.1"), PORT), Atlas).serve_forever()
+    with connect() as db:
+        initialize(db)
+    app.run(host=os.getenv("ATLAS_BIND", "127.0.0.1"), port=PORT)

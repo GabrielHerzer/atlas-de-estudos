@@ -1,41 +1,37 @@
-# Login do Atlas — protótipo
+# Atlas de Estudos — Atividade 4
 
-Na branch `Feat/banco_de_dados`, use um PostgreSQL disponível e um banco vazio pertencente ao usuário do Atlas. Configure `PGHOST`, `PGPORT`, `PGDATABASE`, `PGUSER` e `PGPASSWORD` no ambiente. A aplicação cria as tabelas ao iniciar. Com Python 3.11 ou superior, na raiz do projeto, execute:
+Uma instância Ubuntu na EC2 executa dois serviços do Docker Compose. O serviço `atlas` serve o Atlas e as rotas em Flask na porta 5000, usando Gunicorn. O PostgreSQL roda no serviço `db`. O Flask encontra o banco pelo nome `db` na rede interna do Compose. Apenas a porta 5000 é publicada. O volume `postgres` persiste os dados.
 
-```sh
-python -m pip install -r experimentos/login/requirements.txt
-python experimentos/login/servidor.py
-```
+Esta montagem segue a interpretação da opção individual discutida em aula. O PDF descreve MySQL e duas instâncias. O projeto usa PostgreSQL e uma EC2, com aplicação e banco separados em contêineres.
 
-Abra **http://127.0.0.1:8080/** e clique em **Login** no menu lateral. Escolha **Criar conta**, informe e-mail e senha e volte ao Atlas. Feche o navegador, abra novamente o mesmo endereço e clique em **Minha conta**. A sessão dura até 365 dias no mesmo perfil. Sair da conta, limpar os cookies ou redefinir a senha encerra o acesso daquela sessão. O modo privado descarta seus cookies ao fechar.
+## Configurar e iniciar
 
-## Recuperação
-
-Saia, clique em **Esqueci a senha** e informe seu e-mail. No modo de demonstração, encontre a mensagem mais recente em `~/.atlas-login/emails` (no Windows, pasta `.atlas-login\emails` dentro da sua pasta de usuário). Abra o arquivo .eml, leia o código e informe o e-mail, o código e a nova senha no formulário do Atlas. O código expira em 10 minutos, aceita cinco tentativas e perde a validade após o uso ou a emissão de outro código. A redefinição encerra todas as sessões daquela conta.
-
-Para entrega em uma caixa real, configure no ambiente do servidor `ATLAS_SMTP_HOST`, `ATLAS_SMTP_PORT` (padrão 587), `ATLAS_MAIL_FROM` e, se o provedor exigir autenticação, `ATLAS_SMTP_USER` e `ATLAS_SMTP_PASSWORD`. Use um remetente autorizado pelo provedor e um servidor compatível com STARTTLS. Reinicie o processo após configurar. Em caso de falha, o terminal informa o tipo de erro.
-
-## Executar com Docker
-
-Defina `POSTGRES_PASSWORD` no ambiente com uma senha própria e, na raiz, execute:
+1. Na EC2 Ubuntu, instale [Docker Engine e o plugin Compose](https://docs.docker.com/engine/install/ubuntu/). Permita TCP 5000 no Security Group da EC2 para quem deve acessar a aplicação.
+2. Na raiz do projeto, crie um `.env` a partir do `.env.example`. Use `DB_HOST=db`, `DB_PORT=5432`, `DB_NAME=atlas` e `DB_USER=atlas_app`. Defina senhas distintas em `DB_PASSWORD` e `POSTGRES_PASSWORD`. Use `ATLAS_ORIGIN=http://IP_PUBLICO:5000` e `ATLAS_WEB_BIND=0.0.0.0`. Para testar exclusivamente na própria máquina, use `127.0.0.1` no endereço e na publicação.
+3. Na raiz do projeto, execute:
 
 ```sh
-docker compose -f experimentos/login/compose.yaml up --build -d
+sudo docker compose --env-file .env -f experimentos/login/compose.yaml up --build -d --wait
+sudo docker compose --env-file .env -f experimentos/login/compose.yaml ps
+curl -fsS http://127.0.0.1:5000/health
 ```
 
-Acesse o mesmo endereço. Use apenas uma forma de execução por vez, pois ambas usam a porta 8080. O serviço `db` guarda os dados no volume `postgres`. O volume `contas` guarda as mensagens de demonstração. Para copiar as mensagens para seu computador:
+A primeira inicialização cria o usuário da aplicação com acesso ao banco do Atlas. A senha administrativa é usada pelo contêiner PostgreSQL. O Flask lê as variáveis com `python-dotenv` e usa a senha de `atlas_app`. As credenciais ficam no `.env`, ignorado pelo Git.
+
+## Demonstrar
+
+- Abra `http://IP_PUBLICO:5000`. Em **Sessões de estudo**, escolha **Cadastrar sessão**.
+- Insira cinco registros de demonstração com matéria, tópico e minutos. O formulário redireciona para `/listar`.
+- Confira o mesmo conteúdo pelo terminal da EC2:
 
 ```sh
-docker compose -f experimentos/login/compose.yaml cp atlas:/dados/emails ./emails-demo
-docker compose -f experimentos/login/compose.yaml down
+sudo docker compose --env-file .env -f experimentos/login/compose.yaml exec db sh -c   'psql -U postgres -d "$POSTGRES_DB" -c "SELECT id, materia, topico, minutos FROM sessoes_estudo ORDER BY id;"'
 ```
 
-## Como reproduzir e entender
+Os registros de demonstração são públicos na listagem. Reserve os formulários de login para contas de teste enquanto a aplicação estiver acessível em HTTP. O cadastro de sessões fica em `/sessoes/cadastro`. O cadastro de contas continua em `/cadastro`.
 
-1. **Interface.** O servidor abre o index existente e ativa o botão lateral para a rota `/conta`. O formulário em `conta.html` envia e-mail e senha ao servidor. Abrir o HTML diretamente ou pelo GitHub Pages permite usar o Atlas estático, mas o experimento exige o processo Python.
-2. **Cadastro.** Em `servidor.py`, a rota `/cadastro` gera um salt aleatório e calcula o hash da senha com scrypt. O PostgreSQL guarda e-mail, salt e hash na tabela `users`.
-3. **Sessão.** Após autenticar, o servidor cria um token aleatório. O navegador recebe o token em um cookie HttpOnly persistente. A tabela `sessions` guarda o hash e o vencimento, permitindo reconhecer a sessão depois de reiniciar o navegador ou o servidor.
-4. **Recuperação.** A rota `/recuperar` gera o código, guarda sua assinatura na tabela `resets` e envia a mensagem. A rota `/redefinir` confere o código, atualiza a senha e invalida código e sessões.
-5. **Verificação.** Execute `python experimentos/login/testar.py`. O teste usa as mesmas variáveis de conexão, cria um esquema temporário por teste e o remove ao concluir. Cookies e mensagens são temporários.
+Para a entrega, reúna os links da raiz, de `/listar` e da branch do GitHub, além do print do SELECT. Na montagem em uma EC2, o print do Security Group e a saída do Compose evidenciam que apenas a porta da aplicação é pública e o banco está na rede interna. Mantenha a EC2 disponível para a correção.
 
-Ao entrar na mesma conta em dois navegadores, marcações, notas, treinos e planejamento são sincronizados a cada três segundos com a página visível. Na primeira abertura, é possível importar os dados antigos do navegador. Anexos continuam locais. A implantação na AWS fica para a etapa da apresentação.
+## Rodar os testes
+
+Com Python 3.11 ou superior e uma conexão disponível com PostgreSQL de teste, instale `experimentos/login/requirements.txt` em um ambiente virtual. Configure as variáveis `DB_*` para esse banco, com permissão de criar esquemas. Rode `python experimentos/login/testar.py`. O teste cria um esquema temporário por caso e verifica login, sincronização e cadastro/listagem de cinco sessões.

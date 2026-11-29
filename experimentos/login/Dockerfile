@@ -6,6 +6,9 @@ COPY index.html estilos.css aplicativo.js simbolo.svg ./
 COPY dados/ dados/
 COPY experimentos/login/servidor.py experimentos/login/conta.html experimentos/login/
 COPY experimentos/login/conta-sync.js experimentos/login/
-ENV ATLAS_BIND=0.0.0.0 ATLAS_DATA=/dados PYTHONUNBUFFERED=1
-EXPOSE 8080
-CMD ["python", "experimentos/login/servidor.py"]
+COPY experimentos/login/templates/ experimentos/login/templates/
+COPY experimentos/login/static/ experimentos/login/static/
+WORKDIR /app/experimentos/login
+ENV ATLAS_DATA=/dados PYTHONUNBUFFERED=1
+EXPOSE 5000
+CMD ["sh", "-c", "flask --app servidor init-db && exec gunicorn --bind 0.0.0.0:5000 --workers 2 --threads 2 servidor:app"]

@@ -1,5 +1,4 @@
 """Teste de ponta a ponta com HTTP, banco e caixa de e-mail temporários."""
-import psycopg
 from psycopg import sql
 import http.cookiejar
 import hashlib
@@ -20,6 +19,8 @@ from email import policy
 from email.parser import BytesParser
 from pathlib import Path
 
+from servidor import connect
+
 
 class LoginTest(unittest.TestCase):
     def setUp(self):
@@ -33,7 +34,7 @@ class LoginTest(unittest.TestCase):
         self.env = dict(os.environ, ATLAS_DATA=str(self.data), ATLAS_PORT=str(port),
                         ATLAS_ORIGIN=self.url, ATLAS_BIND="127.0.0.1", ATLAS_SMTP_HOST="")
         schema = "atlas_test_" + uuid.uuid4().hex
-        with psycopg.connect() as db:
+        with connect() as db:
             db.execute(sql.SQL("CREATE SCHEMA {}").format(sql.Identifier(schema)))
         self.addCleanup(self.drop_schema, schema)
         self.env["PGOPTIONS"] = "-c search_path=" + schema
@@ -45,7 +46,7 @@ class LoginTest(unittest.TestCase):
         self.addCleanup(self.stop_server)
 
     def drop_schema(self, schema):
-        with psycopg.connect() as db:
+        with connect() as db:
             db.execute(sql.SQL("DROP SCHEMA {} CASCADE").format(sql.Identifier(schema)))
 
     def browser(self):
@@ -127,6 +128,25 @@ class LoginTest(unittest.TestCase):
         self.assertIn("Minha conta", self.request("/conta", email=self.email, password=new))
         self.request("/sair", sair="1")
         self.assertNotIn(self.email, self.request("/conta"))
+
+
+    def test_sessoes_estudo(self):
+        self.assertIn("Nenhuma sessão cadastrada", self.request("/listar"))
+        self.assertIn("Atividade 4", self.request("/sessoes/cadastro"))
+        with self.assertRaises(urllib.error.HTTPError) as erro:
+            self.request("/sessoes/cadastro", materia="Matemática", topico="Funções", minutos="0")
+        self.assertEqual(erro.exception.code, 400)
+        self.assertIn("Nenhuma sessão cadastrada", self.request("/listar"))
+
+        for indice in range(1, 6):
+            pagina = self.request(
+                "/sessoes/cadastro", materia="Matemática", topico=f"Tópico {indice}", minutos="30"
+            )
+        for indice in range(1, 6):
+            self.assertIn(f"Tópico {indice}", pagina)
+        self.stop_server()
+        self.start_server()
+        self.assertIn("Tópico 5", self.request("/listar"))
 
 
 if __name__ == "__main__":

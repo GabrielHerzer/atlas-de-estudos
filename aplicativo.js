@@ -34,8 +34,9 @@
     pendingScope = "general";
 
   // Chave usada para guardar o progresso neste navegador.
-  const syncDemo = window.atlasSyncDemo;
-  const KEY = "atlas-estudos-checklist-v1" + (syncDemo ? "-" + syncDemo.device : "");
+  const guestKey = "atlas-estudos-checklist-v1";
+  const accountSync = window.atlasAccountSync;
+  const KEY = accountSync ? guestKey + "-" + accountSync.account : guestKey;
   const $ = (id) => document.getElementById(id);
   const records = new Map(),
     views = new Map(),
@@ -186,6 +187,7 @@
     const data = snapshot();
     try {
       localStorage.setItem(KEY, JSON.stringify(data));
+      accountSync?.changed(data);
       storageOK = true;
       lastSaved = data.updatedAt;
       $("save-status").textContent =
@@ -436,7 +438,8 @@
   let attachmentsDatabase;
   function openAttachmentsDatabase() {
     return (attachmentsDatabase ??= new Promise((resolve, reject) => {
-      const request = indexedDB.open("atlas-estudos-anexos", 1);
+      const name = accountSync ? "atlas-estudos-anexos-" + accountSync.account : "atlas-estudos-anexos";
+      const request = indexedDB.open(name, 1);
       request.onupgradeneeded = () => {
         const files = request.result.createObjectStore("files", {
           keyPath: "id",
@@ -1602,7 +1605,12 @@
     }
   });
   $("sidebar-login").addEventListener("click", () => {
-    $("sidebar-login-status").textContent = "Em breve";
+    const destino = $("sidebar-login").dataset.conta;
+    if (destino) {
+      window.location.assign(destino);
+    } else {
+      $("sidebar-login-status").textContent = "Para testar o login, inicie o servidor do protótipo.";
+    }
   });
 
   const overviewSubjects = new Map(
@@ -2104,7 +2112,6 @@
       if (studyEntries.has(id)) {
         const today = dateKey(new Date());
         recordStudy(id, today, target.checked);
-        syncDemo?.enqueue({ id, day: today, studied: target.checked });
       }
       changed(id);
     } else if (target.dataset.rating) {
@@ -2318,17 +2325,10 @@
   changePage();
   if (lastSaved) $("save-status").textContent = "Progresso recuperado deste navegador";
   if (!storageOK) $("save-status").textContent = "Salve um backup antes de fechar";
-  syncDemo?.start((changes) => {
-    for (const { id, day, studied } of changes) {
-      if (!studyEntries.has(id) || !calendarDate(day) || typeof studied !== "boolean") continue;
-      items[id].studied = studied;
-      recordStudy(id, day, studied);
-      paint(id);
-    }
-    save();
-    stats();
-    filter();
-    refreshCalendar();
+  accountSync?.start(KEY, guestKey, snapshot, data => {
+    const value = JSON.stringify(data);
+    localStorage.setItem(KEY, value);
+    window.dispatchEvent(new StorageEvent("storage", {key: KEY, newValue: value}));
   });
   // O trilho acompanha os painéis mesmo quando eles passam a ocupar duas linhas.
   const hero = document.querySelector("header.hero");

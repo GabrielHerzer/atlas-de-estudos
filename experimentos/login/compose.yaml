@@ -1,0 +1,60 @@
+name: atlas-atividade4
+services:
+  atlas:
+    build:
+      context: ../..
+      dockerfile: experimentos/login/Dockerfile
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${ATLAS_WEB_BIND:-0.0.0.0}:5000:5000"
+    environment:
+      ATLAS_ORIGIN: ${ATLAS_ORIGIN:-}
+      DB_HOST: ${DB_HOST:-db}
+      DB_PORT: ${DB_PORT:-5432}
+      DB_NAME: ${DB_NAME:-atlas}
+      DB_USER: ${DB_USER:-atlas_app}
+      DB_PASSWORD: ${DB_PASSWORD:?Defina DB_PASSWORD}
+      ATLAS_SMTP_HOST: ${ATLAS_SMTP_HOST:-}
+      ATLAS_SMTP_PORT: ${ATLAS_SMTP_PORT:-587}
+      ATLAS_MAIL_FROM: ${ATLAS_MAIL_FROM:-atlas@localhost}
+      ATLAS_SMTP_USER: ${ATLAS_SMTP_USER:-}
+      ATLAS_SMTP_PASSWORD: ${ATLAS_SMTP_PASSWORD:-}
+    volumes:
+      - contas:/dados
+    networks:
+      - web
+      - banco
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:5000/health', timeout=6).close()"]
+      interval: 5s
+      timeout: 8s
+      retries: 12
+    restart: unless-stopped
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: ${DB_NAME:-atlas}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Defina POSTGRES_PASSWORD}
+      ATLAS_DB_USER: ${DB_USER:-atlas_app}
+      ATLAS_DB_PASSWORD: ${DB_PASSWORD:?Defina DB_PASSWORD}
+    volumes:
+      - postgres:/var/lib/postgresql/data
+      - ./preparar-banco.sh:/docker-entrypoint-initdb.d/10-atlas.sh:ro
+    networks:
+      - banco
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d \"$$POSTGRES_DB\""]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+    restart: unless-stopped
+networks:
+  web:
+  banco:
+    internal: true
+volumes:
+  postgres:
+  contas:

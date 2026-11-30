@@ -3655,3 +3655,25 @@ body {
 .subject-topic-contents .stars { gap: 0; margin: 0; padding: 0; }
 .subject-topic-contents .star-label { width: 23px; height: 28px; min-width: 0; font-size: 17px; color: #819c91; }
 .subject-topic-contents .star-label.on { color: #f3d579; }
+
+body.skill-page > header.hero, body.skill-page > main.wrap {display:none!important}
+#skill-tree[hidden]{display:none}
+#skill-tree{position:fixed;inset:0;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 94%,#203849,#101827 65%,#0c1220);color:#eef5ff}
+@media(min-width:761px){body.atlas-menu-open #skill-tree{left:var(--atlas-sidebar-width)}}
+#tree-art{position:absolute;inset:0;z-index:0;opacity:.68}
+.skill-toolbar{position:absolute;z-index:2;top:max(18px,env(safe-area-inset-top));right:clamp(12px,3vw,40px);width:min(280px,calc(100% - 80px))}
+#tree-subject{width:100%;color-scheme:dark;border:1px solid #65758b;border-radius:14px;padding:12px 14px;font:600 1rem system-ui;color:#f5f9ff;background:#1a2638;box-shadow:0 5px 20px #080d1c66;cursor:pointer}
+.skill-field{position:absolute;inset:0;overflow:auto;display:flex;align-items:safe end;overscroll-behavior:contain}
+#tree-board{position:relative;flex:none;margin-inline:auto}
+#tree-board svg{position:absolute;inset:0;fill:none;stroke:#90cbb9;stroke-width:2}
+.skill-node{position:absolute;transform:translate(-50%,-50%);width:206px;min-height:80px;padding:12px 15px;border:1px solid #86c5b8;border-radius:18px;background:linear-gradient(145deg,#294b50,#183039);color:#f4fff9;text-align:left;cursor:pointer;font:inherit;box-shadow:0 8px 22px #050c1659,inset 0 1px 0 #ffffff20}
+.skill-node strong,.skill-node small{display:block}.skill-node strong{line-height:1.2}.skill-node small{color:#bde2d4;margin-top:7px;font-size:.78rem}
+.skill-node:enabled:hover,.skill-node:focus-visible{border-color:#c9ffe7;box-shadow:0 0 0 3px #9aeec333,0 8px 22px #0005}
+.skill-node.skill-done{background:#1d3540;color:#e3efe9;opacity:1;cursor:default}
+.skill-node.skill-origin{border-color:#d6ae75;background:linear-gradient(140deg,#534333,#342f30);color:#fff3d9}
+.skill-origin small{color:#ffd9a0}
+
+.skill-field{scrollbar-width:none;cursor:grab;user-select:none;touch-action:pan-x pan-y pinch-zoom}
+.skill-field::-webkit-scrollbar{display:none}
+.skill-field.dragging,.skill-field.dragging *{cursor:grabbing}
+#tree-board{box-sizing:content-box;border-style:solid;border-color:transparent;border-width:50vh 50vw}

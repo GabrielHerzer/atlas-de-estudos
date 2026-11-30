@@ -1671,8 +1671,8 @@
       seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
       return seed / 4294967296;
     }
-    const [paper, ink, main] = subjectCardArt[subject.id];
-    const [left, right, a, b] = plates[subject.id];
+    const [paper, ink, main] = subjectCardArt[subject.id] || ["#24374a", "#8ca7bf", "M32 6l23 26-23 26L9 32Z"];
+    const [left, right, a, b] = plates[subject.id] || ["M8 20q12-8 24 0 12-8 24 0v30q-12-8-24 0-12-8-24 0Z", "M10 48l16-24 14 8 14-18", subject.title[0], "✧"];
     const motifs = [main, left, right, a, b];
     const count = backdrop ? 44 : 5 + Math.floor(random() * 4);
     const points = [];
@@ -1943,6 +1943,19 @@
   // Troca a seção exibida conforme o endereço depois de #.
   function changePage() {
     const [page, chosen, guideTopics, examTopic] = location.hash.slice(1).split("/");
+    const treePage = page === "arvore";
+    document.body.classList.toggle("skill-page", treePage);
+    $("skill-tree").hidden = !treePage;
+    if (treePage) {
+      document.body.classList.remove("atlas-overview-page", "atlas-subject-page", "plan-page");
+      currentPage = "tree";
+      $("sidebar-tree").setAttribute("aria-current","page");
+      $("sidebar-study").removeAttribute("aria-current");
+      $("sidebar-overview").removeAttribute("aria-current");
+      drawSkills(chosen);
+      return;
+    }
+    $("sidebar-tree").removeAttribute("aria-current");
     const subjectSpace = page === "visao-geral" ? overviewSubjects.get(chosen) : null;
     currentSubjectSpace = subjectSpace;
     currentPage =
@@ -2322,6 +2335,124 @@
   });
   for (const id of records.keys()) paint(id);
   stats();
+  const subjectPicker = $("tree-subject");
+  for (const subject of curriculum) subjectPicker.add(new Option(subject.title, subject.id));
+  subjectPicker.onchange = () => { location.hash = "arvore/" + subjectPicker.value; };
+  const skillField = $("tree-board").parentElement;
+  let drag = null;
+  let suppressTreeClick = false;
+  skillField.addEventListener("pointerdown", e => {
+    if (!e.isPrimary || e.button !== 0 || e.pointerType === "touch") return;
+    suppressTreeClick = false;
+    drag = {id: e.pointerId, x: e.clientX, y: e.clientY,
+      left: skillField.scrollLeft, top: skillField.scrollTop, moving: false};
+  });
+  window.addEventListener("pointermove", e => {
+    if (!drag || drag.id !== e.pointerId) return;
+    if (!(e.buttons & 1)) { finishDrag(e); return; }
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!drag.moving && Math.hypot(dx, dy) < 5) return;
+    if (!drag.moving) {
+      drag.moving = true;
+      skillField.setPointerCapture(e.pointerId);
+      skillField.classList.add("dragging");
+    }
+    skillField.scrollTo(drag.left - dx, drag.top - dy);
+  });
+  function finishDrag(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    suppressTreeClick = drag.moving;
+    drag = null;
+    skillField.classList.remove("dragging");
+    if (skillField.hasPointerCapture(e.pointerId)) skillField.releasePointerCapture(e.pointerId);
+  }
+  window.addEventListener("pointerup", finishDrag);
+  window.addEventListener("pointercancel", finishDrag);
+  skillField.addEventListener("lostpointercapture", finishDrag);
+  skillField.addEventListener("click", e => {
+    if (suppressTreeClick && e.detail > 0) {
+      e.stopImmediatePropagation();
+      e.preventDefault();
+    }
+    suppressTreeClick = false;
+  }, true);
+  function drawSkills(key) {
+    const subject = curriculum.find(s => s.id === key) || curriculum[0];
+    subjectPicker.value = subject.id;
+    const topics = subject.topics;
+    const root = {id: subject.id, title: subject.title};
+    const rootKey = KEY + "-arvore-" + subject.id;
+    let active = topics.some(t => items[t.id].studied) || openedTrees.has(rootKey);
+    try { active ||= localStorage.getItem(rootKey) === "1"; } catch {}
+    const art = $("tree-art");
+    if (art.dataset.subject !== subject.id) {
+      art.replaceChildren();
+      illustrateSubject(art, subject, true);
+      art.dataset.subject = subject.id;
+    }
+    const board = $("tree-board");
+    board.replaceChildren();
+    const placements = [];
+    let leaves = 0, height = 0;
+    function place(topic, depth) {
+      const isRoot = topic === root;
+      const done = isRoot ? active : items[topic.id].studied;
+      const children = topics.filter(t => (t.prerequisite || subject.id) === topic.id);
+      const visible = done ? children : children.filter(t => items[t.id].studied);
+      const branches = visible.map(t => place(t, depth + 1));
+      const column = branches.length ? (branches[0].column + branches.at(-1).column)/2 : leaves++;
+      const point = {topic, depth, column, branches, isRoot, done};
+      placements.push(point);
+      height = Math.max(height, depth);
+      return point;
+    }
+    place(root, 0);
+    const width = Math.max(1, leaves)*244;
+    const size = (height+1)*132+140;
+    board.style.width = width+"px";
+    board.style.height = size+"px";
+    const lines = document.createElementNS("http://www.w3.org/2000/svg","svg");
+    lines.setAttribute("width",width); lines.setAttribute("height",size);
+    lines.setAttribute("aria-hidden","true"); board.append(lines);
+    const x = p => p.column*244+122;
+    const y = p => size-88-p.depth*132;
+    for (const p of placements) {
+      for (const child of p.branches) {
+        const line = document.createElementNS(lines.namespaceURI,"path");
+        const mid = (y(p)+y(child))/2;
+        line.setAttribute("d", "M "+x(p)+" "+y(p)+" V "+mid+" H "+x(child)+" V "+y(child));
+        lines.append(line);
+      }
+      const button = document.createElement("button");
+      button.className = "skill-node" + (p.isRoot ? " skill-origin" : "") + (p.done ? " skill-done" : "");
+      button.style.left = x(p)+"px"; button.style.top = y(p)+"px";
+      button.dataset.skill = p.topic.id;
+      const title = document.createElement("strong"), state = document.createElement("small");
+      title.textContent = p.topic.title;
+      state.textContent = p.isRoot ? (active ? "◆ Matéria desbloqueada" : "◇ Desbloquear matéria") : (p.done ? "✓ Estudado" : "◇ Marcar como estudado");
+      button.append(title,state);
+      button.disabled = p.done;
+      button.onclick = () => {
+        if (p.isRoot) {
+          openedTrees.add(rootKey);
+          try { localStorage.setItem(rootKey,"1"); } catch {}
+        } else {
+          items[p.topic.id].studied = true;
+          recordStudy(p.topic.id,dateKey(new Date()),true);
+          changed(p.topic.id);
+        }
+        drawSkills(subject.id);
+        const next = topics.find(t => (t.prerequisite || subject.id) === p.topic.id && !items[t.id].studied);
+        const target = next && board.querySelector('[data-skill="'+next.id+'"]');
+        if (target) target.focus(); else subjectPicker.focus({preventScroll:true});
+      };
+      board.append(button);
+    }
+    const viewport = board.parentElement;
+    viewport.scrollTop = viewport.scrollHeight - viewport.clientHeight - parseFloat(getComputedStyle(board).borderBottomWidth);
+    viewport.scrollLeft = parseFloat(getComputedStyle(board).borderLeftWidth) + x(placements.at(-1)) - viewport.clientWidth/2;
+  }
+  const openedTrees = new Set();
   changePage();
   if (lastSaved) $("save-status").textContent = "Progresso recuperado deste navegador";
   if (!storageOK) $("save-status").textContent = "Salve um backup antes de fechar";

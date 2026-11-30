@@ -19,6 +19,7 @@
       <nav class="sidebar-nav" aria-label="Seções do Atlas">
         <a id="sidebar-study" href="#materias">Espaço de estudo</a>
         <a id="sidebar-overview" href="#visao-geral">Visão geral</a>
+        <a id="sidebar-tree" href="#arvore">Árvore de habilidades</a>
       </nav>
       <div class="sidebar-account">
         <button id="theme-switch" type="button" role="switch" aria-checked="false">Modo escuro<span class="theme-track" aria-hidden="true"></span></button>
@@ -308,6 +309,11 @@
         <h2>Nenhum conteúdo encontrado</h2>
         <p>Tente outra palavra ou escolha “Todos os conteúdos”.</p>
       </section>
+    </main>
+    <main id="skill-tree" aria-label="Árvore de habilidades" hidden>
+      <div id="tree-art" class="subject-illustrated-border" aria-hidden="true"></div>
+      <div class="skill-toolbar"><select id="tree-subject" aria-label="Escolher matéria"></select></div>
+      <div class="skill-field" role="region" aria-label="Mapa de pré-requisitos" tabindex="0"><div id="tree-board"></div></div>
     </main>
     <input type="file" id="backup-file" accept=".json,application/json" hidden />
     <!-- Janelas que se abrem sobre a página. -->

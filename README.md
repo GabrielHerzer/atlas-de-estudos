@@ -8,12 +8,29 @@ O Atlas ajuda quem está se preparando para vestibulares a escolher o que estuda
 
 | Ferramenta | Papel no Atlas |
 | --- | --- |
-| HTML, CSS e JavaScript | Exibem o catálogo, o calendário e as marcações de progresso no navegador. |
-| Python e Flask | Atendem as rotas de conta, sincronização de progresso e registro de sessões de estudo. |
-| PostgreSQL | Armazena os dados da aplicação com servidor, incluindo matéria, tópico e duração das sessões. |
+| HTML | Estrutura as páginas, os formulários e a navegação. |
+| CSS | Define a aparência e adapta a interface ao tamanho da tela. |
+| JavaScript | Controla o calendário, os filtros, as marcações e a sincronização do progresso. |
+| localStorage | Guarda preferências e progresso no navegador. |
+| IndexedDB | Armazena os anexos no navegador. |
+| JSON | Permite exportar e restaurar o backup do progresso. |
+| SVG | Representa o símbolo do Atlas no cabeçalho e na aba do navegador. |
+| Python | Implementa o servidor, o registro de sessões e os scripts de verificação. |
+| Flask | Define as rotas de conta, progresso e sessões de estudo. |
+| Jinja | Renderiza os modelos HTML de cadastro e listagem no servidor. |
 | Gunicorn | Executa a aplicação Flask no contêiner. |
-| Docker e Docker Compose | Iniciam a aplicação e o banco em contêineres separados. Um volume preserva os dados do PostgreSQL. |
-| AWS EC2 | Hospeda os contêineres da aplicação e do banco em uma instância Ubuntu. |
+| PostgreSQL | Persiste os dados de contas, progresso e sessões. |
+| SQL | Define as tabelas e consulta ou atualiza os registros. |
+| Psycopg | Conecta o código Python ao PostgreSQL. |
+| python-dotenv | Carrega a configuração local a partir do arquivo `.env`. |
+| pip | Instala as dependências Python listadas em `requirements.txt`. |
+| Docker | Empacota a aplicação com suas dependências. |
+| Docker Compose | Inicia o servidor e o banco juntos e configura o volume de dados. |
+| Shell (`sh`) | Executa o script de preparação do banco. |
+| unittest | Executa os testes de integração do servidor. |
+| Git | Versiona as alterações em branches e commits. |
+| GitHub Actions | Verifica o padrão de branches e commits em pull requests. |
+| GitHub Pages | Publica a versão estática do Atlas. |
 
 ## Como usar
 
@@ -73,7 +90,7 @@ Roteiro proposto para evoluir o Atlas a partir do catálogo, do progresso local 
 | Servidor e API | Alto | Alta | Beta online. Validar as rotas Flask em homologação. | 8 | P2 |
 | Banco de dados relacional | Alto | Alta | Beta online, junto com a API. Versionar o esquema e testar a migração dos registros existentes. | 8 | P2 |
 | Autenticação e controle de acesso | Alto | Alta | Beta online, antes de sincronizar dados reais. Verificar o isolamento dos dados por conta. | 8 | P2 |
-| Docker e Docker Compose | Médio | Média | Beta online. Verificar se a configuração do Compose reproduz o ambiente da EC2 localmente. | 5 | P2 |
+| Docker e Docker Compose | Médio | Média | Beta online. Validar a inicialização da aplicação e a persistência do banco ao recriar os contêineres. | 5 | P2 |
 | Backups e restauração | Alto | Média | Beta online, antes de receber dados reais. Testar restauração do banco em homologação. | 5 | P2 |
 | Logs e monitoramento | Médio | Média | Beta online, junto com a publicação da API. Acompanhar disponibilidade e erros. | 3 | P2 |
 | Domínio próprio, DNS e HTTPS | Médio | Baixa | Beta público. Configurar o endereço quando a publicação estiver estável e o domínio for escolhido. | 2 | P2 |

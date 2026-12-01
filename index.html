@@ -129,6 +129,7 @@
         aria-label="Calendário de estudos"
       >
         <div class="calendar-card">
+          <p id="calendar-pick-topic" role="status" hidden></p>
           <div class="calendar-controls">
             <button id="calendar-prev" class="btn" type="button" aria-label="Mês anterior">
               ‹
@@ -318,7 +319,7 @@
     <input type="file" id="backup-file" accept=".json,application/json" hidden />
     <!-- Janelas que se abrem sobre a página. -->
     <dialog id="skill-options" aria-labelledby="skill-title">
-      <header><h2 id="skill-title"></h2><form method="dialog"><button class="skill-close" aria-label="Fechar detalhes">×</button></form></header>
+      <header><h2 id="skill-title"></h2><a id="skill-schedule" aria-label="Agendar este tópico" title="Agendar este tópico"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h3"/></svg></a><form method="dialog"><button class="skill-close" aria-label="Fechar detalhes">×</button></form></header>
       <div id="skill-mastery"></div>
       <div class="skill-results"><button id="skill-training" type="button" aria-expanded="false">Registrar exercícios</button><output id="skill-score" aria-live="polite"></output></div>
       <form id="skill-entry" hidden>

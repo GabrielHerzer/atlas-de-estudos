@@ -1364,6 +1364,7 @@
   const dayFormat = new Intl.DateTimeFormat("pt-BR", { dateStyle: "full" });
   const monthFormat = new Intl.DateTimeFormat("pt-BR", { month: "long", year: "numeric" });
   const planButtons = [...document.querySelectorAll("[data-plan-topic]")];
+  let calendarPick = null;
   let selectedCalendarDay = dateKey(new Date());
   let planTarget = null;
   function monthOf(date) {
@@ -1377,7 +1378,7 @@
     if (!date) return;
     selectedCalendarDay = key;
     calendarMonth = monthOf(date);
-    history.replaceState(null, "", "#planejamento/" + key);
+    history.replaceState(null, "", "#planejamento/" + key + (calendarPick ? "/agendar/" + calendarPick : ""));
     renderCalendar();
   }
 
@@ -1431,6 +1432,13 @@
       day.setAttribute("aria-pressed", String(key === selectedCalendarDay));
       if (key === today) day.setAttribute("aria-current", "date");
       day.addEventListener("click", () => {
+        if (calendarPick) {
+          const id = calendarPick;
+          calendarPick = null;
+          if (!calendarPlans[key]?.includes(id)) toggleCalendarItem(id, key);
+          $("calendar-pick-topic").hidden = true;
+          toast(plannable.get(id).title + " agendado para " + dayFormat.format(calendarDate(key)));
+        }
         selectCalendarDay(key);
         grid.querySelector('[data-day="' + key + '"]').focus({ preventScroll: true });
       });
@@ -1947,6 +1955,9 @@
   // Troca a seção exibida conforme o endereço depois de #.
   function changePage() {
     const [page, chosen, guideTopics, examTopic] = location.hash.slice(1).split("/");
+    calendarPick = page === "planejamento" && guideTopics === "agendar" && plannable.get(examTopic)?.topic ? examTopic : null;
+    $("calendar-pick-topic").hidden = !calendarPick;
+    if (calendarPick) $("calendar-pick-topic").textContent = "Escolha o dia para estudar " + plannable.get(calendarPick).title + ".";
     const treePage = page === "arvore";
     document.body.classList.toggle("skill-page", treePage);
     $("skill-tree").hidden = !treePage;
@@ -2416,6 +2427,7 @@
   const skillDialog = $("skill-options");
   function editSkill(topic, subject, exam) {
     $("skill-title").textContent = topic.title;
+    $("skill-schedule").href = "#planejamento/" + dateKey(new Date()) + "/agendar/" + topic.id;
     const rating = ratingControl(topic.id, "skill-rating");
     $("skill-mastery").replaceChildren(rating.outer);
     function updateStars(stars) {

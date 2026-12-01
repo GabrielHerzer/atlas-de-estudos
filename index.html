@@ -17,9 +17,9 @@
   <body class="atlas-menu-open">
     <aside id="atlas-sidebar" aria-label="Menu do Atlas">
       <nav class="sidebar-nav" aria-label="Seções do Atlas">
-        <a id="sidebar-study" href="#materias">Espaço de estudo</a>
-        <a id="sidebar-overview" href="#visao-geral">Visão geral</a>
-        <a id="sidebar-tree" href="#arvore">Árvore de habilidades</a>
+        <a id="sidebar-study" href="#materias"><span>Espaço de estudo</span></a>
+        <a id="sidebar-overview" href="#visao-geral"><span>Visão geral</span></a>
+        <a id="sidebar-tree" href="#arvore"><span>Árvore de habilidades</span></a>
       </nav>
       <div class="sidebar-account">
         <button id="theme-switch" type="button" role="switch" aria-checked="false">Modo escuro<span class="theme-track" aria-hidden="true"></span></button>
@@ -88,11 +88,6 @@
         <div class="hero-bottom">
           <div class="legend">
             <span class="offline-dot" aria-hidden="true"></span>Sem cadastro. No seu ritmo.
-          </div>
-          <div class="actions">
-            <button class="btn primary" id="export">Salvar backup</button
-            ><button class="btn" id="import">Restaurar backup</button
-            ><button class="btn" id="print">Imprimir</button>
           </div>
         </div>
       </div>
@@ -314,9 +309,9 @@
     <main id="skill-tree" aria-label="Árvore de habilidades" hidden>
       <div id="tree-art" class="subject-illustrated-border" aria-hidden="true"></div>
       <div class="skill-toolbar"><select id="tree-exam" aria-label="Vestibular"><option value="geral">Guia geral</option><option value="enem">ENEM</option><option value="fuvest">Fuvest</option><option value="unesp">Unesp</option></select><select id="tree-subject" aria-label="Escolher matéria"></select></div>
+      <select id="tree-zoom" aria-label="Zoom do mapa" hidden></select>
       <div class="skill-field" role="region" aria-label="Mapa de pré-requisitos" tabindex="0"><div id="tree-board"></div></div>
     </main>
-    <input type="file" id="backup-file" accept=".json,application/json" hidden />
     <!-- Janelas que se abrem sobre a página. -->
     <dialog id="skill-options" aria-labelledby="skill-title">
       <header><h2 id="skill-title"></h2><a id="skill-schedule" aria-label="Agendar este tópico" title="Agendar este tópico"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h3"/></svg></a><form method="dialog"><button class="skill-close" aria-label="Fechar detalhes">×</button></form></header>
@@ -402,18 +397,6 @@
       <h3>Histórico</h3>
       <p id="training-no-history">Nenhum treino registrado.</p>
       <ul id="training-history" class="training-history"></ul>
-    </dialog>
-    <dialog id="restore-dialog" aria-labelledby="restore-title">
-      <h2 id="restore-title">Restaurar seu progresso</h2>
-      <p id="restore-summary"></p>
-      <p>
-        As marcações presentes no backup substituirão as correspondentes neste navegador. Os demais
-        conteúdos serão mantidos.
-      </p>
-      <div class="actions">
-        <button class="btn" id="cancel-restore">Cancelar</button
-        ><button class="btn primary" id="confirm-restore">Restaurar marcações</button>
-      </div>
     </dialog>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 

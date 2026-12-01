@@ -61,7 +61,7 @@
 
   // O planejamento usa tópicos. Planos antigos de matérias inteiras também são aceitos.
   const plannable = new Map();
-  for (const subject of curriculum.filter(isVisibleSubject)) {
+  for (const subject of allSections) {
     // Preserve whole-subject entries saved by the previous calendar.
     plannable.set(subject.id, { subject, title: subject.title });
     for (const topic of subject.topics)
@@ -105,7 +105,6 @@
   }
   let storageOK = true,
     toastTimer,
-    pendingRestore = null,
     lastSaved = null;
   function validTraining(entry) {
     return (
@@ -166,11 +165,11 @@
   } catch (e) {
     storageOK = false;
     notice(
-      "Não foi possível recuperar o salvamento local. Você pode usar o checklist nesta sessão e salvar um backup antes de fechar.",
+      "Não foi possível recuperar o salvamento local. Você pode usar o checklist nesta sessão.",
     );
   }
 
-  // Reúne o progresso e a agenda para salvamento local e backup.
+  // Reúne o progresso e a agenda para salvamento automático.
   function snapshot() {
     return {
       app: "atlas-checklist",
@@ -196,9 +195,9 @@
         new Date(lastSaved).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
     } catch (e) {
       storageOK = false;
-      $("save-status").textContent = "Sem salvamento local — salve um backup";
+      $("save-status").textContent = "Salvamento local indisponível";
       notice(
-        "Seu navegador não permitiu salvar as marcações. Use “Salvar backup” antes de fechar para não perder seu progresso.",
+        "Seu navegador não permitiu salvar as marcações. As mudanças podem ser perdidas ao fechar esta página.",
       );
     }
   }
@@ -2216,115 +2215,6 @@
   );
   $("collapse").addEventListener("click", () => activeSubjects().forEach((s) => setOpen(s, false)));
 
-  // Exportação e restauração do progresso em arquivos de backup.
-  $("export").addEventListener("click", () => {
-    const data = snapshot(),
-      blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }),
-      url = URL.createObjectURL(blob),
-      a = document.createElement("a"),
-      date = new Date();
-    a.href = url;
-    a.download =
-      "meu-progresso-" +
-      date.getFullYear() +
-      "-" +
-      String(date.getMonth() + 1).padStart(2, "0") +
-      "-" +
-      String(date.getDate()).padStart(2, "0") +
-      ".json";
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 2000);
-    toast("Backup baixado. Guarde esse arquivo para restaurar suas marcações.");
-  });
-  $("import").addEventListener("click", () => {
-    $("backup-file").value = "";
-    $("backup-file").click();
-  });
-  $("backup-file").addEventListener("change", async () => {
-    const file = $("backup-file").files[0];
-    if (!file) return;
-    try {
-      if (file.size > 12_000_000)
-        throw new Error("O arquivo é muito grande para ser um backup deste checklist.");
-      const data = JSON.parse(await file.text());
-      if (
-        data.app !== "atlas-checklist" ||
-        data.schema !== 1 ||
-        !data.items ||
-        typeof data.items !== "object"
-      )
-        throw new Error("Este arquivo não é um backup válido do checklist.");
-      const accepted = Object.create(null);
-      for (const id of records.keys()) {
-        if (Object.prototype.hasOwnProperty.call(data.items, id)) {
-          if (!validItem(data.items[id]))
-            throw new Error("O backup contém uma marcação inválida. Nenhum dado foi alterado.");
-          accepted[id] = normalizeItem(data.items[id]);
-        }
-      }
-      const values = Object.values(accepted);
-      if (!values.length)
-        throw new Error("O backup não tem conteúdos reconhecidos neste checklist.");
-      pendingRestore = {
-        items: accepted,
-        calendarPlans: Object.hasOwn(data, "calendarPlans")
-          ? readCalendarPlans(data.calendarPlans)
-          : null,
-      };
-      pendingRestore.calendarDone = readCalendarPlans(
-        data.calendarDone,
-        pendingRestore.calendarPlans || {},
-      );
-      if (Object.hasOwn(data, "studyHistory")) {
-        pendingRestore.studyHistory = readCalendarPlans(data.studyHistory, null, studyEntries);
-      }
-      const checked = values.filter((v) => v.studied).length,
-        rated = values.filter((v) => v.stars > 0).length;
-      $("restore-summary").textContent =
-        "Backup com " +
-        values.length +
-        " registros reconhecidos: " +
-        checked +
-        " marcados como estudados e " +
-        rated +
-        " com estrelas. " +
-        (pendingRestore.calendarPlans
-          ? "O calendário deste backup também substituirá o calendário atual. "
-          : "") +
-        "Você quer restaurar este backup?";
-      $("restore-dialog").showModal();
-    } catch (e) {
-      notice(
-        e instanceof SyntaxError
-          ? "Não foi possível ler o arquivo. Escolha um backup .json criado por este checklist."
-          : e.message,
-        true,
-      );
-    }
-  });
-  $("cancel-restore").addEventListener("click", () => {
-    pendingRestore = null;
-    $("restore-dialog").close();
-  });
-  $("restore-dialog").addEventListener("cancel", () => (pendingRestore = null));
-  $("confirm-restore").addEventListener("click", () => {
-    if (!pendingRestore) return;
-    for (const [id, v] of Object.entries(pendingRestore.items)) items[id] = { ...items[id], ...v };
-    if (pendingRestore.calendarPlans) {
-      calendarPlans = pendingRestore.calendarPlans;
-      calendarDone = pendingRestore.calendarDone;
-    }
-    if (pendingRestore.studyHistory) studyHistory = pendingRestore.studyHistory;
-    refreshCalendar();
-    pendingRestore = null;
-    $("restore-dialog").close();
-    for (const id of records.keys()) paint(id);
-    stats();
-    save();
-    filter();
-    toast("Seu progresso foi restaurado.");
-  });
-  $("print").addEventListener("click", () => window.print());
   window.addEventListener("beforeprint", () => {
     for (const sv of activeSubjects())
       if (!sv.article.hidden)
@@ -2385,7 +2275,10 @@
   function chooseTree() {
     location.hash = "arvore/" + (examPicker.value === "geral" ? "" : examPicker.value + "/") + subjectPicker.value;
   }
-  subjectPicker.onchange = examPicker.onchange = chooseTree;
+  subjectPicker.onchange = chooseTree;
+  examPicker.onchange = () => {
+    location.hash = examPicker.value === "geral" ? "arvore" : "arvore/" + examPicker.value + "/todas";
+  };
   const skillField = $("tree-board").parentElement;
   let drag = null;
   let suppressTreeClick = false;
@@ -2492,30 +2385,12 @@
     }
     if (!skillDialog.open) skillDialog.show();
   }
-  function drawSkills(key, exam = "geral", anchorId) {
-    const subjects = treeCurriculum(exam);
-    const subject = subjects.find(s => s.id === key) || subjects[0];
-    if (key && subject.id !== key) history.replaceState(null, "", "#arvore/" + (exam === "geral" ? "" : exam + "/") + subject.id);
-    examPicker.value = exam;
-    examPicker.title = exam === "geral" ? "Catálogo completo" : exams[exam].period + ". " + exams[exam].note;
-    subjectPicker.replaceChildren(...subjects.map(s => new Option(s.title, s.id)));
-
-    subjectPicker.value = subject.id;
+  function layoutTree(subject) {
     const topics = subject.topics;
     const root = {id: subject.id, title: subject.title};
     const rootKey = KEY + "-arvore-" + subject.id;
     let active = topics.some(t => items[t.id].studied || items[t.id].branchesOpened) || openedTrees.has(rootKey);
     try { active ||= localStorage.getItem(rootKey) === "1"; } catch {}
-    const art = $("tree-art");
-    if (art.dataset.subject !== subject.id) {
-      art.replaceChildren();
-      illustrateSubject(art, subject, true);
-      art.dataset.subject = subject.id;
-    }
-    const board = $("tree-board");
-    const anchorSelector = anchorId && '[data-skill="' + anchorId + '"]';
-    const before = anchorSelector && board.querySelector(anchorSelector)?.getBoundingClientRect();
-    board.replaceChildren();
     const byId = new Map(topics.map(t => [t.id, t]));
     const studiedPaths = new Set();
     for (const topic of topics.filter(t => items[t.id].studied || items[t.id].branchesOpened)) {
@@ -2540,20 +2415,75 @@
       return point;
     }
     place(root, 0);
-    const width = Math.max(1, leaves)*244;
-    const size = (height+1)*132+140;
-    board.style.width = width+"px";
-    board.style.height = size+"px";
+    return {subject, topics, rootKey, active, placements, leaves, height};
+  }
+  let treeZoom = null;
+  function drawSkills(key, exam = "geral", anchorId) {
+    const subjects = treeCurriculum(exam);
+    const subject = subjects.find(s => s.id === key) || subjects[0];
+    const overview = exam !== "geral" && key === "todas";
+    if (!overview && key && subject.id !== key) history.replaceState(null, "", "#arvore/" + (exam === "geral" ? "" : exam + "/") + subject.id);
+    examPicker.value = exam;
+    examPicker.title = exam === "geral" ? "Catálogo completo" : exams[exam].period + ". " + exams[exam].note;
+    subjectPicker.replaceChildren(...subjects.map(s => new Option(s.title, s.id)));
+
+    if (exam !== "geral") subjectPicker.prepend(new Option("Visão geral · Todas as matérias", "todas"));
+    subjectPicker.value = overview ? "todas" : subject.id;
+    $("tree-zoom").hidden = false;
+    const art = $("tree-art");
+    if (art.dataset.subject !== (overview ? "todas" : subject.id)) {
+      art.replaceChildren();
+      if (!overview) illustrateSubject(art, subject, true);
+      art.dataset.subject = overview ? "todas" : subject.id;
+    }
+    const board = $("tree-board");
+    const anchorSelector = anchorId && '[data-skill="' + anchorId + '"]';
+    const before = anchorSelector && board.querySelector(anchorSelector)?.getBoundingClientRect();
+    board.replaceChildren();
+    const maps = (overview ? subjects : [subject]).map(layoutTree);
+    if (overview) maps.sort((a,b) => priority(a.subject.id) - priority(b.subject.id));
+    function priority(id) { return id === "matematica" ? 0 : id === "fisica" ? 1 : 2; }
+    const zoom = treeZoom ?? (overview ? 0.6 : 1);
+    zoomPicker.value = String(Math.round(zoom * 100));
+    const sector = 2*Math.PI / maps.length;
+    let extent = 0;
+    for (const [index,map] of maps.entries()) {
+      for (const point of map.placements) {
+        if (overview) {
+          const fraction = (point.column + .5)/map.leaves - .5;
+          const angle = -Math.PI/2 - index*sector + (point.depth ? fraction*sector*.88 : 0);
+          const radius = point.depth ? 470 + Math.max(0, map.leaves - 1)*230/sector + point.depth*210 : 470;
+          point.x = Math.cos(angle)*radius;
+          point.y = Math.sin(angle)*radius;
+          extent = Math.max(extent, Math.abs(point.x)+130,Math.abs(point.y)+130);
+        } else {
+          point.x = point.column*244+122;
+          point.y = (map.height+1)*132+52-point.depth*132;
+        }
+      }
+    }
+    const width = (overview ? extent*2 : maps[0].leaves*244)*zoom;
+    const size = (overview ? extent*2 : (maps[0].height+1)*132+140)*zoom;
+    board.style.width = width+"px"; board.style.height = size+"px";
     const lines = document.createElementNS("http://www.w3.org/2000/svg","svg");
     lines.setAttribute("width",width); lines.setAttribute("height",size);
     lines.setAttribute("aria-hidden","true"); board.append(lines);
-    const x = p => p.column*244+122;
-    const y = p => size-88-p.depth*132;
+    const x = p => (p.x + extent)*zoom, y = p => (p.y + extent)*zoom;
+    if (overview) {
+      const hub = node("strong","tree-hub",exams[exam].name);
+      hub.style.left = width/2+"px"; hub.style.top = size/2+"px";board.append(hub);
+    }
+    for (const {subject,placements,rootKey,active} of maps) {
+    if (overview) {
+      const root = placements.at(-1);
+      const spoke = document.createElementNS(lines.namespaceURI,"path");
+      spoke.setAttribute("d", "M "+width/2+" "+size/2+" L "+x(root)+" "+y(root));lines.append(spoke);
+    }
     for (const p of placements) {
       for (const child of p.branches) {
         const line = document.createElementNS(lines.namespaceURI,"path");
         const mid = (y(p)+y(child))/2;
-        line.setAttribute("d", "M "+x(p)+" "+y(p)+" V "+mid+" H "+x(child)+" V "+y(child));
+        line.setAttribute("d", overview ? "M "+x(p)+" "+y(p)+" L "+x(child)+" "+y(child) : "M "+x(p)+" "+y(p)+" V "+mid+" H "+x(child)+" V "+y(child));
         lines.append(line);
       }
       const button = document.createElement("button");
@@ -2561,6 +2491,7 @@
       button.className = "skill-action";
       bubble.className = "skill-node" + (p.isRoot ? " skill-origin" : "") + (p.done ? " skill-done" : "");
       bubble.style.left = x(p)+"px"; bubble.style.top = y(p)+"px";
+      bubble.style.transform = "translate(-50%, -50%) scale("+zoom+")";
       bubble.dataset.skill = p.topic.id;
       const title = document.createElement("strong"), state = document.createElement("small");
       title.textContent = p.topic.title;
@@ -2577,17 +2508,23 @@
           recordStudy(p.topic.id,dateKey(new Date()),!p.done);
           changed(p.topic.id);
         }
-        drawSkills(subject.id, exam, p.topic.id);
+        drawSkills(overview ? "todas" : subject.id, exam, p.topic.id);
 
       };
       bubble.append(button);
       if (!p.isRoot) {
-        const more = bookButton("Detalhes de " + p.topic.title, () => editSkill(p.topic, subject, exam));
+        const openDetails = () => editSkill(p.topic, subject, exam);
+        bubble.addEventListener("contextmenu", event => {
+          event.preventDefault();
+          openDetails();
+        });
+        const more = bookButton("Detalhes de " + p.topic.title, openDetails);
         more.className = "skill-more";
         more.setAttribute("aria-controls", "skill-options");
         bubble.append(more);
       }
       board.append(bubble);
+    }
     }
     const viewport = board.parentElement;
     if (anchorSelector) {
@@ -2599,13 +2536,47 @@
       }
       return;
     }
+    if (overview) {
+      viewport.scrollLeft = parseFloat(getComputedStyle(board).borderLeftWidth) + width/2 - viewport.clientWidth/2;
+      viewport.scrollTop = parseFloat(getComputedStyle(board).borderTopWidth) + size/2 - viewport.clientHeight/2;
+      return;
+    }
     viewport.scrollTop = viewport.scrollHeight - viewport.clientHeight - parseFloat(getComputedStyle(board).borderBottomWidth);
-    viewport.scrollLeft = parseFloat(getComputedStyle(board).borderLeftWidth) + x(placements.at(-1)) - viewport.clientWidth/2;
+    viewport.scrollLeft = parseFloat(getComputedStyle(board).borderLeftWidth) + x(maps[0].placements.at(-1)) - viewport.clientWidth/2;
   }
+  const zoomPicker = $("tree-zoom");
+  for (let percent = 20; percent <= 100; percent += 5)
+    zoomPicker.add(new Option(percent + "%", String(percent)));
+
+  function zoomTree(percent, clientX, clientY) {
+    const next = Math.max(20, Math.min(100, percent)) / 100;
+    const currentZoom = treeZoom ?? (subjectPicker.value === "todas" ? 0.6 : 1);
+    if (next === currentZoom) return;
+    const reference = () => $("tree-board").querySelector(".skill-origin").getBoundingClientRect();
+    const previous = reference();
+    const scale = next / currentZoom;
+    const offsetX = (clientX - previous.left - previous.width / 2) * scale;
+    const offsetY = (clientY - previous.top - previous.height / 2) * scale;
+    treeZoom = next;
+    zoomPicker.value = String(Math.round(next * 100));
+    drawSkills(subjectPicker.value, examPicker.value);
+    const current = reference();
+    skillField.scrollBy(current.left + current.width / 2 + offsetX - clientX,
+      current.top + current.height / 2 + offsetY - clientY);
+  }
+  zoomPicker.onchange = () => {
+    const rect = skillField.getBoundingClientRect();
+    zoomTree(Number(zoomPicker.value), rect.left + rect.width / 2, rect.top + rect.height / 2);
+  };
+  skillField.addEventListener("wheel", event => {
+    if (zoomPicker.hidden || !event.deltaY) return;
+    event.preventDefault();
+    zoomTree(Number(zoomPicker.value) - 5 * Math.sign(event.deltaY), event.clientX, event.clientY);
+  }, {passive: false});
   const openedTrees = new Set();
   changePage();
   if (lastSaved) $("save-status").textContent = "Progresso recuperado deste navegador";
-  if (!storageOK) $("save-status").textContent = "Salve um backup antes de fechar";
+  if (!storageOK) $("save-status").textContent = "Salvamento local indisponível";
   accountSync?.start(KEY, guestKey, snapshot, data => {
     const value = JSON.stringify(data);
     localStorage.setItem(KEY, value);

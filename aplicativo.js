@@ -410,7 +410,7 @@
             ? "Contagens e classificação: De Questões. "
             : s.exam === "tjsp"
               ? "Classificação preliminar e não oficial. "
-              : "Classificação própria do levantamento anterior. "),
+              : exams[s.exam].classification || "Classificação própria do levantamento anterior. "),
       ),
     );
     const a = node("a", "", s.exam === "enem" ? "Fonte por disciplina" : "Acervo de provas");

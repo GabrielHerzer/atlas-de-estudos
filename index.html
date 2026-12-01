@@ -312,11 +312,22 @@
     </main>
     <main id="skill-tree" aria-label="Árvore de habilidades" hidden>
       <div id="tree-art" class="subject-illustrated-border" aria-hidden="true"></div>
-      <div class="skill-toolbar"><select id="tree-subject" aria-label="Escolher matéria"></select></div>
+      <div class="skill-toolbar"><select id="tree-exam" aria-label="Vestibular"><option value="geral">Guia geral</option><option value="enem">ENEM</option><option value="fuvest">Fuvest</option><option value="unesp">Unesp</option></select><select id="tree-subject" aria-label="Escolher matéria"></select></div>
       <div class="skill-field" role="region" aria-label="Mapa de pré-requisitos" tabindex="0"><div id="tree-board"></div></div>
     </main>
     <input type="file" id="backup-file" accept=".json,application/json" hidden />
     <!-- Janelas que se abrem sobre a página. -->
+    <dialog id="skill-options" aria-labelledby="skill-title">
+      <header><h2 id="skill-title"></h2><form method="dialog"><button class="skill-close" aria-label="Fechar detalhes">×</button></form></header>
+      <div id="skill-mastery"></div>
+      <div class="skill-results"><button id="skill-training" type="button" aria-expanded="false">Registrar exercícios</button><output id="skill-score" aria-live="polite"></output></div>
+      <form id="skill-entry" hidden>
+        <label>Questões feitas<input name="attempted" type="number" min="1" max="10000" required></label>
+        <label>Acertos<input name="correct" type="number" min="0" max="10000" required></label>
+        <button>Salvar treino</button>
+      </form>
+      <div id="skill-links"></div>
+    </dialog>
     <dialog id="subject-topic-dialog" aria-labelledby="subject-topic-title">
       <h2 id="subject-topic-title"></h2>
       <p id="subject-topic-highlights"></p>

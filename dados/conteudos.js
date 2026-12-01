@@ -2622,7 +2622,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "biologia--genetica-classica-e-populacional",
-        prerequisite: "biologia--genetica-molecular-e-biotecnologia",
+        prerequisite: "biologia--citologia",
         title: "Genética clássica e populacional",
         text: "Leis de Mendel; mono e di-hibridismo; dominância incompleta; codominância; alelos múltiplos; alelos letais; interação gênica; epistasia; herança quantitativa; sistemas sanguíneos; heredogramas; ligação gênica; crossing-over; heranças ligadas ao sexo e mitocondrial; Hardy-Weinberg.",
         level: 3,
@@ -3697,7 +3697,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "geografia--industria-trabalho-e-globalizacao",
-        prerequisite: "geografia--urbanizacao",
+        prerequisite: "geografia--conceitos-e-cartografia",
         title: "Indústria, trabalho e globalização",
         text: "Revoluções industriais; modelos produtivos; fatores locacionais; industrialização brasileira; desconcentração; empresas transnacionais; divisão internacional do trabalho; finanças; comércio; blocos; plataformas digitais; precarização e cadeias globais.",
         level: 2,
@@ -3827,7 +3827,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "geografia--geopolitica-mundial",
-        prerequisite: "geografia--industria-trabalho-e-globalizacao",
+        prerequisite: "geografia--conceitos-e-cartografia",
         title: "Geopolítica mundial",
         text: "Estado, nação e soberania; fronteiras; colonialismo; imperialismo; Guerra Fria; multipolaridade; organismos internacionais; conflitos territoriais; guerras; poder econômico e cultural; disputas por recursos e tecnologia.",
         level: 3,
@@ -4056,7 +4056,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "historia--antiguidade",
-        prerequisite: "historia--pre-historia-e-primeiras-sociedades",
+        prerequisite: "historia--conhecimento-historico",
         title: "Antiguidade",
         text: "Mesopotâmia; Egito; povos hebreus, fenícios e persas; sociedades africanas antigas; Grécia; pólis; democracia; escravidão; cultura helenística; Roma; República e Império; cidadania; expansão; cristianismo e crise romana.",
         level: 2,
@@ -4121,7 +4121,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "historia--idade-media",
-        prerequisite: "historia--antiguidade",
+        prerequisite: "historia--conhecimento-historico",
         title: "Idade Média",
         text: "Império Bizantino; Islã; expansão árabe; reinos africanos; formação da Europa feudal; Igreja; relações senhoriais; cidades e comércio; Cruzadas; universidades; crise do século XIV; centralização política.",
         level: 2,
@@ -4300,7 +4300,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "historia--brasil-colonial",
-        prerequisite: "historia--historia-moderna",
+        prerequisite: "historia--conhecimento-historico",
         title: "Brasil Colonial",
         text: "Povos indígenas; conquista portuguesa; administração; açúcar; escravidões indígena e africana; resistência; quilombos; Igreja e missões; invasões; interiorização; bandeiras; pecuária; mineração; sociedade e cultura; revoltas; crise colonial e independência.",
         level: 2,
@@ -4499,7 +4499,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "historia--mundo-na-primeira-metade-do-seculo-xx",
-        prerequisite: "historia--revolucoes-e-seculo-xix",
+        prerequisite: "historia--conhecimento-historico",
         title: "Mundo na primeira metade do século XX",
         text: "Primeira Guerra; Revolução Russa; período entreguerras; crise de 1929; fascismo e nazismo; autoritarismos; Segunda Guerra; Holocausto; resistência; transformações sociais, culturais e científicas.",
         level: 3,

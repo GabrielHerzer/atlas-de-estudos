@@ -3662,7 +3662,10 @@ body.skill-page > header.hero, body.skill-page > main.wrap {display:none!importa
 @media(min-width:761px){body.atlas-menu-open #skill-tree{left:var(--atlas-sidebar-width)}}
 #tree-art{position:absolute;inset:0;z-index:0;opacity:.68}
 .skill-toolbar{position:absolute;z-index:2;top:max(18px,env(safe-area-inset-top));right:clamp(12px,3vw,40px);width:min(280px,calc(100% - 80px))}
-#tree-subject{width:100%;color-scheme:dark;border:1px solid #65758b;border-radius:14px;padding:12px 14px;font:600 1rem system-ui;color:#f5f9ff;background:#1a2638;box-shadow:0 5px 20px #080d1c66;cursor:pointer}
+.skill-toolbar{display:flex;gap:6px;width:min(440px,calc(100% - 64px))}
+#tree-exam{flex:0 0 auto}
+#tree-subject{min-width:0}
+#tree-exam,#tree-subject{width:100%;color-scheme:dark;border:1px solid #65758b;border-radius:14px;padding:12px 14px;font:600 1rem system-ui;color:#f5f9ff;background:#1a2638;box-shadow:0 5px 20px #080d1c66;cursor:pointer}
 .skill-field{position:absolute;inset:0;overflow:auto;display:flex;align-items:safe end;overscroll-behavior:contain}
 #tree-board{position:relative;flex:none;margin-inline:auto}
 #tree-board svg{position:absolute;inset:0;fill:none;stroke:#90cbb9;stroke-width:2}
@@ -3677,3 +3680,38 @@ body.skill-page > header.hero, body.skill-page > main.wrap {display:none!importa
 .skill-field::-webkit-scrollbar{display:none}
 .skill-field.dragging,.skill-field.dragging *{cursor:grabbing}
 #tree-board{box-sizing:content-box;border-style:solid;border-color:transparent;border-width:50vh 50vw}
+
+#tree-exam{width:auto}
+
+#skill-options{width:min(440px,90vw);border-radius:18px;padding:24px}#skill-options label,#skill-options button,#skill-links a{display:block;margin-top:12px}#skill-links a{white-space:normal}#skill-options select{padding:6px;font:inherit}.skill-node.skill-done:enabled{cursor:pointer}
+
+.skill-node{display:flex;align-items:center;padding:0;overflow:hidden}
+.skill-action,.skill-more{border:0;background:transparent;color:inherit;font:inherit;cursor:pointer}
+.skill-action{padding:12px;align-self:stretch;flex:1;min-width:0;text-align:left}
+.skill-more{margin-right:6px;width:32px;height:36px;border:1px solid #799c98;border-radius:10px;font-weight:bold}
+.skill-more:hover,.skill-more:focus-visible{background:#345a60}
+#skill-options{position:fixed;inset:auto 16px 16px auto;margin:0;width:min(352px,calc(100vw - 32px));max-height:48dvh;overflow:auto;z-index:9;box-sizing:border-box;padding:18px;border:1px solid #53737a;border-radius:18px;background:#192c36;color:#edf8f8;box-shadow:0 12px 32px #0006}
+#skill-options header,.skill-results{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#skill-options h2{font-size:1.12rem;line-height:1.3;margin:0;color:inherit}
+#skill-options button,#skill-options label{margin:0}
+#skill-options button{cursor:pointer}
+#skill-options .skill-close{background:transparent;border:0;color:#d1e4e3;font-size:1.5rem}
+#skill-mastery{margin:14px 0}
+#skill-options .star-label{display:inline-flex;color:#85989d}
+#skill-options .star-label.on{color:#ffd888}
+.skill-results button,#skill-entry button{padding:8px 10px;border:1px solid #759b97;border-radius:8px;background:#244644;color:#e4fffa}
+#skill-score{font-size:.82rem;color:#a8e1ce}
+#skill-entry:not([hidden]){display:flex;align-items:end;gap:8px;margin-top:12px}
+#skill-entry label{min-width:0;flex:1;font-size:.78rem}
+#skill-entry input{width:100%;box-sizing:border-box;padding:5px}
+#skill-links a{font-size:.85rem;line-height:1.35}
+.skill-node:not(.skill-origin) .skill-action{padding-right:42px}
+.skill-more{position:absolute;right:5px;top:5px;display:grid;place-items:center;width:32px;height:32px;padding:6px;margin:0;border:0;border-radius:10px;background:#ffffff0d}
+.skill-more svg{position:static!important;width:19px;height:19px;stroke:currentColor!important;stroke-width:1.7!important}
+.skill-node.skill-done:not(.skill-origin){border-color:#f2bf61;background:linear-gradient(130deg,#654a23,#49341f);box-shadow:inset 3px 0 #ffd482,0 4px 16px #09131d80;color:#fff4dc}
+.skill-node.skill-done:not(.skill-origin) small{color:#ffe0a0;font-weight:700}
+#skill-links .skill-guide{display:grid;position:relative;gap:3px;padding:10px 36px 10px 12px;border:1px solid #507575;border-radius:10px;background:#223d43;text-decoration:none;color:#f2fbf8}
+#skill-links .skill-guide span{font-size:.75rem;color:#abd7cc}
+#skill-links .skill-guide strong{font-size:.91rem;line-height:1.3}
+#skill-links .skill-guide::after{content:"→";position:absolute;right:12px;top:50%;transform:translateY(-50%);color:#a8e9d8}
+#skill-links .skill-guide:is(:hover,:focus-visible){background:#305354;border-color:#95d8c6}

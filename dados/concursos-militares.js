@@ -2,6 +2,554 @@
 (() => {
   const edicoes = [
     {
+      "slug": "espcex-2017",
+      "edicao": "EsPCEx 2017",
+      "prova": "https://hdocurso.com.br/cursos-preparatorios-militares/preparatorio-espcex/2017/provas/2017-espcex-1-dia-portquifis-modelo-a.pdf",
+      "segundoDia": "https://hdocurso.com.br/cursos-preparatorios-militares/preparatorio-espcex/2017/provas/2017-espcex-2-dia-matgeohising-modelo-d.pdf",
+      "disciplinas": {
+        "Português": {
+          "Interpretação de texto": [1],
+          "Figuras de linguagem": [2],
+          "Semântica e coesão": [3, 4],
+          "Gramática": [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
+          "Escolas literárias": [17],
+          "Barroco": [18],
+          "Teoria literária e poesia": [19],
+          "Romantismo": [20]
+        },
+        "Física": {
+          "Eletrodinâmica (circuitos)": [21, 26],
+          "Dinâmica (leis de Newton)": [22],
+          "Óptica": [23],
+          "Estática e hidrostática": [24, 32],
+          "Impulso e quantidade de movimento": [25],
+          "Trabalho, energia e potência": [27],
+          "Magnetismo e eletromagnetismo": [28],
+          "Termologia e calorimetria": [29],
+          "Eletrostática": [30],
+          "Cinemática": [31]
+        },
+        "Química": {
+          "Termoquímica": [33, 41],
+          "Estequiometria": [34],
+          "Cinética química": [35, 36],
+          "Propriedades da matéria e separação de misturas": [37],
+          "Atomística e tabela periódica": [38, 39],
+          "Reações orgânicas e polímeros": [40],
+          "Eletroquímica": [42],
+          "Soluções": [43],
+          "Radioatividade": [44]
+        },
+        "Matemática": {
+          "Funções (afim e quadrática)": [1],
+          "Probabilidade": [2],
+          "Geometria plana": [3, 8, 18],
+          "Trigonometria": [4, 12, 20],
+          "Análise combinatória": [5],
+          "Geometria espacial": [6, 10, 11],
+          "Polinômios e números complexos": [7, 19],
+          "Geometria analítica": [9, 13],
+          "Equações e inequações": [14],
+          "Matrizes, determinantes e sistemas": [15],
+          "Função exponencial e logaritmo": [16, 17]
+        },
+        "Geografia": {
+          "Questões ambientais": [21],
+          "Cartografia": [22, 23],
+          "População e migrações": [24, 30],
+          "Globalização e geopolítica": [25, 29, 31],
+          "Geologia e relevo": [26],
+          "Indústria e energia": [27, 28],
+          "Clima": [32]
+        },
+        "História": {
+          "Idade Moderna": [33, 36],
+          "Brasil Colônia": [34, 35, 39],
+          "Guerras mundiais e entreguerras": [37, 40],
+          "Brasil Império": [38],
+          "Revoluções e século XIX": [41],
+          "Guerra Fria e mundo contemporâneo": [42],
+          "Era Vargas": [43],
+          "Primeira República": [44]
+        },
+        "Inglês": {
+          "Interpretação de texto": [45, 47, 48, 51, 53, 56],
+          "Vocabulário e expressões": [46, 49, 52],
+          "Gramática": [50, 54, 55]
+        }
+      }
+    },
+    {
+      "slug": "espcex-2018",
+      "edicao": "EsPCEx 2018",
+      "prova": "https://hdocurso.com.br/cursos-preparatorios-militares/preparatorio-espcex/2018/provas/2018-espcex-1-dia-portquifis-modelo-a.pdf",
+      "segundoDia": "https://hdocurso.com.br/cursos-preparatorios-militares/preparatorio-espcex/2018/provas/2018-espcex-2-dia-matgeohising-modelo-d.pdf",
+      "disciplinas": {
+        "Português": {
+          "Interpretação de texto": [1, 2, 4],
+          "Semântica e coesão": [3, 12],
+          "Gramática": [5, 6, 7, 8, 9, 10, 11, 13, 14, 15, 16],
+          "Parnasianismo e Simbolismo": [17],
+          "Realismo e Naturalismo": [18],
+          "Romantismo": [19],
+          "Modernismo": [20]
+        },
+        "Física": {
+          "Termodinâmica": [21],
+          "Magnetismo e eletromagnetismo": [22],
+          "Eletrodinâmica (circuitos)": [23, 24],
+          "Dinâmica (leis de Newton)": [25],
+          "Eletrostática": [26],
+          "Óptica": [27],
+          "Estática e hidrostática": [28],
+          "Trabalho, energia e potência": [29],
+          "Ondulatória e acústica": [30, 32],
+          "Cinemática": [31]
+        },
+        "Química": {
+          "Estequiometria": [33, 34, 40, 44],
+          "Soluções": [35],
+          "Equilíbrio químico e pH": [36],
+          "Atomística e tabela periódica": [37, 38],
+          "Química orgânica: funções e isomeria": [39],
+          "Eletroquímica": [41],
+          "Cinética química": [42],
+          "Termoquímica": [43]
+        },
+        "Matemática": {
+          "Geometria espacial": [1, 7],
+          "Funções (afim e quadrática)": [2, 11, 12],
+          "Funções e domínio": [3],
+          "Matrizes, determinantes e sistemas": [4],
+          "Função exponencial e logaritmo": [5],
+          "Geometria analítica": [6, 8, 16],
+          "Função modular": [9],
+          "Trigonometria": [10],
+          "Sequências (PA e PG)": [13],
+          "Geometria plana": [14, 15, 20],
+          "Análise combinatória": [17],
+          "Polinômios e números complexos": [18, 19]
+        },
+        "Geografia": {
+          "Hidrografia": [21],
+          "Geologia e relevo": [22],
+          "Globalização e geopolítica": [23, 25, 26],
+          "Indústria e energia": [24, 28, 31],
+          "Clima": [27],
+          "Cartografia": [29],
+          "Geografia regional do Brasil": [30],
+          "Agropecuária e espaço rural": [32]
+        },
+        "História": {
+          "Idade Moderna": [33, 34, 37],
+          "Brasil Colônia": [35, 36],
+          "América: pré-colombiana e independências": [38, 40],
+          "Revoluções e século XIX": [39, 43],
+          "Brasil Império": [41],
+          "Primeira República": [42],
+          "Brasil 1945–1964": [44]
+        },
+        "Inglês": {
+          "Gramática": [45, 46, 49, 52],
+          "Interpretação de texto": [47, 48, 53, 54, 55],
+          "Vocabulário e expressões": [50, 51, 56]
+        }
+      }
+    },
+    {
+      "slug": "espcex-2019",
+      "edicao": "EsPCEx 2019",
+      "prova": "https://hdocurso.com.br/cursos-preparatorios-militares/preparatorio-espcex/2019/provas/2019%20-%20EsPCEx%20-%20PORTFISQUI%20-%20MODELO%20B.pdf",
+      "segundoDia": "https://hdocurso.com.br/cursos-preparatorios-militares/preparatorio-espcex/2019/provas/2019%20-%20EsPCEx%20-%20MATGEOHISING-%20MODELO%20D.pdf",
+      "disciplinas": {
+        "Português": {
+          "Gramática": [1, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
+          "Interpretação de texto": [2, 4],
+          "Semântica e coesão": [3],
+          "Romantismo": [17],
+          "Arcadismo": [18],
+          "Teoria literária e poesia": [19],
+          "Classicismo": [20]
+        },
+        "Física": {
+          "Eletrostática": [21],
+          "Dinâmica (leis de Newton)": [22, 29],
+          "Cinemática": [23, 26],
+          "Eletrodinâmica (circuitos)": [24],
+          "Óptica": [25],
+          "Ondulatória e acústica": [27],
+          "Termodinâmica": [28],
+          "Estática e hidrostática": [30, 31],
+          "Magnetismo e eletromagnetismo": [32]
+        },
+        "Química": {
+          "Estequiometria": [33, 34],
+          "Termoquímica": [35],
+          "Química orgânica: funções e isomeria": [36],
+          "Ligações e geometria molecular": [37, 43],
+          "Reações orgânicas e polímeros": [38],
+          "Funções inorgânicas": [39],
+          "Equilíbrio químico e pH": [40],
+          "Eletroquímica": [41],
+          "Atomística e tabela periódica": [42],
+          "Propriedades da matéria e separação de misturas": [44]
+        },
+        "Matemática": {
+          "Polinômios e números complexos": [1, 2],
+          "Funções (afim e quadrática)": [3, 19],
+          "Geometria plana": [4, 7, 11],
+          "Análise combinatória": [5, 14],
+          "Trigonometria": [6],
+          "Geometria espacial": [8, 9, 13, 17, 18],
+          "Matrizes, determinantes e sistemas": [10, 16],
+          "Geometria analítica": [12],
+          "Funções e domínio": [15],
+          "Probabilidade": [20]
+        },
+        "Geografia": {
+          "Globalização e geopolítica": [21, 27],
+          "Cartografia": [22, 25, 28],
+          "Geologia e relevo": [23],
+          "Hidrografia": [24],
+          "Clima": [26, 29],
+          "População e migrações": [30],
+          "Vegetação e biomas": [31],
+          "Indústria e energia": [32]
+        },
+        "História": {
+          "Idade Média": [33],
+          "Idade Moderna": [34, 35, 36, 38],
+          "Brasil Colônia": [37],
+          "Revoluções e século XIX": [39],
+          "América: pré-colombiana e independências": [40],
+          "Primeira República": [41],
+          "Era Vargas": [42],
+          "Guerra Fria e mundo contemporâneo": [43],
+          "Nova República": [44]
+        },
+        "Inglês": {
+          "Vocabulário e expressões": [45, 49, 55],
+          "Gramática": [46, 50, 51, 52, 54],
+          "Interpretação de texto": [47, 48, 53, 56]
+        }
+      }
+    },
+    {
+      "slug": "espcex-2020",
+      "edicao": "EsPCEx 2020",
+      "prova": "https://hdocurso.com.br/cursos-preparatorios-militares/preparatorio-espcex/2020/provas/2020%20-%20EsPCEx%20-%20PORTFISQUI%20-%20MODELO%20A.pdf",
+      "segundoDia": "https://hdocurso.com.br/cursos-preparatorios-militares/preparatorio-espcex/2020/provas/2020%20-%20EsPCEx%20-%20MATGEOHISING-%20MODELO%20D.pdf",
+      "disciplinas": {
+        "Português": {
+          "Interpretação de texto": [1, 2, 4],
+          "Semântica e coesão": [3],
+          "Gramática": [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+          "Figuras de linguagem": [16],
+          "Parnasianismo e Simbolismo": [17],
+          "Modernismo": [18],
+          "Romantismo": [19],
+          "Pré-Modernismo": [20]
+        },
+        "Física": {
+          "Óptica": [21],
+          "Impulso e quantidade de movimento": [22],
+          "Cinemática": [23],
+          "Ondulatória e acústica": [24],
+          "Eletrostática": [25],
+          "Termodinâmica": [26],
+          "Estática e hidrostática": [27, 31],
+          "Magnetismo e eletromagnetismo": [28, 29],
+          "Eletrodinâmica (circuitos)": [30],
+          "Dinâmica (leis de Newton)": [32]
+        },
+        "Química": {
+          "Química orgânica: funções e isomeria": [33, 41],
+          "Estequiometria": [34, 35],
+          "Termoquímica": [36],
+          "Soluções": [37],
+          "Propriedades da matéria e separação de misturas": [38, 42],
+          "Gases": [39],
+          "Atomística e tabela periódica": [40],
+          "Radioatividade": [43],
+          "Eletroquímica": [44]
+        },
+        "Matemática": {
+          "Geometria plana": [1, 6, 13, 14, 20],
+          "Análise combinatória": [2, 8],
+          "Polinômios e números complexos": [3, 18],
+          "Funções (afim e quadrática)": [4],
+          "Geometria analítica": [5, 11, 17, 19],
+          "Probabilidade": [7],
+          "Geometria espacial": [9, 12],
+          "Sequências (PA e PG)": [10],
+          "Matrizes, determinantes e sistemas": [15],
+          "Funções e domínio": [16]
+        },
+        "Geografia": {
+          "Globalização e geopolítica": [21, 22, 25, 26, 27, 29, 32],
+          "População e migrações": [23],
+          "Vegetação e biomas": [24, 31],
+          "Geografia regional do Brasil": [28],
+          "Indústria e energia": [30]
+        },
+        "História": {
+          "Idade Moderna": [33, 34, 35],
+          "Brasil Colônia": [36],
+          "Revoluções e século XIX": [37, 39],
+          "América: pré-colombiana e independências": [38],
+          "Brasil Império": [40],
+          "Primeira República": [41],
+          "Guerras mundiais e entreguerras": [42],
+          "Guerra Fria e mundo contemporâneo": [43, 44]
+        },
+        "Inglês": {
+          "Gramática": [45, 51, 52, 55],
+          "Vocabulário e expressões": [46, 48, 49, 50, 54],
+          "Interpretação de texto": [47, 53, 56]
+        }
+      }
+    },
+    {
+      "slug": "espcex-2021",
+      "edicao": "EsPCEx 2021",
+      "prova": "https://hdocurso.com.br/cursos-preparatorios-militares/preparatorio-espcex/2021/provas/2021%20-%20EsPCEx%20-%20PORTFISQUI%20-%20MODELO%20A.pdf",
+      "segundoDia": "https://hdocurso.com.br/cursos-preparatorios-militares/preparatorio-espcex/2021/provas/2021%20-%20EsPCEx%20-%20MATGEOHISING-%20MODELO%20D.pdf",
+      "disciplinas": {
+        "Português": {
+          "Interpretação de texto": [1, 2, 3, 4],
+          "Gramática": [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
+          "Realismo e Naturalismo": [17],
+          "Escolas literárias": [18, 20],
+          "Teoria literária e poesia": [19]
+        },
+        "Física": {
+          "Grandezas, medidas e vetores": [21],
+          "Termologia e calorimetria": [22],
+          "Cinemática": [23, 30],
+          "Impulso e quantidade de movimento": [24],
+          "Eletrostática": [25, 26],
+          "Termodinâmica": [27],
+          "Ondulatória e acústica": [28],
+          "Estática e hidrostática": [29, 32],
+          "Óptica": [31]
+        },
+        "Química": {
+          "Radioatividade": [33],
+          "Propriedades da matéria e separação de misturas": [34],
+          "Atomística e tabela periódica": [35],
+          "Soluções": [36],
+          "Ligações e geometria molecular": [37],
+          "Estequiometria": [38, 39],
+          "Eletroquímica": [40],
+          "Cinética química": [41],
+          "Reações orgânicas e polímeros": [42, 43],
+          "Equilíbrio químico e pH": [44]
+        },
+        "Matemática": {
+          "Polinômios e números complexos": [1, 3, 4, 5],
+          "Análise combinatória": [2, 11],
+          "Equações e inequações": [6, 14],
+          "Função exponencial e logaritmo": [7],
+          "Função modular": [8],
+          "Geometria plana": [9],
+          "Geometria espacial": [10, 12, 18],
+          "Lógica e conjuntos": [13],
+          "Matrizes, determinantes e sistemas": [15, 16],
+          "Geometria analítica": [17, 19],
+          "Funções e domínio": [20]
+        },
+        "Geografia": {
+          "Cartografia": [21, 29, 31],
+          "Globalização e geopolítica": [22, 23, 25, 26],
+          "Indústria e energia": [24, 32],
+          "Clima": [27],
+          "Vegetação e biomas": [28],
+          "População e migrações": [30]
+        },
+        "História": {
+          "Idade Moderna": [33, 41],
+          "Revoluções e século XIX": [34],
+          "Ditadura militar": [35],
+          "Primeira República": [36],
+          "Era Vargas": [37],
+          "Brasil Império": [38],
+          "Guerra Fria e mundo contemporâneo": [39],
+          "Guerras mundiais e entreguerras": [40],
+          "Brasil Colônia": [42],
+          "Idade Média": [43],
+          "América: pré-colombiana e independências": [44]
+        },
+        "Inglês": {
+          "Gramática": [45, 47, 49, 52, 53, 54],
+          "Vocabulário e expressões": [46, 48, 55],
+          "Interpretação de texto": [50, 51, 56]
+        }
+      }
+    },
+    {
+      "slug": "espcex-2022",
+      "edicao": "EsPCEx 2022",
+      "prova": "https://hdocurso.com.br/cursos-preparatorios-militares/preparatorio-espcex/2022/provas/2022%20PROVA%20DIA%201%20MODELO%20A.pdf",
+      "segundoDia": "https://hdocurso.com.br/cursos-preparatorios-militares/preparatorio-espcex/2022/provas/2022%20PROVA%20DIA%202%20MODELO%20D.pdf",
+      "disciplinas": {
+        "Português": {
+          "Interpretação de texto": [1, 3, 4],
+          "Semântica e coesão": [2],
+          "Gramática": [5, 6, 7, 8, 9, 12, 13, 14, 15, 16],
+          "Figuras de linguagem": [10, 11],
+          "Modernismo": [17],
+          "Escolas literárias": [18],
+          "Romantismo": [19],
+          "Realismo e Naturalismo": [20]
+        },
+        "Física": {
+          "Termologia e calorimetria": [21],
+          "Termodinâmica": [22],
+          "Cinemática": [23, 25],
+          "Dinâmica (leis de Newton)": [24],
+          "Impulso e quantidade de movimento": [26],
+          "Eletrodinâmica (circuitos)": [27],
+          "Ondulatória e acústica": [28],
+          "Magnetismo e eletromagnetismo": [29, 31],
+          "Óptica": [30],
+          "Estática e hidrostática": [32]
+        },
+        "Química": {
+          "Equilíbrio químico e pH": [33],
+          "Estequiometria": [34, 41],
+          "Atomística e tabela periódica": [35, 43],
+          "Ligações e geometria molecular": [36],
+          "Funções inorgânicas": [37],
+          "Soluções": [38],
+          "Eletroquímica": [39],
+          "Reações orgânicas e polímeros": [40],
+          "Radioatividade": [42],
+          "Química orgânica: funções e isomeria": [44]
+        },
+        "Matemática": {
+          "Funções (afim e quadrática)": [1],
+          "Função exponencial e logaritmo": [2],
+          "Geometria plana": [3, 13],
+          "Geometria analítica": [4],
+          "Análise combinatória": [5, 8],
+          "Matrizes, determinantes e sistemas": [6, 15, 16],
+          "Sequências (PA e PG)": [7],
+          "Probabilidade": [9],
+          "Geometria espacial": [10, 14],
+          "Funções e domínio": [11, 12],
+          "Polinômios e números complexos": [17, 18, 20],
+          "Trigonometria": [19]
+        },
+        "Geografia": {
+          "Cartografia": [21],
+          "Globalização e geopolítica": [22, 26],
+          "Clima": [23],
+          "Geologia e relevo": [24],
+          "Geografia regional do Brasil": [25],
+          "Vegetação e biomas": [27],
+          "Urbanização": [28, 32],
+          "População e migrações": [29],
+          "Indústria e energia": [30],
+          "Hidrografia": [31]
+        },
+        "História": {
+          "Revoluções e século XIX": [33],
+          "Idade Média": [34],
+          "Idade Moderna": [35, 36],
+          "Guerra Fria e mundo contemporâneo": [37, 38, 43],
+          "Brasil Colônia": [39, 40],
+          "Primeira República": [41],
+          "Brasil 1945–1964": [42],
+          "Brasil Império": [44]
+        },
+        "Inglês": {
+          "Interpretação de texto": [45, 49, 50, 51, 52, 56],
+          "Vocabulário e expressões": [46, 54],
+          "Gramática": [47, 48, 53, 55]
+        }
+      }
+    },
+    {
+      "slug": "espcex-2023",
+      "edicao": "EsPCEx 2023",
+      "prova": "https://hdocurso.com.br/cursos-preparatorios-militares/preparatorio-espcex/2023/provas/2023-modelo-a-1-dia-de-prova.pdf",
+      "segundoDia": "https://hdocurso.com.br/cursos-preparatorios-militares/preparatorio-espcex/2023/provas/2023-modelo-d-2-dia-de-prova.pdf",
+      "disciplinas": {
+        "Português": {
+          "Interpretação de texto": [1, 2],
+          "Figuras de linguagem": [3],
+          "Gramática": [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
+          "Romantismo": [17],
+          "Realismo e Naturalismo": [18],
+          "Pré-Modernismo": [19],
+          "Modernismo": [20]
+        },
+        "Física": {
+          "Cinemática": [21, 23],
+          "Impulso e quantidade de movimento": [22],
+          "Ondulatória e acústica": [24],
+          "Óptica": [25],
+          "Estática e hidrostática": [26, 27],
+          "Termodinâmica": [28],
+          "Termologia e calorimetria": [29],
+          "Eletrodinâmica (circuitos)": [30],
+          "Eletrostática": [31],
+          "Magnetismo e eletromagnetismo": [32]
+        },
+        "Química": {
+          "Reações orgânicas e polímeros": [33, 41, 43],
+          "Estequiometria": [34, 44],
+          "Cinética química": [35],
+          "Ligações e geometria molecular": [36],
+          "Termoquímica": [37],
+          "Eletroquímica": [38],
+          "Equilíbrio químico e pH": [39],
+          "Soluções": [40],
+          "Gases": [42]
+        },
+        "Matemática": {
+          "Matrizes, determinantes e sistemas": [1, 14],
+          "Polinômios e números complexos": [2, 19],
+          "Análise combinatória": [3, 16],
+          "Equações e inequações": [4],
+          "Geometria plana": [5],
+          "Funções e domínio": [6],
+          "Geometria espacial": [7, 10],
+          "Funções (afim e quadrática)": [8],
+          "Geometria analítica": [9, 17, 18],
+          "Probabilidade": [11],
+          "Trigonometria": [12],
+          "Função exponencial e logaritmo": [13, 20],
+          "Lógica e conjuntos": [15]
+        },
+        "Geografia": {
+          "Globalização e geopolítica": [21, 22, 27, 29],
+          "Cartografia": [23],
+          "Indústria e energia": [24],
+          "Agropecuária e espaço rural": [25],
+          "População e migrações": [26, 32],
+          "Urbanização": [28],
+          "Geografia regional do Brasil": [30],
+          "Geologia e relevo": [31]
+        },
+        "História": {
+          "Primeira República": [33, 40],
+          "Brasil Império": [34, 36],
+          "Era Vargas": [35],
+          "Idade Média": [37, 43],
+          "América: pré-colombiana e independências": [38],
+          "Guerra Fria e mundo contemporâneo": [39, 42],
+          "Revoluções e século XIX": [41],
+          "Idade Moderna": [44]
+        },
+        "Inglês": {
+          "Gramática": [45, 46, 48, 49, 55],
+          "Interpretação de texto": [47, 51, 52, 53, 56],
+          "Vocabulário e expressões": [50, 54]
+        }
+      }
+    },
+    {
       "slug": "eear-2023-cfs-1",
       "edicao": "CFS 1/2023",
       "prova": "https://pijudjmhdebhnnnzbifl.supabase.co/storage/v1/object/public/materiais/provas/eear/eumilitar-eear-cfs-1-2023-demais-especialidades-exceto-controle-de.pdf",
@@ -583,6 +1131,91 @@
         "Gramática": [50, 51, 52, 54],
       },
     } },
+    {
+      "slug": "espcex-2026",
+      "edicao": "EsPCEx 2026",
+      "prova": "https://vaiconcursos.com/questoes/prova/espcex-concurso-de-admissao-2026-2027-exame-intelectual-1o-dia-portugues-redacao-897/",
+      "segundoDia": "https://vaiconcursos.com/questoes/prova/espcex-concurso-de-admissao-2026-2027-exame-intelectual-2o-dia-matematica-geogra-896/",
+      "disciplinas": {
+        "Português": {
+          "Discurso e gêneros textuais": [1, 16, 18],
+          "Semântica e coesão": [2, 3, 11, 15, 17, 19],
+          "Gramática": [4, 12, 13, 20],
+          "Figuras de linguagem": [5, 9],
+          "Escolas literárias": [6],
+          "Arcadismo": [7, 8, 10],
+          "Teoria literária e poesia": [14]
+        },
+        "Física": {
+          "Cinemática": [21],
+          "Ondulatória e acústica": [22, 29],
+          "Trabalho, energia e potência": [23],
+          "Gravitação": [24],
+          "Termodinâmica": [25],
+          "Termologia e calorimetria": [26],
+          "Óptica": [27, 28],
+          "Eletrostática": [30],
+          "Eletrodinâmica (circuitos)": [31, 32]
+        },
+        "Química": {
+          "Atomística e tabela periódica": [33, 34],
+          "Estequiometria": [35, 38],
+          "Soluções": [36],
+          "Forças intermoleculares": [37],
+          "Termoquímica": [39],
+          "Eletroquímica": [40],
+          "Equilíbrio químico e pH": [41],
+          "Radioatividade": [42],
+          "Reações orgânicas e polímeros": [43, 44]
+        },
+        "Matemática": {
+          "Funções (afim e quadrática)": [1],
+          "Lógica e conjuntos": [2],
+          "Função modular": [3],
+          "Função exponencial e logaritmo": [4, 10],
+          "Sequências (PA e PG)": [5],
+          "Geometria plana": [6, 16, 17],
+          "Polinômios e números complexos": [7, 8],
+          "Análise combinatória": [9],
+          "Matrizes, determinantes e sistemas": [11, 15],
+          "Geometria espacial": [12, 19, 20],
+          "Geometria analítica": [13],
+          "Probabilidade": [14],
+          "Razão e proporção": [18]
+        },
+        "Geografia": {
+          "Cartografia": [21],
+          "Clima": [22],
+          "Globalização e geopolítica": [23],
+          "Urbanização": [24, 32],
+          "Indicadores socioeconômicos": [25],
+          "Geologia e relevo": [26],
+          "Questões ambientais": [27],
+          "Geografia regional do Brasil": [28],
+          "Indústria e energia": [29],
+          "Agropecuária e espaço rural": [30],
+          "População e migrações": [31]
+        },
+        "História": {
+          "Idade Média": [33, 35],
+          "Idade Moderna": [34],
+          "América: pré-colombiana e independências": [36],
+          "Brasil Colônia": [37],
+          "Revoluções e século XIX": [38],
+          "Brasil Império": [39],
+          "Guerras mundiais e entreguerras": [40],
+          "Primeira República": [41],
+          "Era Vargas": [42],
+          "Guerra Fria e mundo contemporâneo": [43],
+          "Brasil 1945–1964": [44]
+        },
+        "Inglês": {
+          "Interpretação de texto": [45, 47, 48, 54],
+          "Vocabulário e expressões": [46, 50, 52, 55, 56],
+          "Gramática": [49, 51, 53]
+        }
+      }
+    },
   ];
   const slugify = text => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-$/, "");
   for (const [key, name] of [["eear", "EEAR"], ["espcex", "EsPCEx"]]) {
@@ -606,6 +1239,7 @@
           for (const number of numbers) topics.get(topic).push({
             edicao: edition.edicao, questao: Math.abs(number),
             rotulo: edition.edicao + (esp ? " · " + dia + "º dia" : ""),
+            ...(edition.segundoDia && dia === 2 ? {fonte: edition.segundoDia} : {}),
             anulada: number < 0,
           });
         }
@@ -623,11 +1257,11 @@
       return {id, title, exam: key, total, topics};
     });
     window.atlasDados.vestibulares[key] = {
-      name, period: esp ? "Concursos 2024 e 2025 · dois dias de prova" : "CFS 1 e 2 de 2023 a 2027",
+      name, period: esp ? "Concursos de 2017 a 2026 · dois dias de prova" : "CFS 1 e 2 de 2023 a 2027",
       total: sections.reduce((n,s) => n + s.total, 0), subjects: sections, papers,
-      source: papers[papers.length-1].prova, classification: esp ? "Classificação por assunto: mthedu. " : "Classificação pelo Atlas nos cadernos de 2023, 2024 e CFS 2/2027 e pelo catálogo mthedu nas demais aplicações. ",
-      note: (esp ? "200 questões objetivas de duas edições, 44 do primeiro dia e 56 do segundo em cada edição. Literatura integra Português; redação fica fora da contagem. " : "960 questões de dez aplicações, 24 por disciplina em cada caderno. No CFS 2/2027 foi utilizado o caderno de Controle de Tráfego Aéreo (código 80), com gabarito provisório. A variante de inglês pode diferir entre especialidades. ") +
-        "Uma categoria por posição impressa, incluindo anuladas. As marcações de anulação seguem os gabaritos consultados" + (esp ? "; para 2024 foi consultado apenas o catálogo de questões" : "") + ". A incidência descreve esta amostra.",
+      source: papers[papers.length-1].prova, classification: esp ? "Classificação por assunto: Atlas nos cadernos de 2017–2023, mthedu (2024–2025) e Atlas com base no catálogo Vai Concursos (2026). " : "Classificação pelo Atlas nos cadernos de 2023, 2024 e CFS 2/2027 e pelo catálogo mthedu nas demais aplicações. ",
+      note: (esp ? "1.000 questões objetivas de dez edições, 44 do primeiro dia e 56 do segundo em cada edição. Literatura integra Português; redação fica fora da contagem. " : "960 questões de dez aplicações, 24 por disciplina em cada caderno. No CFS 2/2027 foi utilizado o caderno de Controle de Tráfego Aéreo (código 80), com gabarito provisório. A variante de inglês pode diferir entre especialidades. ") +
+        "Uma categoria por posição impressa, incluindo anuladas. As marcações de anulação seguem os gabaritos consultados" + (esp ? "; o status de anulação não foi verificado nas edições de 2017 a 2024 e de 2026" : "") + ". A incidência descreve esta amostra.",
     };
   }
 })();

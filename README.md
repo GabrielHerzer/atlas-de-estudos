@@ -75,6 +75,8 @@ As tabelas registram o trabalho pendente. Quando uma primeira versão já existe
 
 **Pontos** estimam esforço relativo de implementação, curadoria e validação. A escala é 1 e 2 para dificuldade baixa, 3 e 5 para média, 8 para alta e 13 para muito alta. Itens de 13 pontos devem ser divididos antes da execução.
 
+Consulte o [roteiro semanal](Roteiro.md) para acompanhar as próximas entregas.
+
 ### Produto e experiência de estudo
 
 | Funcionalidade | Impacto | Dificuldade | Próxima entrega | Pontos | Prioridade |
@@ -83,14 +85,14 @@ As tabelas registram o trabalho pendente. Quando uma primeira versão já existe
 | Progresso por tópico | Alto | Baixa | MVP. Conferir persistência no navegador e preservar marcações ao trocar de prova. | 2 | P0 |
 | Incidência com fontes | Alto | Alta | MVP. Mostrar edição, fase, fonte e cobertura da amostra para um recorte pequeno. | 8 | P0 |
 | Piloto e feedback | Alto | Baixa | Fechamento do MVP. Testar com cinco estudantes durante sete dias. | 2 | P0 |
-| Árvore de pré-requisitos | Alto | Média | Primeira versão na branch de funcionalidade. Revisar as dependências com foco em Matemática e validar a navegação antes de integrar. | 5 | P1 |
+| Árvore de pré-requisitos | Alto | Média | Primeira versão na branch de funcionalidade. Concluir os ajustes finais e validar a navegação antes do merge na main. | 5 | P1 |
 | Calendário de estudos | Alto | A estimar | Redesenhar o calendário para facilitar a leitura do mês, do dia selecionado e dos tópicos agendados no celular e no computador. Preservar o agendamento pelo livrinho. | — | A definir |
 | Mapa de todas as matérias por vestibular | A avaliar | A estimar | Avaliar na prévia local se o estudante encontra uma matéria, acompanha um ramo e retorna ao centro com facilidade. Decidir sobre a integração após o teste. | — | A definir |
-| Revisões e estimativa de retenção | Médio | Média | Após registrar revisões e acertos. Começar com intervalos simples e faixas de revisão. | 5 | P1 |
+| Revisões e estimativa de retenção | Médio | Média | Testar a barra de revisão descrita no roteiro semanal. | 5 | P1 |
 | Planejador de estudos por regras | Alto | Média | Após validar prioridades e pré-requisitos. Gerar uma agenda editável que caiba no tempo disponível. | 5 | P1 |
 | Conta e sincronização de progresso | Alto | Alta | Beta online. Validar o fluxo de conta e sincronização de ponta a ponta. Preservar os registros locais na primeira sincronização. | 8 | P2 |
 | Planejador de estudos com IA | Alto potencial | Alta | Após validar o plano por regras. Oferecer ajustes sob demanda e conferir se cabem na agenda. | 8 | P2 |
-| Banco de questões | Alto potencial | Muito alta | Expansão. O registro manual de exercícios e acertos já existe. Para praticar dentro do Atlas, organizar questões e gabaritos verificados por tópico. | 13 | P3 |
+| Banco de questões | Alto potencial | Muito alta | Expansão. O registro manual de exercícios e acertos já existe. Planejar a aplicação de exercícios e o acesso ao banco por tópico. | 13 | P3 |
 | Simulados cronometrados | Médio | Alta | Expansão, após organizar questões e gabaritos do primeiro vestibular. | 8 | P3 |
 | Resumos e materiais por tópico | Médio | Média | Expansão. Ampliar os materiais vinculados aos tópicos e avaliar o backup de anexos locais. | 5 | P3 |
 

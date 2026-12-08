@@ -200,7 +200,14 @@
           <button type="button" data-exam="eear" aria-pressed="false">EEAR</button>
           <button type="button" data-exam="espcex" aria-pressed="false">EsPCEx</button>
           <button type="button" data-exam="esa" aria-pressed="false">ESA</button>
+          <button type="button" data-exam="unicamp" aria-pressed="false">Unicamp</button>
         </div>
+        <label id="unicamp-phase-picker" hidden>Fase da Unicamp
+          <select id="unicamp-phase">
+            <option value="unicamp">1ª fase · Objetivas</option>
+            <option value="unicamp2">2ª fase · Discursivas</option>
+          </select>
+        </label>
         <div class="exam-info">
           <h3 id="exam-heading"></h3>
           <p id="exam-period"></p>
@@ -406,6 +413,7 @@
     <script src="dados/conteudos.js"></script>
     <script src="dados/vestibulares.js"></script>
     <script src="dados/concursos-militares.js"></script>
+    <script src="dados/unicamp.js"></script>
     <script src="aplicativo.js"></script>
   </body>
 </html>

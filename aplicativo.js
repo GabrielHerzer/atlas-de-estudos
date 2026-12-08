@@ -2016,6 +2016,9 @@
     $("exam-section").hidden = !examView;
     if (examView) {
       const e = exams[selectedExam];
+      const isUnicamp = selectedExam === "unicamp" || selectedExam === "unicamp2";
+      $("unicamp-phase-picker").hidden = !isUnicamp;
+      if (isUnicamp) $("unicamp-phase").value = selectedExam;
       $("exam-heading").textContent =
         e.name + " · " + e.subjects.filter(isVisibleSubject).length + " disciplinas exibidas";
       $("exam-period").textContent =
@@ -2050,7 +2053,7 @@
       }
       $("exam-source").href = e.source;
       for (const button of document.querySelectorAll("[data-exam]"))
-        button.setAttribute("aria-pressed", String(button.dataset.exam === selectedExam));
+        button.setAttribute("aria-pressed", String(button.dataset.exam === (isUnicamp ? "unicamp" : selectedExam)));
     }
     $("search").value = "";
     $("filter").value = "all";
@@ -2165,6 +2168,9 @@
   });
   $("nav-exams").addEventListener("click", () => {
     location.hash = "vestibulares/" + selectedExam;
+  });
+  $("unicamp-phase").addEventListener("change", (event) => {
+    location.hash = "vestibulares/" + event.target.value;
   });
   $("exam-section").addEventListener("click", (e) => {
     const b = e.target.closest("[data-exam]");

@@ -686,7 +686,7 @@
           const paper = exams[s.exam].papers?.find((p) => p.edicao === question.edicao);
           const label = question.rotulo || question.edicao;
           const entry = node("li"),
-            link = node("a", "", label + " · questão " + String(question.questao).padStart(2, "0"));
+            link = node("a", "", label + " · " + (question.referencia || "questão " + String(question.questao).padStart(2, "0")));
           link.href = question.fonte || paper.prova;
           link.target = "_blank";
           link.rel = "noopener";

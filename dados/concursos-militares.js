@@ -1217,8 +1217,515 @@
       }
     },
   ];
+  edicoes.push({
+  "slug": "esa-2017",
+  "edicao": "ESA 2017",
+  "prova": "https://eumilitar.com/concursos/esa/provas-anteriores/2017/",
+  "disciplinas": {
+    "Português": {
+      "Semântica e coesão": [1],
+      "Interpretação de texto": [2],
+      "Morfologia": [3, 4, 5, 7],
+      "Ortografia e acentuação": [6],
+      "Sintaxe": [8, 9, 10, 11],
+      "Literatura e escolas literárias": [12]
+    },
+    "Matemática": {
+      "Exponenciais e logaritmos": [1],
+      "Conjuntos e lógica": [2, 7],
+      "Funções e domínio": [3],
+      "Equações e inequações": [4],
+      "Geometria espacial": [5, 9],
+      "Aritmética e proporcionalidade": [6],
+      "Geometria analítica": [8],
+      "Geometria plana": [10],
+      "Funções afim e quadrática": [11],
+      "Polinômios e complexos": [12]
+    },
+    "História": {
+      "Era Vargas": [1],
+      "República após 1985": [2],
+      "Brasil Império": [3],
+      "Expansão marítima europeia": [4],
+      "Primeira República": [5],
+      "Brasil Colônia": [6]
+    },
+    "Geografia": {
+      "Hidrografia": [1],
+      "Meio ambiente": [2],
+      "Indústria e energia": [3],
+      "Clima": [4],
+      "Vegetação e biomas": [5],
+      "Regiões e território": [6]
+    }
+  }
+});
+  edicoes.push({
+  "slug": "esa-2018",
+  "edicao": "ESA 2018",
+  "prova": "https://eumilitar.com/concursos/esa/provas-anteriores/2018/",
+  "disciplinas": {
+    "Português": {
+      "Morfologia": [1, 6, 7],
+      "Sintaxe": [2, 3, 5, 8, 9],
+      "Semântica e coesão": [4],
+      "Figuras e funções da linguagem": [10],
+      "Pontuação": [11],
+      "Literatura e escolas literárias": [12]
+    },
+    "Matemática": {
+      "Aritmética e proporcionalidade": [1, 11],
+      "Funções e domínio": [2, 10],
+      "Conjuntos e lógica": [3],
+      "Funções afim e quadrática": [4],
+      "Geometria plana": [5],
+      "Polinômios e complexos": [6],
+      "Análise combinatória": [7],
+      "Exponenciais e logaritmos": [8],
+      "Matrizes e sistemas": [9],
+      "Progressões": [12]
+    },
+    "História": {
+      "Brasil Colônia": [1, 2],
+      "Brasil Império": [3],
+      "Primeira República": [4, 6],
+      "Ditadura militar": [5]
+    },
+    "Geografia": {
+      "Urbanização": [1],
+      "Transportes": [2],
+      "Clima": [3],
+      "Regiões e território": [4],
+      "Indústria e energia": [5, 6]
+    }
+  }
+});
+  edicoes.push({
+  "slug": "esa-2019",
+  "edicao": "ESA 2019",
+  "prova": "https://eumilitar.com/concursos/esa/provas-anteriores/2019/",
+  "disciplinas": {
+    "Português": {
+      "Interpretação de texto": [1, 2],
+      "Semântica e coesão": [3],
+      "Figuras e funções da linguagem": [4, 8],
+      "Morfologia": [5, 7, 10],
+      "Ortografia e acentuação": [6],
+      "Sintaxe": [9, 11],
+      "Concordância e regência": [12]
+    },
+    "Matemática": {
+      "Geometria espacial": [1],
+      "Conjuntos e lógica": [2],
+      "Progressões": [3],
+      "Trigonometria": [4],
+      "Polinômios e complexos": [5, 9, 12],
+      "Análise combinatória": [6],
+      "Funções e domínio": [7],
+      "Matrizes e sistemas": [8],
+      "Equações e inequações modulares": [10],
+      "Geometria plana": [11]
+    },
+    "História": {
+      "Brasil Colônia": [1, 4, 5],
+      "Era Vargas": [2, 3],
+      "Brasil Império": [6]
+    },
+    "Geografia": {
+      "Regiões e território": [1],
+      "Recursos minerais": [2],
+      "Clima": [3],
+      "Indústria e energia": [4, 5],
+      "População": [6]
+    },
+    "Inglês": {
+      "Interpretação de texto": [1],
+      "Estruturas gramaticais": [2, 4],
+      "Pronomes e determinantes": [3]
+    }
+  }
+});
+  edicoes.push({
+  "slug": "esa-2020",
+  "edicao": "ESA 2020",
+  "prova": "https://fenixconcursosmilitares.com.br/questoes/esa/2020",
+  "disciplinas": {
+    "Matemática": {
+      "Exponenciais e logaritmos": [1370, 1381],
+      "Probabilidade": [1371],
+      "Progressões": [1372],
+      "Aritmética e proporcionalidade": [1373, 1377],
+      "Equações e inequações modulares": [1374],
+      "Equações e inequações": [1375],
+      "Geometria espacial": [1376],
+      "Funções afim e quadrática": [1378],
+      "Polinômios e complexos": [1379],
+      "Geometria analítica": [1380]
+    },
+    "Português": {
+      "Ortografia e acentuação": [1382, 1393, 1395, 1403],
+      "Interpretação de texto": [1383, 1399],
+      "Sintaxe": [1384],
+      "Concordância e regência": [1386],
+      "Morfologia": [1402],
+      "Literatura e escolas literárias": [1385, 1397, 1401]
+    },
+    "História": {
+      "Brasil Império": [1405, 1406, 1419],
+      "Era Vargas": [1411],
+      "Brasil Colônia": [1415, 1418]
+    },
+    "Geografia": {
+      "Regiões e território": [1409, 1424],
+      "Indústria e energia": [1412],
+      "Vegetação e biomas": [1414],
+      "População": [1416],
+      "Clima": [1421]
+    },
+    "Inglês": {
+      "Tempos e formas verbais": [1425],
+      "Pronomes e determinantes": [1432],
+      "Interpretação de texto": [1433],
+      "Substantivos e plural": [1435]
+    }
+  },
+  "links": {
+    "1370": "https://fenixconcursosmilitares.com.br/questoes/esa/2020/1370-mudando-para-base-3-o-log-7-obtemos",
+    "1371": "https://fenixconcursosmilitares.com.br/questoes/esa/2020/1371-qual-e-a-probabilidade-de-que-uma-dessas-pessoas-selecionada-ao-acaso",
+    "1372": "https://fenixconcursosmilitares.com.br/questoes/esa/2020/1372-se-40-x-y-5-e-uma-progressao-geometrica-de-razao-q-e-q-8-a-7-2-e-uma",
+    "1373": "https://fenixconcursosmilitares.com.br/questoes/esa/2020/1373-determine-a-distancia-real-em-quilometros-entre-duas-cidades-que-se",
+    "1374": "https://fenixconcursosmilitares.com.br/questoes/esa/2020/1374-a-solucao-da-inequacao-i3x-10i-2x-e-dada-por",
+    "1375": "https://fenixconcursosmilitares.com.br/questoes/esa/2020/1375-a-soma-dos-possiveis-valores-de-x-na-equacao-e",
+    "1376": "https://fenixconcursosmilitares.com.br/questoes/esa/2020/1376-a-area-da-superficie-de-uma-esfera-e-144-cm2-o-volume-da-esfera-e",
+    "1377": "https://fenixconcursosmilitares.com.br/questoes/esa/2020/1377-para-bombear-agua-do-mesmo-ponto-de-captacao-diretamente-para-a",
+    "1378": "https://fenixconcursosmilitares.com.br/questoes/esa/2020/1378-o-lucro-de-uma-empresa-e-dado-por-uma-lei-l-x-x-8x-7-em-que-x-e-a",
+    "1379": "https://fenixconcursosmilitares.com.br/questoes/esa/2020/1379-dado-o-polinomio-p-x-4x-3x-5x-x-2-analiseas-informacoes-a-seguir-i-o",
+    "1380": "https://fenixconcursosmilitares.com.br/questoes/esa/2020/1380-um-ponto-p-de-um-sistema-de-coordenadas-cartesianas-pertence-a-reta",
+    "1381": "https://fenixconcursosmilitares.com.br/questoes/esa/2020/1381-a-funcao-indica-o-numero-de-bacterias-existentes-em-um-recipiente-em",
+    "1382": "https://fenixconcursosmilitares.com.br/questoes/esa/2020/1382-segundo-o-acordo-ortografico-de-2009-2010-quanto-a-acentuacao-marque",
+    "1383": "https://fenixconcursosmilitares.com.br/questoes/esa/2020/1383-segundo-o-texto-a-industria-quanto-ao-desenvolvimento-sustentavel-deve",
+    "1384": "https://fenixconcursosmilitares.com.br/questoes/esa/2020/1384-leia-o-paragrafo-abaixo-e-em-seguida-marque-a-alternativa-que",
+    "1385": "https://fenixconcursosmilitares.com.br/questoes/esa/2020/1385-sobre-a-arte-barroca-brasileira-pode-se-afirmar-que",
+    "1386": "https://fenixconcursosmilitares.com.br/questoes/esa/2020/1386-de-acordo-com-a-lingua-culta-assinale-a-alternativa-correta",
+    "1393": "https://fenixconcursosmilitares.com.br/questoes/esa/2020/1393-assinale-a-alternativa-que-as-palavras-preenchem-corretamente-as",
+    "1395": "https://fenixconcursosmilitares.com.br/questoes/esa/2020/1395-assinale-a-opcao-em-que-ha-erro-de-acentuacao-grafica",
+    "1397": "https://fenixconcursosmilitares.com.br/questoes/esa/2020/1397-sobre-o-parnasianismo-e-correto-o-que-se-afirma-em",
+    "1399": "https://fenixconcursosmilitares.com.br/questoes/esa/2020/1399-segundo-o-texto-a-praticidade-do-cotidiano-atual-deve-se-em-especial-a",
+    "1401": "https://fenixconcursosmilitares.com.br/questoes/esa/2020/1401-no-barroco-e-apresentada-uma-tematica-que-expressa",
+    "1402": "https://fenixconcursosmilitares.com.br/questoes/esa/2020/1402-assinale-a-alternativa-que-apresenta-a-classificacao-correta-do",
+    "1403": "https://fenixconcursosmilitares.com.br/questoes/esa/2020/1403-marque-a-unica-opcao-em-que-a-palavra-escreve-se-sem-a-letra-h",
+    "1405": "https://fenixconcursosmilitares.com.br/questoes/esa/2020/1405-durante-a-permanencia-da-corte-portuguesa-no-brasil-1808-1821-d-joao",
+    "1406": "https://fenixconcursosmilitares.com.br/questoes/esa/2020/1406-durante-o-avanco-das-forcas-brasileiras-na-guerra-da-triplice-alianca",
+    "1409": "https://fenixconcursosmilitares.com.br/questoes/esa/2020/1409-assinale-a-alternativa-que-apresenta-os-estados-brasileiros-que",
+    "1411": "https://fenixconcursosmilitares.com.br/questoes/esa/2020/1411-durante-a-chamada-era-vargas-1930-45-houve-profundas-mudancas-em",
+    "1412": "https://fenixconcursosmilitares.com.br/questoes/esa/2020/1412-entre-1930-e-1956-a-industrializacao-brasileira-caracterizou-se-por",
+    "1414": "https://fenixconcursosmilitares.com.br/questoes/esa/2020/1414-e-urna-faixa-de-transicao-que-se-constitui-de-unidade-paisagistica",
+    "1415": "https://fenixconcursosmilitares.com.br/questoes/esa/2020/1415-entre-1580-e-1640-o-rei-da-espanha-passou-a-ser-tambem-rei-de",
+    "1416": "https://fenixconcursosmilitares.com.br/questoes/esa/2020/1416-nas-ultimas-decadas-o-brasil-vem-passando-por-significativas-mudancas",
+    "1418": "https://fenixconcursosmilitares.com.br/questoes/esa/2020/1418-no-final-do-seculo-xviii-a-colonia-brasileira-foi-palco-de-alguns",
+    "1419": "https://fenixconcursosmilitares.com.br/questoes/esa/2020/1419-ao-abdicar-do-trono-brasileiro-em-1831-e-tendo-seu-herdeiro-ainda",
+    "1421": "https://fenixconcursosmilitares.com.br/questoes/esa/2020/1421-o-clima-que-se-estende-pela-faixa-litoranea-do-nordeste-ao-sudeste",
+    "1424": "https://fenixconcursosmilitares.com.br/questoes/esa/2020/1424-o-brasil-devido-a-sua-dimensao-geografica-e-a-suas-condicoes",
+    "1425": "https://fenixconcursosmilitares.com.br/questoes/esa/2020/1425-the-president-the-new-york-times-everyday-complete-the-space-with-the",
+    "1432": "https://fenixconcursosmilitares.com.br/questoes/esa/2020/1432-my-brother-has-a-new-job-he-doesn-t-like-very-much-fill-in-the-blank",
+    "1433": "https://fenixconcursosmilitares.com.br/questoes/esa/2020/1433-according-to-the-text-it-is-correct-to-say-that",
+    "1435": "https://fenixconcursosmilitares.com.br/questoes/esa/2020/1435-the-plural-forms-of-table-box-kilo-sky-wife-and-tooth-are-respectively"
+  }
+});
+  edicoes.push({
+  "slug": "esa-2021",
+  "edicao": "ESA 2021",
+  "prova": "https://hdocurso.com.br/cursos-preparatorios-militares/preparatorio-esa/2021/provas/prova-2021-22-portugues-matematica-historia-geografia-e-ingles.pdf",
+  "disciplinas": {
+    "Matemática": {
+      "Análise combinatória": [1],
+      "Trigonometria": [2],
+      "Exponenciais e logaritmos": [3, 4],
+      "Geometria analítica": [5],
+      "Geometria espacial": [6, 7],
+      "Progressões": [8],
+      "Matrizes e sistemas": [9],
+      "Probabilidade": [10],
+      "Geometria plana": [11],
+      "Equações e inequações modulares": [12, 14],
+      "Funções afim e quadrática": [13]
+    },
+    "Português": {
+      "Interpretação de texto": [15, 16, 17],
+      "Literatura e escolas literárias": [18, 20, 24, 28],
+      "Figuras e funções da linguagem": [19],
+      "Semântica e coesão": [21],
+      "Morfologia": [22, 23, 25],
+      "Ortografia e acentuação": [26, 27]
+    },
+    "História": {
+      "Brasil Colônia": [29, 33],
+      "Expansão marítima europeia": [30, 35],
+      "Primeira República": [31, 32]
+    },
+    "Geografia": {
+      "Regiões e território": [34, 36, 40],
+      "Meio ambiente": [37],
+      "Agropecuária": [38],
+      "População": [39]
+    },
+    "Inglês": {
+      "Substantivos e plural": [41],
+      "Pronomes e determinantes": [42, 43],
+      "Tempos e formas verbais": [44, 46],
+      "Vocabulário e expressões": [45],
+      "Interpretação de texto": [47, 48, 49, 50]
+    }
+  }
+});
+  edicoes.push({
+  "slug": "esa-2022",
+  "edicao": "ESA 2022",
+  "prova": "https://hdocurso.com.br/cursos-preparatorios-militares/preparatorio-esa/2022/provas/prova-2022-23-portugues-matematica-historia-geografia-e-ingles.pdf",
+  "disciplinas": {
+    "Matemática": {
+      "Análise combinatória": [1, 3, 10],
+      "Progressões": [2, 12],
+      "Trigonometria": [4],
+      "Geometria espacial": [5, 6],
+      "Equações e inequações modulares": [7],
+      "Geometria plana": [8],
+      "Geometria analítica": [9],
+      "Aritmética e proporcionalidade": [11],
+      "Matrizes e sistemas": [13],
+      "Exponenciais e logaritmos": [14]
+    },
+    "Português": {
+      "Interpretação de texto": [15, 16, 17],
+      "Tipos e gêneros textuais": [18],
+      "Morfologia": [19, 21],
+      "Figuras e funções da linguagem": [20, 23, 28],
+      "Sintaxe": [22, 25],
+      "Ortografia e acentuação": [24],
+      "Literatura e escolas literárias": [26, 27]
+    },
+    "Geografia": {
+      "Relevo": [29],
+      "Indústria e energia": [30, 34],
+      "Agropecuária": [31],
+      "Clima": [32],
+      "Cartografia": [33]
+    },
+    "História": {
+      "Brasil Colônia": [35, 37, 39],
+      "Primeira República": [36],
+      "Brasil de 1945 a 1964": [38],
+      "Ditadura militar": [40]
+    },
+    "Inglês": {
+      "Interpretação de texto": [41, 42, 46, 47, 49],
+      "Substantivos e plural": [43],
+      "Adjetivos e advérbios": [44],
+      "Pronomes e determinantes": [45],
+      "Preposições": [48],
+      "Estruturas gramaticais": [50]
+    }
+  }
+});
+  edicoes.push({
+  "slug": "esa-2023",
+  "edicao": "ESA 2023",
+  "prova": "https://www.scribd.com/document/678278057/Prova-Geral",
+  "disciplinas": {
+    "Matemática": {
+      "Análise combinatória": [1],
+      "Aritmética e proporcionalidade": [2, 11],
+      "Progressões": [3],
+      "Exponenciais e logaritmos": [4, 6],
+      "Probabilidade": [5],
+      "Geometria plana": [7],
+      "Conjuntos e lógica": [8],
+      "Equações e inequações modulares": [9],
+      "Polinômios e complexos": [10],
+      "Trigonometria": [12],
+      "Geometria analítica": [13],
+      "Geometria espacial": [14]
+    },
+    "Português": {
+      "Interpretação de texto": [15, 19, 28],
+      "Pontuação": [16],
+      "Sintaxe": [17, 21, 26],
+      "Concordância e regência": [18, 22],
+      "Semântica e coesão": [20, 27],
+      "Figuras e funções da linguagem": [23],
+      "Literatura e escolas literárias": [24],
+      "Versificação": [25]
+    },
+    "Geografia": {
+      "Regiões e território": [29],
+      "Hidrografia": [30],
+      "Relevo": [31],
+      "Clima": [32, 33],
+      "Urbanização": [34]
+    },
+    "História": {
+      "Brasil Colônia": [35, 37, 40],
+      "Brasil Império": [36, 39],
+      "Brasil de 1945 a 1964": [38]
+    },
+    "Inglês": {
+      "Interpretação de texto": [41, 46, 50],
+      "Estruturas gramaticais": [42, 44],
+      "Tempos e formas verbais": [43, 47],
+      "Pronomes e determinantes": [45, 48, 49]
+    }
+  }
+});
+  edicoes.push({
+  "slug": "esa-2024",
+  "edicao": "ESA 2024",
+  "prova": "https://hdocurso.com.br/cursos-preparatorios-militares/preparatorio-esa/2024/provas/prova-2024-25-portugues-matematica-historia-geografia-e-ingles.pdf",
+  "disciplinas": {
+    "Matemática": {
+      "Polinômios e complexos": [1, 4],
+      "Geometria plana": [2],
+      "Análise combinatória": [3, 10],
+      "Conjuntos e lógica": [5],
+      "Progressões": [6],
+      "Geometria espacial": [7, 13],
+      "Trigonometria": [8],
+      "Funções afim e quadrática": [9],
+      "Matrizes e sistemas": [11],
+      "Probabilidade": [12],
+      "Geometria analítica": [14]
+    },
+    "Português": {
+      "Interpretação de texto": [15, 18],
+      "Sintaxe": [16, 19, 25, 26],
+      "Tipos e gêneros textuais": [17],
+      "Pontuação": [20],
+      "Literatura e escolas literárias": [21, 22, 23, 27],
+      "Morfologia": [24],
+      "Versificação": [28]
+    },
+    "História": {
+      "Era Vargas": [29],
+      "Brasil Colônia": [30, 31, 32],
+      "Brasil Império": [33],
+      "República após 1985": [34]
+    },
+    "Geografia": {
+      "Regiões e território": [35, 38],
+      "Clima": [36],
+      "População": [37],
+      "Vegetação e biomas": [39],
+      "Transportes": [40]
+    },
+    "Inglês": {
+      "Substantivos e plural": [41],
+      "Interpretação de texto": [42, 48],
+      "Tempos e formas verbais": [43, 50],
+      "Pronomes e determinantes": [44, 46, 47],
+      "Adjetivos e advérbios": [45],
+      "Estruturas gramaticais": [49]
+    }
+  }
+});
+  edicoes.push({
+  "slug": "esa-2025",
+  "edicao": "ESA 2025",
+  "prova": "https://hdocurso.com.br/cursos-preparatorios-militares/preparatorio-esa/2025/provas/prova2025-26-portugues-matematica-historia-geografia-ingles.pdf",
+  "disciplinas": {
+    "Matemática": {
+      "Funções e domínio": [1],
+      "Aritmética e proporcionalidade": [2, 4],
+      "Geometria analítica": [3],
+      "Equações e inequações": [5],
+      "Matrizes e sistemas": [6, 12],
+      "Conjuntos e lógica": [7, 8],
+      "Geometria plana": [9, 14],
+      "Progressões": [10],
+      "Exponenciais e logaritmos": [11],
+      "Análise combinatória": [13]
+    },
+    "Português": {
+      "Sintaxe": [15, 16, 17, 19, 20, 21, 23, 24, 26],
+      "Interpretação de texto": [18],
+      "Morfologia": [22],
+      "Figuras e funções da linguagem": [25],
+      "Literatura e escolas literárias": [27, 28]
+    },
+    "História": {
+      "Brasil Colônia": [29, 30, 31, 32, 34],
+      "Era Vargas": [33]
+    },
+    "Geografia": {
+      "Indústria e energia": [35, 39],
+      "Regiões e território": [36],
+      "Meio ambiente": [37, 40],
+      "Vegetação e biomas": [38]
+    },
+    "Inglês": {
+      "Interpretação de texto": [41, 43, 44, 45, 50],
+      "Adjetivos e advérbios": [42, 46],
+      "Tempos e formas verbais": [47],
+      "Estruturas gramaticais": [48],
+      "Preposições": [49]
+    }
+  }
+});
+  edicoes.push({
+  "slug": "esa-2026",
+  "edicao": "ESA 2026",
+  "prova": "https://eumilitar.com/concursos/esa/provas-anteriores/2026/",
+  "disciplinas": {
+    "Matemática": {
+      "Funções afim e quadrática": [1],
+      "Exponenciais e logaritmos": [2],
+      "Análise combinatória": [3],
+      "Geometria plana": [4],
+      "Conjuntos e lógica": [5],
+      "Estatística": [6],
+      "Polinômios e complexos": [7],
+      "Geometria espacial": [8, 10],
+      "Trigonometria": [9],
+      "Progressões": [11],
+      "Probabilidade": [12],
+      "Equações e inequações modulares": [13],
+      "Geometria analítica": [14]
+    },
+    "Português": {
+      "Pontuação": [15],
+      "Ortografia e acentuação": [16, 28],
+      "Interpretação de texto": [17, 21, 25],
+      "Figuras e funções da linguagem": [18, 27],
+      "Morfologia": [19],
+      "Sintaxe": [20, 23],
+      "Concordância e regência": [22],
+      "Semântica e coesão": [24],
+      "Literatura e escolas literárias": [26]
+    },
+    "História": {
+      "Brasil Colônia": [29],
+      "Brasil Império": [30, 31],
+      "Primeira República": [32, 33],
+      "Era Vargas": [34]
+    },
+    "Geografia": {
+      "Meio ambiente": [35],
+      "Urbanização": [36],
+      "Indústria e energia": [37, 38],
+      "Globalização": [39],
+      "População": [40]
+    },
+    "Inglês": {
+      "Preposições": [41],
+      "Substantivos e plural": [42],
+      "Estruturas gramaticais": [43],
+      "Interpretação de texto": [44, 46, 50],
+      "Adjetivos e advérbios": [45],
+      "Vocabulário e expressões": [47],
+      "Tempos e formas verbais": [48, 49]
+    }
+  }
+});
   const slugify = text => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-$/, "");
-  for (const [key, name] of [["eear", "EEAR"], ["espcex", "EsPCEx"]]) {
+  for (const [key, name] of [["eear", "EEAR"], ["espcex", "EsPCEx"], ["esa", "ESA"]]) {
     const esp = key === "espcex";
     const subjects = new Map();
     const papers = [];
@@ -1240,6 +1747,7 @@
             edicao: edition.edicao, questao: Math.abs(number),
             rotulo: edition.edicao + (esp ? " · " + dia + "º dia" : ""),
             ...(edition.segundoDia && dia === 2 ? {fonte: edition.segundoDia} : {}),
+            ...(edition.links ? {fonte: edition.links[number], referencia: "item do catálogo " + number} : {}),
             anulada: number < 0,
           });
         }
@@ -1257,10 +1765,10 @@
       return {id, title, exam: key, total, topics};
     });
     window.atlasDados.vestibulares[key] = {
-      name, period: esp ? "Concursos de 2017 a 2026 · dois dias de prova" : "CFS 1 e 2 de 2023 a 2027",
+      name, period: key === "esa" ? "Área Geral · concursos de 2017 a 2026" : esp ? "Concursos de 2017 a 2026 · dois dias de prova" : "CFS 1 e 2 de 2023 a 2027",
       total: sections.reduce((n,s) => n + s.total, 0), subjects: sections, papers,
-      source: papers[papers.length-1].prova, classification: esp ? "Classificação por assunto: Atlas nos cadernos de 2017–2023, mthedu (2024–2025) e Atlas com base no catálogo Vai Concursos (2026). " : "Classificação pelo Atlas nos cadernos de 2023, 2024 e CFS 2/2027 e pelo catálogo mthedu nas demais aplicações. ",
-      note: (esp ? "1.000 questões objetivas de dez edições, 44 do primeiro dia e 56 do segundo em cada edição. Literatura integra Português; redação fica fora da contagem. " : "960 questões de dez aplicações, 24 por disciplina em cada caderno. No CFS 2/2027 foi utilizado o caderno de Controle de Tráfego Aéreo (código 80), com gabarito provisório. A variante de inglês pode diferir entre especialidades. ") +
+      source: papers[papers.length-1].prova, classification: key === "esa" ? "Classificação por assunto principal pelo Atlas. " : esp ? "Classificação por assunto: Atlas nos cadernos de 2017–2023, mthedu (2024–2025) e Atlas com base no catálogo Vai Concursos (2026). " : "Classificação pelo Atlas nos cadernos de 2023, 2024 e CFS 2/2027 e pelo catálogo mthedu nas demais aplicações. ",
+      note: key === "esa" ? "452 questões objetivas. Em 2017–2019, o número indica a ordem na solução oficial da matéria. Em 2020, os links apontam para os itens do catálogo Fênix. Nas demais edições, vale a numeração do caderno. Literatura integra Português. As contagens incluem as posições objetivas independentemente de eventual anulação. Inglês aparece a partir de 2019." : (esp ? "1.000 questões objetivas de dez edições, 44 do primeiro dia e 56 do segundo em cada edição. Literatura integra Português; redação fica fora da contagem. " : "960 questões de dez aplicações, 24 por disciplina em cada caderno. No CFS 2/2027 foi utilizado o caderno de Controle de Tráfego Aéreo (código 80), com gabarito provisório. A variante de inglês pode diferir entre especialidades. ") +
         "Uma categoria por posição impressa, incluindo anuladas. As marcações de anulação seguem os gabaritos consultados" + (esp ? "; o status de anulação não foi verificado nas edições de 2017 a 2024 e de 2026" : "") + ". A incidência descreve esta amostra.",
     };
   }

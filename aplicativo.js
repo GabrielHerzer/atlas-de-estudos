@@ -27,7 +27,7 @@
   };
   function isVisibleSubject(section) {
     const subjectId = section.exam ? section.id.split("--")[1] : section.id;
-    return !hiddenSubjects.has(subjectId) || (section.exam === "enem" && subjectId === "espanhol");
+    return section.exam === "uerj" || !hiddenSubjects.has(subjectId) || (section.exam === "enem" && subjectId === "espanhol");
   }
   const allSections = [...curriculum, ...Object.values(exams).flatMap((e) => e.subjects)];
   let selectedExam = "enem",

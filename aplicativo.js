@@ -1144,6 +1144,7 @@
     $("review-options").append(button);
   }
   function stats() {
+    if (currentPage === "exams") updateExamPicker();
     updateReviewCards();
     updateDashboard();
     contentStats();
@@ -1943,6 +1944,41 @@
   });
 
   // Troca a seção exibida conforme o endereço depois de #.
+  const examCards = [...document.querySelectorAll("[data-exam]")];
+  const examCategories = document.querySelectorAll(".exam-categories button");
+  const lastExamByCategory = new Map();
+
+  function updateExamPicker() {
+    const current = selectedExam === "unicamp2" ? "unicamp" : selectedExam;
+    const group = examCards.find(card => card.dataset.exam === current).dataset.group;
+    lastExamByCategory.set(group, selectedExam);
+    for (const tab of examCategories) {
+      tab.setAttribute("aria-pressed", String(tab.dataset.category === group));
+    }
+    for (const card of examCards) {
+      const active = card.dataset.exam === current;
+      card.hidden = card.dataset.group !== group;
+      card.setAttribute("aria-pressed", String(active));
+      if (card.hidden) continue;
+      const exam = exams[active ? selectedExam : card.dataset.exam];
+      const topics = exam.subjects.filter(isVisibleSubject).flatMap(subject => subject.topics);
+      const done = topics.filter(topic => items[topic.id]?.studied).length;
+      const percent = topics.length ? Math.round(100 * done / topics.length) : 0;
+      card.querySelector(".exam-size").textContent = exam.total.toLocaleString("pt-BR") + " questões";
+      const progress = card.querySelector(".exam-progress");
+      progress.style.setProperty("--done", percent + "%");
+      progress.textContent = percent + "%";
+      progress.setAttribute("aria-label", done + " de " + topics.length + " tópicos estudados");
+    }
+  }
+
+  for (const tab of examCategories) {
+    tab.addEventListener("click", () => {
+      const group = tab.dataset.category;
+      location.hash = "vestibulares/" + (lastExamByCategory.get(group) || group);
+    });
+  }
+
   function changePage() {
     const [page, chosen, guideTopics, examTopic] = location.hash.slice(1).split("/");
     const subjectSpace = page === "visao-geral" ? overviewSubjects.get(chosen) : null;
@@ -2054,8 +2090,7 @@
         papers.append(entry);
       }
       $("exam-source").href = e.source;
-      for (const button of document.querySelectorAll("[data-exam]"))
-        button.setAttribute("aria-pressed", String(button.dataset.exam === (isUnicamp ? "unicamp" : selectedExam)));
+
     }
     $("search").value = "";
     $("filter").value = "all";

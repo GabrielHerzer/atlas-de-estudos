@@ -25,6 +25,7 @@ ORIGIN = os.getenv("ATLAS_ORIGIN", "").rstrip("/")
 MAIL = ThreadPoolExecutor(max_workers=2)
 YEAR = 365 * 86400
 ASSETS = {"/estilos.css", "/aplicativo.js", "/simbolo.svg", "/dados/conteudos.js", "/dados/vestibulares.js", "/dados/concursos-militares.js", "/dados/unicamp.js", "/dados/fatec.js", "/dados/uerj.js", "/dados/ufmg.js", "/dados/ufpr.js", "/dados/unb.js", "/dados/ita.js", "/dados/epcar.js", "/dados/escola-naval.js", "/dados/efomm.js"}
+ASSETS.update("/emblemas/" + image.name for image in (ROOT / "emblemas").glob("*") if image.suffix in {".png", ".jpg"})
 
 
 app = Flask(__name__)

@@ -27,7 +27,7 @@
   };
   function isVisibleSubject(section) {
     const subjectId = section.exam ? section.id.split("--")[1] : section.id;
-    return section.exam === "uerj" || section.exam === "ufmg" || !hiddenSubjects.has(subjectId) || (section.exam === "enem" && subjectId === "espanhol");
+    return section.exam === "uerj" || section.exam === "ufmg" || section.exam === "ufpr" || !hiddenSubjects.has(subjectId) || (section.exam === "enem" && subjectId === "espanhol");
   }
   const allSections = [...curriculum, ...Object.values(exams).flatMap((e) => e.subjects)];
   let selectedExam = "enem",

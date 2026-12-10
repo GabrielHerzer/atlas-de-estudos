@@ -27,7 +27,7 @@
   };
   function isVisibleSubject(section) {
     const subjectId = section.exam ? section.id.split("--")[1] : section.id;
-    return section.exam === "uerj" || !hiddenSubjects.has(subjectId) || (section.exam === "enem" && subjectId === "espanhol");
+    return section.exam === "uerj" || section.exam === "ufmg" || !hiddenSubjects.has(subjectId) || (section.exam === "enem" && subjectId === "espanhol");
   }
   const allSections = [...curriculum, ...Object.values(exams).flatMap((e) => e.subjects)];
   let selectedExam = "enem",
@@ -355,7 +355,8 @@
     thead.append(head);
     const body = node("tbody");
     table.append(thead, body);
-    for (const [i, t] of s.topics.entries()) {
+    const rankedTopics = [...s.topics].sort((a, b) => b.count - a.count);
+    for (const [i, t] of rankedTopics.entries()) {
       const angle = (2 * Math.PI * t.count) / s.total,
         end = start + angle,
         color = palette[i % palette.length],
@@ -1292,6 +1293,7 @@
         Number((tv.t.contents || []).some((c) => items[c.id].pinned && !items[c.id].studied));
       const ordered = [...sv.topics].sort(
         (a, b) =>
+          (currentPage === "exams" ? b.t.count - a.t.count : 0) ||
           (pending ? topicPriority(b) - topicPriority(a) : 0) || comparePins(a.t.id, b.t.id),
       );
       reorder(

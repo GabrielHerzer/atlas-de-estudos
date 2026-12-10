@@ -3778,3 +3778,7 @@ body {
     .exam-progress { width: 100%; }
   }
 }
+
+#subject-topic-ranking li[hidden],
+#ranking-more[hidden] { display: none; }
+#ranking-more { width: 100%; margin-top: 8px; }

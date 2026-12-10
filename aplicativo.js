@@ -1857,13 +1857,15 @@
   function rankTopicIncidence(topicId) {
     const ranking = [];
     for (const [key, exam] of Object.entries(exams)) {
-      // O TJSP ocupa uma seção separada no guia de estudos.
-      if (key === "tjsp") continue;
       let count = 0;
       let total = 0;
       let primary = null;
       for (const subject of exam.subjects) {
-        const matches = subject.topics.filter((topic) => topic.guideTopics?.includes(topicId));
+        const matches = subject.topics.filter((topic) => {
+          const ids = topic.guideTopics?.length ? topic.guideTopics
+            : window.atlasDados.incidencias[subject.title]?.[topic.title];
+          return ids?.includes(topicId);
+        });
         if (!matches.length || !subject.total) continue;
         total += subject.total;
         for (const topic of matches) {
@@ -1871,13 +1873,27 @@
           if (!primary || topic.count > primary.topic.count) primary = { subject, topic };
         }
       }
-      const share = count > 0 && total > 0 ? count / total : null;
+      if (!count || !total) continue;
+      const share = count / total;
       ranking.push({ key, name: exam.name, count, total, primary, share });
     }
     return ranking.sort(
-      (a, b) => (b.share ?? -1) - (a.share ?? -1) || a.name.localeCompare(b.name, "pt-BR"),
+      (a, b) => b.share - a.share || a.name.localeCompare(b.name, "pt-BR"),
     );
   }
+
+  const rankingLimit = 10;
+  const rankingMore = $("ranking-more");
+  function toggleRanking(expanded) {
+    const rows = Array.from($("subject-topic-ranking").children);
+    for (const row of rows.slice(rankingLimit)) row.hidden = !expanded;
+    rankingMore.hidden = rows.length <= rankingLimit;
+    rankingMore.setAttribute("aria-expanded", String(expanded));
+    rankingMore.textContent = expanded ? "Ver menos" : "Ver mais (" + (rows.length - rankingLimit) + ")";
+  }
+  rankingMore.addEventListener("click", () => {
+    toggleRanking(rankingMore.getAttribute("aria-expanded") !== "true");
+  });
 
   function showSubjectTopic(subject, topic) {
     const entry = items[topic.id];
@@ -1910,21 +1926,13 @@
 
     const ranking = rankTopicIncidence(topic.id);
     const highlights = $("subject-topic-highlights");
-    highlights.textContent = ranking.filter(result => result.share !== null).slice(0, 3)
+    highlights.textContent = ranking.slice(0, 3)
       .map(result => result.name + " " + incidenceFormat.format(result.share)).join(" \u00b7 ");
     highlights.hidden = !highlights.textContent;
     const list = $("subject-topic-ranking");
     list.replaceChildren();
     for (const result of ranking) {
       const row = node("li");
-      if (result.share === null) {
-        row.append(
-          node("span", "", result.name),
-          node("small", "", "Sem registro de incidência"),
-        );
-        list.append(row);
-        continue;
-      }
       const link = node("a", "", result.name);
       const { subject: examSubject, topic: examTopic } = result.primary;
       link.href = "#vestibulares/" + result.key + "/" + examSubject.id + "/" + examTopic.id;
@@ -1933,8 +1941,10 @@
       row.append(link, percent, count);
       list.append(row);
     }
-    $("subject-topic-ranking-note").textContent =
-      "Estimativa por disciplina na base de cada prova. Uma categoria pode cobrir vários tópicos.";
+    toggleRanking(false);
+    $("subject-topic-ranking-note").textContent = !ranking.length
+      ? "Sem incidência registrada para este tema."
+      : "Estimativa por disciplina na base de cada prova. Uma categoria pode cobrir vários tópicos.";
     $("subject-topic-open").href = "#materias/" + subject.id + "/" + topic.id;
     subjectTopicDialog.showModal();
   }

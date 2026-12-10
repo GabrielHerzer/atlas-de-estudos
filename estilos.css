@@ -3787,3 +3787,51 @@ body.skill-page > header.hero, body.skill-page > main.wrap {display:none!importa
 [data-theme="dark"] .calendar-list li.is-done small { color: #c9c1ae; }
 [data-theme="dark"] .calendar-list li.is-done > a::before { background: #51442b; color: #f3d489; }
 [data-theme="dark"] .calendar-list li.is-done a:is(:hover,:focus-visible) { color: #ffdf93; }
+
+/* Navegação da árvore */
+#tree-tools {
+  position:absolute; z-index:4; right:16px; bottom:max(18px,env(safe-area-inset-bottom));
+  display:flex; gap:8px; color:#ffda88;
+}
+#tree-tools > button, #skill-search {
+  background:linear-gradient(145deg,#203b43f7,#132632fa);
+  border:1px solid #77999199;
+  box-shadow:0 5px 18px #06141d4d,inset 0 1px #ffffff10;
+  border-radius:16px;
+}
+#tree-tools > button {
+  display:grid; place-items:center; width:46px; height:46px; padding:0;
+  color:inherit; cursor:pointer;
+}
+#tree-tools > button:hover, #tree-tools > button[aria-expanded=true] {
+  background:#304949; border-color:#eac77d;
+}
+#tree-tools svg { width:23px; height:23px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round }
+#skill-search {
+  position:absolute; bottom:calc(100% + 10px); right:0; width:min(348px,calc(100vw - 32px));
+  padding:10px; box-sizing:border-box;
+}
+#skill-query {
+  box-sizing:border-box; width:100%; border-radius:10px; padding:11px 12px; font:inherit;
+  color:#f6fff9; background:#0f222b; border:1px solid #60867d; color-scheme:dark;
+}
+#skill-query::placeholder { color:#bad0cd }
+#skill-hits { overflow:auto; max-height:min(320px,42dvh); margin-top:6px; overscroll-behavior:contain; scrollbar-width:thin }
+#skill-hits p { padding:8px; color:#c8dcd7 }
+.skill-hit {
+  display:block; width:100%; text-align:left; background:transparent; color:#effaf6;
+  font:inherit; font-size:14px; border:0; border-radius:10px; padding:10px 12px; cursor:pointer;
+}
+.skill-hit small { display:block; margin-top:4px; color:#acccc5 }
+.skill-hit:hover,.skill-hit:focus-visible { background:#32504f; color:#ffe1a0 }
+#tree-tools :focus-visible { outline:2px solid #ffda88; outline-offset:-2px }
+.skill-node.skill-preview { border-style:dashed; cursor:default; background:#243340 }
+.skill-preview .skill-action:disabled { cursor:default; opacity:1 }
+#tree-board .skill-found { outline:4px solid #ffdc84; outline-offset:5px; box-shadow:0 0 32px 8px #ffc35588 }
+@media (prefers-reduced-motion:no-preference) {
+  .skill-found { animation:skill-beacon 1s ease-in-out 3 }
+  @keyframes skill-beacon { 50% { outline-offset:12px; outline-color:#ffe8a655 } }
+}
+@media (max-height:450px) {
+  #skill-hits { max-height:calc(100dvh - 180px) }
+}

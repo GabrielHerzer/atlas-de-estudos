@@ -310,6 +310,18 @@
       <div id="tree-art" class="subject-illustrated-border" aria-hidden="true"></div>
       <div class="skill-toolbar"><select id="tree-exam" aria-label="Vestibular"><option value="geral">Guia geral</option><option value="enem">ENEM</option><option value="fuvest">Fuvest</option><option value="unesp">Unesp</option></select><select id="tree-subject" aria-label="Escolher matéria"></select></div>
       <select id="tree-zoom" aria-label="Zoom do mapa" hidden></select>
+      <div id="tree-tools">
+        <section id="skill-search" aria-label="Pesquisar habilidades" hidden>
+          <input id="skill-query" type="search" placeholder="Buscar matéria ou habilidade" aria-label="Buscar matéria ou habilidade" autocomplete="off">
+          <div id="skill-hits"></div>
+        </section>
+        <button id="skill-find" type="button" aria-label="Pesquisar habilidades" title="Pesquisar habilidades" aria-expanded="false" aria-controls="skill-search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/></svg>
+        </button>
+        <button id="skill-center" type="button" aria-label="Recentralizar mapa" title="Recentralizar mapa" >
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></svg>
+        </button>
+      </div>
       <div class="skill-field" role="region" aria-label="Mapa de pré-requisitos" tabindex="0"><div id="tree-board"></div></div>
     </main>
     <!-- Janelas que se abrem sobre a página. -->

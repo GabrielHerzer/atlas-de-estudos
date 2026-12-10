@@ -1960,6 +1960,8 @@
     const treePage = page === "arvore";
     document.body.classList.toggle("skill-page", treePage);
     $("skill-tree").hidden = !treePage;
+    closeSkillSearch();
+    previewPath.clear();
     if (skillDialog.open) skillDialog.close();
     if (treePage) {
       document.body.classList.remove("atlas-overview-page", "atlas-subject-page", "plan-page");
@@ -2385,6 +2387,113 @@
     }
     if (!skillDialog.open) skillDialog.show();
   }
+  const previewPath = new Set();
+  const searchPanel = $("skill-search"), query = $("skill-query"), hits = $("skill-hits");
+  const tools = $("tree-tools"), findButton = $("skill-find");
+  new ResizeObserver(() => {
+    tools.style.bottom = skillDialog.open ? skillDialog.offsetHeight + 28 + "px" : "";
+  }).observe(skillDialog);
+
+  function closeSkillSearch() {
+    searchPanel.hidden = true;
+    findButton.setAttribute("aria-expanded", "false");
+  }
+  function moveToSkill(target) {
+    if (!target) return;
+    const box = target.getBoundingClientRect(), view = skillField.getBoundingClientRect();
+    skillField.scrollBy({
+      left: box.left + box.width / 2 - view.left - view.width / 2,
+      top: box.top + box.height / 2 - view.top - view.height / 2,
+      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+    });
+  }
+  function recenterTree() {
+    closeSkillSearch();
+    moveToSkill($("tree-board").querySelector(subjectPicker.value === "todas" ? ".tree-hub" : ".skill-origin"));
+  }
+  $("skill-center").onclick = recenterTree;
+  skillField.addEventListener("dblclick", event => {
+    if (!event.target.closest(".skill-node")) recenterTree();
+  });
+
+  function locateSkill(subject, topic) {
+    closeSkillSearch();
+    skillDialog.close();
+    const id = topic?.id || subject.id;
+    const overview = subjectPicker.value === "todas";
+    const key = overview ? "todas" : subject.id;
+    const exam = examPicker.value;
+    if (key !== subjectPicker.value) {
+      history.pushState(null, "", "#arvore/" + (exam === "geral" ? "" : exam + "/") + key);
+    }
+    // Exibe somente o caminho necessário, sem alterar o progresso salvo.
+    previewPath.clear();
+    for (let step = topic; step && !previewPath.has(step.id);) {
+      previewPath.add(step.id);
+      step = subject.topics.find(t => t.id === step.prerequisite);
+    }
+    const left = skillField.scrollLeft, top = skillField.scrollTop;
+    drawSkills(key, exam);
+    skillField.scrollTo(left, top);
+    const target = Array.from($("tree-board").querySelectorAll("[data-skill]")).find(el => el.dataset.skill === id);
+    if (!target) return;
+    target.tabIndex = -1;
+    target.focus({preventScroll:true});
+    moveToSkill(target);
+    target.classList.add("skill-found");
+    setTimeout(() => target.classList.remove("skill-found"), 3200);
+  }
+  function searchSkills() {
+    hits.replaceChildren();
+    const words = normal(query.value.trim()).split(/\s+/);
+    const results = [];
+    for (const subject of treeCurriculum(examPicker.value)) {
+      for (const topic of [null, ...subject.topics]) {
+        const title = topic?.title || subject.title;
+        const label = normal(title + " " + subject.title);
+        if (!words.every(word => label.includes(word))) continue;
+        const hit = node("button", "skill-hit");
+        hit.type = "button";
+        hit.append(node("strong", "", title), node("small", "", topic ? subject.title : "Matéria"));
+        hit.onclick = () => locateSkill(subject, topic);
+        results.push({hit, priority: normal(title).startsWith(words[0]) ? 0 : 1});
+      }
+    }
+    results.sort((a,b) => a.priority - b.priority);
+    hits.append(...results.map(result => result.hit));
+    if (!results.length) hits.append(node("p", "", "Nenhum resultado neste guia."));
+    hits.scrollTop = 0;
+  }
+  findButton.onclick = () => {
+    if (!searchPanel.hidden) return closeSkillSearch();
+    skillDialog.close();
+    searchPanel.hidden = false;
+    findButton.setAttribute("aria-expanded", "true");
+    query.value = "";
+    searchSkills();
+    query.focus();
+  };
+  query.oninput = searchSkills;
+  tools.addEventListener("keydown", event => {
+    if (searchPanel.hidden) return;
+    if (event.key === "Escape") {
+      event.preventDefault();
+      closeSkillSearch();
+      findButton.focus();
+    } else if (event.key === "Enter" && event.target === query) {
+      hits.querySelector("button")?.click();
+    } else if (["ArrowDown","ArrowUp"].includes(event.key)) {
+      event.preventDefault();
+      const next = event.key === "ArrowDown" ?
+        (event.target === query ? hits.querySelector("button") : event.target.nextElementSibling)
+        : event.target.previousElementSibling || query;
+      next?.focus();
+    }
+  });
+  document.addEventListener("pointerdown", event => {
+    if (!searchPanel.hidden && !tools.contains(event.target)) closeSkillSearch();
+  });
+
   function layoutTree(subject) {
     const topics = subject.topics;
     const root = {id: subject.id, title: subject.title};
@@ -2402,14 +2511,15 @@
     }
     const placements = [];
     let leaves = 0, height = 0;
-    function place(topic, depth) {
+    function place(topic, depth, preview = false) {
       const isRoot = topic === root;
       const done = isRoot ? active : items[topic.id].studied;
       const children = topics.filter(t => (t.prerequisite || subject.id) === topic.id);
       const visible = done || items[topic.id]?.branchesOpened || studiedPaths.has(topic.id) ? children : children.filter(t => studiedPaths.has(t.id));
-      const branches = visible.map(t => place(t, depth + 1));
+      const branches = children.filter(t => visible.includes(t) || previewPath.has(t.id))
+        .map(t => place(t, depth + 1, !visible.includes(t)));
       const column = branches.length ? (branches[0].column + branches.at(-1).column)/2 : leaves++;
-      const point = {topic, depth, column, branches, isRoot, done};
+      const point = {topic, depth, column, branches, isRoot, done, preview};
       placements.push(point);
       height = Math.max(height, depth);
       return point;
@@ -2497,7 +2607,11 @@
       title.textContent = p.topic.title;
       state.textContent = p.isRoot ? (active ? "◆ Matéria desbloqueada" : "◇ Desbloquear matéria") : (p.done ? "✓ Estudado" : "◇ Marcar como estudado");
       button.append(title,state);
-      button.disabled = p.isRoot && p.done;
+      button.disabled = p.preview || (p.isRoot && p.done);
+      if (p.preview) {
+        bubble.classList.add("skill-preview");
+        state.textContent = "Prévia · Ainda bloqueado";
+      }
       if (!p.isRoot) button.setAttribute("aria-pressed", String(p.done));
       button.onclick = () => {
         if (p.isRoot) {
@@ -2512,7 +2626,7 @@
 
       };
       bubble.append(button);
-      if (!p.isRoot) {
+      if (!p.isRoot && !p.preview) {
         const openDetails = () => editSkill(p.topic, subject, exam);
         bubble.addEventListener("contextmenu", event => {
           event.preventDefault();

@@ -3782,3 +3782,255 @@ body {
 #subject-topic-ranking li[hidden],
 #ranking-more[hidden] { display: none; }
 #ranking-more { width: 100%; margin-top: 8px; }
+
+body.skill-page > header.hero, body.skill-page > main.wrap {display:none!important}
+#skill-tree[hidden]{display:none}
+#skill-tree{position:fixed;inset:0;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 94%,#203849,#101827 65%,#0c1220);color:#eef5ff}
+@media(min-width:761px){body.atlas-menu-open #skill-tree{left:var(--atlas-sidebar-width)}}
+#tree-art{position:absolute;inset:0;z-index:0;opacity:.68}
+.skill-toolbar{position:absolute;z-index:2;top:max(18px,env(safe-area-inset-top));right:clamp(12px,3vw,40px);width:min(280px,calc(100% - 80px))}
+.skill-toolbar{display:flex;gap:6px;width:min(440px,calc(100% - 64px))}
+#tree-exam{flex:0 0 auto}
+#tree-subject{min-width:0}
+#tree-exam,#tree-subject{width:100%;color-scheme:dark;border:1px solid #65758b;border-radius:14px;padding:12px 14px;font:600 1rem system-ui;color:#f5f9ff;background:#1a2638;box-shadow:0 5px 20px #080d1c66;cursor:pointer}
+.skill-field{position:absolute;inset:0;overflow:auto;display:flex;align-items:safe end;overscroll-behavior:contain}
+#tree-board{position:relative;flex:none;margin-inline:auto}
+#tree-board svg{position:absolute;inset:0;fill:none;stroke:#90cbb9;stroke-width:2}
+.skill-node{position:absolute;transform:translate(-50%,-50%);width:206px;min-height:80px;padding:12px 15px;border:1px solid #86c5b8;border-radius:18px;background:linear-gradient(145deg,#294b50,#183039);color:#f4fff9;text-align:left;cursor:pointer;font:inherit;box-shadow:0 8px 22px #050c1659,inset 0 1px 0 #ffffff20}
+.skill-node strong,.skill-node small{display:block}.skill-node strong{line-height:1.2}.skill-node small{color:#bde2d4;margin-top:7px;font-size:.78rem}
+.skill-node:enabled:hover,.skill-node:focus-visible{border-color:#c9ffe7;box-shadow:0 0 0 3px #9aeec333,0 8px 22px #0005}
+.skill-node.skill-done{background:#1d3540;color:#e3efe9;opacity:1;cursor:default}
+.skill-node.skill-origin{border-color:#d6ae75;background:linear-gradient(140deg,#534333,#342f30);color:#fff3d9}
+.skill-origin small{color:#ffd9a0}
+
+.skill-field{scrollbar-width:none;cursor:grab;user-select:none;touch-action:pan-x pan-y pinch-zoom}
+.skill-field::-webkit-scrollbar{display:none}
+.skill-field.dragging,.skill-field.dragging *{cursor:grabbing}
+#tree-board{box-sizing:content-box;border-style:solid;border-color:transparent;border-width:50vh 50vw}
+
+#tree-exam{width:auto}
+
+#skill-options{width:min(440px,90vw);border-radius:18px;padding:24px}#skill-options label,#skill-options button,#skill-links a{display:block;margin-top:12px}#skill-links a{white-space:normal}#skill-options select{padding:6px;font:inherit}.skill-node.skill-done:enabled{cursor:pointer}
+
+.skill-node{display:flex;align-items:center;padding:0;overflow:hidden}
+.skill-action,.skill-more{border:0;background:transparent;color:inherit;font:inherit;cursor:pointer}
+.skill-action{padding:12px;align-self:stretch;flex:1;min-width:0;text-align:left}
+.skill-more{margin-right:6px;width:32px;height:36px;border:1px solid #799c98;border-radius:10px;font-weight:bold}
+.skill-more:hover,.skill-more:focus-visible{background:#345a60}
+#skill-options{position:fixed;inset:auto 16px 16px auto;margin:0;width:min(352px,calc(100vw - 32px));max-height:48dvh;overflow:auto;z-index:9;box-sizing:border-box;padding:18px;border:1px solid #53737a;border-radius:18px;background:#192c36;color:#edf8f8;box-shadow:0 12px 32px #0006}
+#skill-options header,.skill-results{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#skill-options h2{font-size:1.12rem;line-height:1.3;margin:0;color:inherit}
+#skill-options button,#skill-options label{margin:0}
+#skill-options button{cursor:pointer}
+#skill-options .skill-close{background:transparent;border:0;color:#d1e4e3;font-size:1.5rem}
+#skill-mastery{margin:14px 0}
+#skill-options .star-label{display:inline-flex;color:#85989d}
+#skill-options .star-label.on{color:#ffd888}
+.skill-results button,#skill-entry button{padding:8px 10px;border:1px solid #759b97;border-radius:8px;background:#244644;color:#e4fffa}
+#skill-score{font-size:.82rem;color:#a8e1ce}
+#skill-entry:not([hidden]){display:flex;align-items:end;gap:8px;margin-top:12px}
+#skill-entry label{min-width:0;flex:1;font-size:.78rem}
+#skill-entry input{width:100%;box-sizing:border-box;padding:5px}
+#skill-links a{font-size:.85rem;line-height:1.35}
+.skill-node:not(.skill-origin) .skill-action{padding-right:42px}
+.skill-more{position:absolute;right:5px;top:5px;display:grid;place-items:center;width:32px;height:32px;padding:6px;margin:0;border:0;border-radius:10px;background:#ffffff0d}
+.skill-more svg{position:static!important;width:19px;height:19px;stroke:currentColor!important;stroke-width:1.7!important}
+.skill-node.skill-done:not(.skill-origin){border-color:#f2bf61;background:linear-gradient(130deg,#654a23,#49341f);box-shadow:inset 3px 0 #ffd482,0 4px 16px #09131d80;color:#fff4dc}
+.skill-node.skill-done:not(.skill-origin) small{color:#ffe0a0;font-weight:700}
+#skill-links .skill-guide{display:grid;position:relative;gap:3px;padding:10px 36px 10px 12px;border:1px solid #507575;border-radius:10px;background:#223d43;text-decoration:none;color:#f2fbf8}
+#skill-links .skill-guide span{font-size:.75rem;color:#abd7cc}
+#skill-links .skill-guide strong{font-size:.91rem;line-height:1.3}
+#skill-links .skill-guide::after{content:"→";position:absolute;right:12px;top:50%;transform:translateY(-50%);color:#a8e9d8}
+#skill-links .skill-guide:is(:hover,:focus-visible){background:#305354;border-color:#95d8c6}
+
+.tree-hub{position:absolute;transform:translate(-50%,-50%);padding:12px 20px;border-radius:24px;color:#ffe6aa;background:#443925;border:1px solid #c8a064;pointer-events:none}#tree-zoom{position:absolute;z-index:2;bottom:18px;left:16px;background:#1a2638;color:white;border:1px solid #65758b;border-radius:9px;padding:6px}
+
+#skill-schedule{margin-left:auto;flex:none;display:grid;place-items:center;width:36px;height:36px;border:1px solid #597e81;border-radius:10px;color:#cceae2}#skill-schedule:is(:hover,:focus-visible){background:#345452}
+
+/* A fase do reflexo acompanha o menu mesmo quando a seção selecionada muda. */
+@keyframes sidebar-letter-glint {
+  0% { background-position: 100% 0; }
+  40%, 100% { background-position: 0% 0; }
+}
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .sidebar-nav a, #sidebar-brand {
+    animation: sidebar-letter-glint 4.8s ease-in-out infinite;
+  }
+  .sidebar-nav a[aria-current="page"] > span, #sidebar-brand > span {
+    --letter-base: #f0d68b;
+    --letter-flare: #fffef2;
+    background-image: linear-gradient(110deg, var(--letter-base) 40%, var(--letter-flare) 49%, var(--letter-flare) 51%, var(--letter-base) 60%);
+    background-size: 280% 100%;
+    background-position: inherit;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  [data-theme="dark"] .sidebar-nav a[aria-current="page"] > span,
+  [data-theme="dark"] #sidebar-brand > span {
+    --letter-base: #f0d68b;
+    --letter-flare: #ffffff;
+  }
+}
+
+/* Registros de estudo na agenda do dia. */
+.calendar-list li.is-done {
+  margin-block: 6px;
+  padding: 9px 12px;
+  border: 1px solid #ddd4bd;
+  border-radius: 11px;
+  background: #faf7ee;
+}
+.calendar-list li.is-done a {
+  display: block;
+  min-width: 0;
+  padding-block: 3px;
+  color: #383327;
+  text-decoration: none;
+  font-weight: 650;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.calendar-list li.is-done > a { flex: 1; position: relative; padding-left: 32px; }
+.calendar-list li.is-done > a::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #ecdfba;
+  color: #625021;
+}
+.calendar-list li.is-done small { margin-top: 3px; color: #615a49; font-size: .77rem; font-weight: 400; }
+.calendar-list li.is-done a:is(:hover,:focus-visible) { color: #70530e; }
+.calendar-list li.is-done a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+[data-theme="dark"] .calendar-list li.is-done { background: #2b2b24; border-color: #554f3e; }
+[data-theme="dark"] .calendar-list li.is-done a { color: #f3ead7; }
+[data-theme="dark"] .calendar-list li.is-done small { color: #c9c1ae; }
+[data-theme="dark"] .calendar-list li.is-done > a::before { background: #51442b; color: #f3d489; }
+[data-theme="dark"] .calendar-list li.is-done a:is(:hover,:focus-visible) { color: #ffdf93; }
+
+/* Navegação da árvore */
+#tree-tools {
+  position:absolute; z-index:4; right:16px; bottom:max(18px,env(safe-area-inset-bottom));
+  display:flex; gap:8px; color:#ffda88;
+}
+#tree-tools > button, #skill-search {
+  background:linear-gradient(145deg,#203b43f7,#132632fa);
+  border:1px solid #77999199;
+  box-shadow:0 5px 18px #06141d4d,inset 0 1px #ffffff10;
+  border-radius:16px;
+}
+#tree-tools > button {
+  display:grid; place-items:center; width:46px; height:46px; padding:0;
+  color:inherit; cursor:pointer;
+}
+#tree-tools > button:hover, #tree-tools > button[aria-expanded=true] {
+  background:#304949; border-color:#eac77d;
+}
+#tree-tools svg { width:23px; height:23px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round }
+#skill-search {
+  position:absolute; bottom:calc(100% + 10px); right:0; width:min(348px,calc(100vw - 32px));
+  padding:10px; box-sizing:border-box;
+}
+#skill-query {
+  box-sizing:border-box; width:100%; border-radius:10px; padding:11px 12px; font:inherit;
+  color:#f6fff9; background:#0f222b; border:1px solid #60867d; color-scheme:dark;
+}
+#skill-query::placeholder { color:#bad0cd }
+#skill-hits { overflow:auto; max-height:min(320px,42dvh); margin-top:6px; overscroll-behavior:contain; scrollbar-width:thin }
+#skill-hits p { padding:8px; color:#c8dcd7 }
+.skill-hit {
+  display:block; width:100%; text-align:left; background:transparent; color:#effaf6;
+  font:inherit; font-size:14px; border:0; border-radius:10px; padding:10px 12px; cursor:pointer;
+}
+.skill-hit small { display:block; margin-top:4px; color:#acccc5 }
+.skill-hit:hover,.skill-hit:focus-visible { background:#32504f; color:#ffe1a0 }
+#tree-tools :focus-visible { outline:2px solid #ffda88; outline-offset:-2px }
+.skill-node.skill-preview { border-style:dashed; cursor:default; background:#243340 }
+.skill-preview .skill-action:disabled { cursor:default; opacity:1 }
+#tree-board .skill-found { outline:4px solid #ffdc84; outline-offset:5px; box-shadow:0 0 32px 8px #ffc35588 }
+@media (prefers-reduced-motion:no-preference) {
+  .skill-found { animation:skill-beacon 1s ease-in-out 3 }
+  @keyframes skill-beacon { 50% { outline-offset:12px; outline-color:#ffe8a655 } }
+}
+@media (max-height:450px) {
+  #skill-hits { max-height:calc(100dvh - 180px) }
+}
+
+/* Trilhas concluídas e pulso de desbloqueio */
+.skill-gold, .skill-current {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.skill-gold { stroke: #edb653; stroke-width: 3.5; }
+.skill-current {
+  stroke: #fff6c8;
+  stroke-width: 3;
+  stroke-dasharray: 12 100;
+  stroke-dashoffset: 12;
+  animation: skill-flow 4.8s linear infinite;
+}
+.skill-current.skill-surge {
+  animation: skill-burst 950ms ease-in-out, skill-flow 4.8s linear 950ms infinite;
+}
+@keyframes skill-flow {
+  0% { stroke-dashoffset: 12; opacity: 0 }
+  9%, 42% { opacity: .85 }
+  54%, 100% { stroke-dashoffset: -100; opacity: 0 }
+}
+@keyframes skill-burst {
+  from { stroke-dashoffset: 12; stroke-width: 5 }
+  50% { stroke-width: 7; stroke: #fffde8 }
+  to { stroke-dashoffset: -100; stroke-width: 4 }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .skill-node.skill-arrival { animation: skill-arrival 1s ease-out .58s }
+  @keyframes skill-arrival {
+    30% { box-shadow: 0 0 0 4px #ffda86aa, 0 0 32px 9px #ffbd4899, inset 0 0 18px #fff0ae44 }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skill-current { display: none }
+}
+
+/* Progresso, domínio e caminho de pré-requisitos */
+.skill-origin .skill-action:disabled { opacity:1; cursor:default }
+.branch-track { display:block; height:5px; margin-top:9px; border-radius:8px; overflow:hidden; background:#1c1918 }
+.branch-track span { display:block; height:100%; border-radius:inherit; background:linear-gradient(90deg,#c78632,#ffdd86) }
+#tree-board .skill-node, #tree-board path { transition:opacity .18s ease }
+#tree-board.tracing .skill-node:not(.on-route) { opacity:.53 }
+#tree-board.tracing path:not(.on-route) { opacity:.18; animation-play-state:paused }
+#tree-board.tracing path.on-route:not(.skill-current) { stroke:#ffe298; stroke-width:4 }
+#tree-board.tracing .skill-node.on-route { border-color:#ffe7a8; box-shadow:0 0 17px #ffc45766 }
+.skill-node.skill-done:is([data-mastery="3"],[data-mastery="4"],[data-mastery="5"]) {
+  background:linear-gradient(130deg,#825823,#513716); border-color:#ffd27c;
+}
+.skill-node.skill-done[data-mastery="5"] { outline:2px solid #ffdf8e; outline-offset:2px }
+.skill-node.skill-done[data-mastery="5"]::after {
+  content:""; position:absolute; inset:0; pointer-events:none; border-radius:inherit;
+  border:2px solid transparent;
+  background:linear-gradient(115deg,transparent 35%,#fffbe1 50%,transparent 65%) border-box;
+  background-size:300% 100%;
+  mask:linear-gradient(white 0 0) padding-box,linear-gradient(white 0 0);
+  mask-composite:exclude;
+}
+.tree-celebration {
+  position:absolute; top:19%; left:50%; transform:translateX(-50%); z-index:5;
+  width:max-content; max-width:85%; padding:14px 22px; text-align:center; pointer-events:none;
+  border:1px solid #f2c36b; border-radius:22px; color:#ffe5a6; font-weight:700;
+  background:linear-gradient(125deg,#45361f,#182f34); box-shadow:0 6px 36px #ffbd4933;
+}
+.tree-spark { position:absolute; top:50%; left:50%; width:4px; height:4px; border-radius:50%; background:#ffe7ac; box-shadow:0 0 7px #ffbd46 }
+@media (prefers-reduced-motion:no-preference) {
+  .skill-node.skill-done[data-mastery="5"]::after { animation:mastery-shine 4s ease infinite }
+  @keyframes mastery-shine { 0% { background-position:100% 0 } 55%,100% { background-position:0 0 } }
+  .tree-celebration { animation:tree-finish 3.3s ease both }
+  @keyframes tree-finish { 0%,100% { opacity:0 } 12%,85% { opacity:1 } }
+}

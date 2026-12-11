@@ -4,6 +4,17 @@ O Atlas ajuda quem está se preparando para vestibulares a escolher o que estuda
 
 [**Abrir o Atlas no GitHub Pages**](https://gabrielherzer.github.io/atlas-de-estudos/)
 
+## Estado do projeto em 1º de dezembro de 2026
+
+| Onde encontrar | O que já funciona |
+| --- | --- |
+| Versão principal (`main`) | Catálogo por matéria e vestibular, incidência por assunto, checklist de estudo, avaliação de domínio e registro de exercícios e acertos. O calendário permite planejar tópicos por dia. |
+| [Árvore de habilidades por matéria](https://github.com/GabrielHerzer/atlas-de-estudos/tree/feature/arvore-de-habilidades) | Mapa arrastável com pré-requisitos e caminhos que continuam abertos depois de desmarcar um tópico. Os filtros de ENEM, Fuvest e Unesp usam as matérias e as marcações do Espaço de estudo de cada prova. |
+| [Livrinho do tópico](https://github.com/GabrielHerzer/atlas-de-estudos/commit/cccd2c7) na branch da árvore | Permite ajustar o domínio, registrar questões feitas e acertos, abrir os conteúdos do tópico na Visão geral e escolher um dia no calendário para estudá-lo. |
+| Protótipo local | O mapa de um vestibular inteiro reúne as matérias ao redor da prova, com zoom e navegação por ramos. A versão para avaliação ainda está restrita à prévia local. |
+
+Para experimentar a árvore por matéria, abra `index.html` em uma cópia da branch `feature/arvore-de-habilidades`, escolha **Árvore de habilidades** no menu lateral e selecione o vestibular. O livrinho no canto do balão abre os detalhes.
+
 ## Ferramentas utilizadas
 
 | Ferramenta | Papel no Atlas |
@@ -57,32 +68,36 @@ Ao editar o catálogo, preserve o `id` dos tópicos existentes. O Atlas usa esse
 
 Para trabalhar em uma mudança, consulte o [guia de contribuição](CONTRIBUTING.md).
 
-## Funcionalidades e prioridades
+## Backlog e prioridades
 
-Roteiro proposto para evoluir o Atlas a partir do catálogo, do progresso local e da hospedagem estática já existentes. As fases indicam a ordem de entrega. **P0** é essencial para o piloto, **P1** vem logo após o piloto, **P2** depende dos resultados ou da infraestrutura e **P3** fica para expansão.
+As tabelas registram o trabalho pendente. Quando uma primeira versão já existe, a ação descreve o aprimoramento que falta. As fases indicam a ordem de entrega. **P0** é essencial para o piloto, **P1** vem logo após o piloto, **P2** depende dos resultados ou da infraestrutura e **P3** fica para expansão.
 
 **Pontos** estimam esforço relativo de implementação, curadoria e validação. A escala é 1 e 2 para dificuldade baixa, 3 e 5 para média, 8 para alta e 13 para muito alta. Itens de 13 pontos devem ser divididos antes da execução.
 
+Consulte o [roteiro semanal](Roteiro.md) para acompanhar as próximas entregas.
+
 ### Produto e experiência de estudo
 
-| Funcionalidade | Impacto | Dificuldade | Quando entregar | Pontos | Prioridade |
+| Funcionalidade | Impacto | Dificuldade | Próxima entrega | Pontos | Prioridade |
 | --- | --- | --- | --- | ---: | --- |
 | Catálogo e filtros por vestibular | Alto | Média | MVP. Revisar o recorte de Matemática para ENEM e Fuvest e testar filtros e busca. | 5 | P0 |
 | Progresso por tópico | Alto | Baixa | MVP. Conferir persistência no navegador e preservar marcações ao trocar de prova. | 2 | P0 |
 | Incidência com fontes | Alto | Alta | MVP. Mostrar edição, fase, fonte e cobertura da amostra para um recorte pequeno. | 8 | P0 |
 | Piloto e feedback | Alto | Baixa | Fechamento do MVP. Testar com cinco estudantes durante sete dias. | 2 | P0 |
-| Árvore de pré-requisitos | Alto | Média | Após o piloto. Validar um ramo na ficha do tópico e depois criar a visualização. | 5 | P1 |
-| Revisões e estimativa de retenção | Médio | Média | Após registrar revisões e acertos. Começar com intervalos simples e faixas de revisão. | 5 | P1 |
+| Árvore de pré-requisitos | Alto | Média | Primeira versão na branch de funcionalidade. Concluir os ajustes finais e validar a navegação antes do merge na main. | 5 | P1 |
+| Calendário de estudos | Alto | A estimar | Redesenhar o calendário para facilitar a leitura do mês, do dia selecionado e dos tópicos agendados no celular e no computador. Preservar o agendamento pelo livrinho. | — | A definir |
+| Mapa de todas as matérias por vestibular | A avaliar | A estimar | Avaliar na prévia local se o estudante encontra uma matéria, acompanha um ramo e retorna ao centro com facilidade. Decidir sobre a integração após o teste. | — | A definir |
+| Revisões e estimativa de retenção | Médio | Média | Testar a barra de revisão descrita no roteiro semanal. | 5 | P1 |
 | Planejador de estudos por regras | Alto | Média | Após validar prioridades e pré-requisitos. Gerar uma agenda editável que caiba no tempo disponível. | 5 | P1 |
 | Conta e sincronização de progresso | Alto | Alta | Beta online. Validar o fluxo de conta e sincronização de ponta a ponta. Preservar os registros locais na primeira sincronização. | 8 | P2 |
 | Planejador de estudos com IA | Alto potencial | Alta | Após validar o plano por regras. Oferecer ajustes sob demanda e conferir se cabem na agenda. | 8 | P2 |
-| Banco de questões | Alto potencial | Muito alta | Expansão. Começar com links e gabaritos verificados e ampliar a classificação por tópico. | 13 | P3 |
+| Banco de questões | Alto potencial | Muito alta | Expansão. O registro manual de exercícios e acertos já existe. Planejar a aplicação de exercícios e o acesso ao banco por tópico. | 13 | P3 |
 | Simulados cronometrados | Médio | Alta | Expansão, após organizar questões e gabaritos do primeiro vestibular. | 8 | P3 |
-| Resumos e materiais por tópico | Médio | Média | Expansão. Associar links e resumos aos tópicos antes de testar armazenamento de anexos. | 5 | P3 |
+| Resumos e materiais por tópico | Médio | Média | Expansão. Ampliar os materiais vinculados aos tópicos e avaliar o backup de anexos locais. | 5 | P3 |
 
 ### Infraestrutura e operação
 
-| Funcionalidade | Impacto | Dificuldade | Quando entregar | Pontos | Prioridade |
+| Funcionalidade | Impacto | Dificuldade | Próxima entrega | Pontos | Prioridade |
 | --- | --- | --- | --- | ---: | --- |
 | Hospedagem da versão estática | Alto | Baixa | MVP. Manter o GitHub Pages e conferir o acesso no celular e os caminhos dos arquivos. | 2 | P0 |
 | CI e publicação | Alto | Média | MVP. Ampliar as verificações para validar dados do catálogo e links internos antes de publicar. | 3 | P0 |

@@ -187,14 +187,150 @@
         ><label><input type="checkbox" id="only-pinned" />Somente prioridades</label>
       </div>
       <section id="exam-section" hidden aria-label="Seleção de vestibular">
-        <div class="exam-picker" aria-label="Vestibular">
-          <button type="button" data-exam="enem" aria-pressed="true">ENEM</button
-          ><button type="button" data-exam="fuvest" aria-pressed="false">Fuvest</button
-          ><button type="button" data-exam="unesp" aria-pressed="false">Unesp</button
-          ><button type="button" data-exam="ufms" aria-pressed="false">UFMS</button
-          ><button type="button" data-exam="eam" aria-pressed="false">EAM</button
-          ><button type="button" data-exam="tjsp" aria-pressed="false">TJSP</button>
+        <div class="exam-categories" role="group" aria-label="Categoria de prova">
+          <button type="button" data-category="enem" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20M12 2q-8 10 0 20 8-10 0-20"/></svg>
+            Nacional
+          </button>
+          <button type="button" data-category="fuvest" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-6 10 6H2Zm3 3v6m5-6v6m4-6v6m5-6v6M2 21h20"/></svg>
+            Estaduais
+          </button>
+          <button type="button" data-category="ufms" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5L2 9Zm4 3v5q6 5 12 0v-5m4-3v8"/></svg>
+            Federais
+          </button>
+          <button type="button" data-category="eam" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6L12 2Zm-4 9 3 3 5-5"/></svg>
+            Militares
+          </button>
+          <button type="button" data-category="tjsp" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H5v16h14V5h-4M9 3h6v4H9zM8 12h8m-8 4h6"/></svg>
+            Concursos
+          </button>
         </div>
+        <div class="exam-picker" role="group" aria-label="Vestibular">
+          <button type="button" data-exam="enem" data-group="enem" aria-pressed="false" hidden>
+            <img src="emblemas/enem.png" alt="" width="54" height="54">
+            <strong>ENEM</strong>
+            <span class="exam-size"></span>
+            <span class="exam-progress"></span>
+          </button>
+          <button type="button" data-exam="fuvest" data-group="fuvest" aria-pressed="false" hidden>
+            <img src="emblemas/fuvest.png" alt="" width="54" height="54">
+            <strong>Fuvest</strong>
+            <span class="exam-size"></span>
+            <span class="exam-progress"></span>
+          </button>
+          <button type="button" data-exam="unesp" data-group="fuvest" aria-pressed="false" hidden>
+            <img src="emblemas/unesp.png" alt="" width="54" height="54">
+            <strong>Unesp</strong>
+            <span class="exam-size"></span>
+            <span class="exam-progress"></span>
+          </button>
+          <button type="button" data-exam="unicamp" data-group="fuvest" aria-pressed="false" hidden>
+            <img src="emblemas/unicamp.png" alt="" width="54" height="54">
+            <strong>Unicamp</strong>
+            <span class="exam-size"></span>
+            <span class="exam-progress"></span>
+          </button>
+          <button type="button" data-exam="fatec" data-group="fuvest" aria-pressed="false" hidden>
+            <img src="emblemas/fatec.png" alt="" width="54" height="54">
+            <strong>Fatec</strong>
+            <span class="exam-size"></span>
+            <span class="exam-progress"></span>
+          </button>
+          <button type="button" data-exam="uerj" data-group="fuvest" aria-pressed="false" hidden>
+            <img src="emblemas/uerj.png" alt="" width="54" height="54">
+            <strong>UERJ</strong>
+            <span class="exam-size"></span>
+            <span class="exam-progress"></span>
+          </button>
+          <button type="button" data-exam="ufms" data-group="ufms" aria-pressed="false" hidden>
+            <img src="emblemas/ufms.jpg" alt="" width="54" height="54">
+            <strong>UFMS</strong>
+            <span class="exam-size"></span>
+            <span class="exam-progress"></span>
+          </button>
+          <button type="button" data-exam="ufmg" data-group="ufms" aria-pressed="false" hidden>
+            <img src="emblemas/ufmg.jpg" alt="" width="54" height="54">
+            <strong>UFMG</strong>
+            <span class="exam-size"></span>
+            <span class="exam-progress"></span>
+          </button>
+          <button type="button" data-exam="ufpr" data-group="ufms" aria-pressed="false" hidden>
+            <img src="emblemas/ufpr.png" alt="" width="54" height="54">
+            <strong>UFPR</strong>
+            <span class="exam-size"></span>
+            <span class="exam-progress"></span>
+          </button>
+          <button type="button" data-exam="unb" data-group="ufms" aria-pressed="false" hidden>
+            <img src="emblemas/unb.png" alt="" width="54" height="54">
+            <strong>UnB</strong>
+            <span class="exam-size"></span>
+            <span class="exam-progress"></span>
+          </button>
+          <button type="button" data-exam="eam" data-group="eam" aria-pressed="false" hidden>
+            <img src="emblemas/naval.png" alt="" width="54" height="54">
+            <strong>EAM</strong>
+            <span class="exam-size"></span>
+            <span class="exam-progress"></span>
+          </button>
+          <button type="button" data-exam="eear" data-group="eam" aria-pressed="false" hidden>
+            <img src="emblemas/eear.png" alt="" width="54" height="54">
+            <strong>EEAR</strong>
+            <span class="exam-size"></span>
+            <span class="exam-progress"></span>
+          </button>
+          <button type="button" data-exam="espcex" data-group="eam" aria-pressed="false" hidden>
+            <img src="emblemas/espcex.png" alt="" width="54" height="54">
+            <strong>EsPCEx</strong>
+            <span class="exam-size"></span>
+            <span class="exam-progress"></span>
+          </button>
+          <button type="button" data-exam="esa" data-group="eam" aria-pressed="false" hidden>
+            <img src="emblemas/esa.png" alt="" width="54" height="54">
+            <strong>ESA</strong>
+            <span class="exam-size"></span>
+            <span class="exam-progress"></span>
+          </button>
+          <button type="button" data-exam="ita" data-group="eam" aria-pressed="false" hidden>
+            <img src="emblemas/ita.png" alt="" width="54" height="54">
+            <strong>ITA</strong>
+            <span class="exam-size"></span>
+            <span class="exam-progress"></span>
+          </button>
+          <button type="button" data-exam="epcar" data-group="eam" aria-pressed="false" hidden>
+            <img src="emblemas/epcar.png" alt="" width="54" height="54">
+            <strong>EPCAR</strong>
+            <span class="exam-size"></span>
+            <span class="exam-progress"></span>
+          </button>
+          <button type="button" data-exam="naval" data-group="eam" aria-pressed="false" hidden>
+            <img src="emblemas/naval.png" alt="" width="54" height="54">
+            <strong>Escola Naval</strong>
+            <span class="exam-size"></span>
+            <span class="exam-progress"></span>
+          </button>
+          <button type="button" data-exam="efomm" data-group="eam" aria-pressed="false" hidden>
+            <img src="emblemas/naval.png" alt="" width="54" height="54">
+            <strong>EFOMM</strong>
+            <span class="exam-size"></span>
+            <span class="exam-progress"></span>
+          </button>
+          <button type="button" data-exam="tjsp" data-group="tjsp" aria-pressed="false" hidden>
+            <img src="emblemas/tjsp.png" alt="" width="54" height="54">
+            <strong>TJSP</strong>
+            <span class="exam-size"></span>
+            <span class="exam-progress"></span>
+          </button>
+        </div>
+        <label id="unicamp-phase-picker" hidden>Fase da Unicamp
+          <select id="unicamp-phase">
+            <option value="unicamp">1ª fase · Objetivas</option>
+            <option value="unicamp2">2ª fase · Discursivas</option>
+          </select>
+        </label>
         <div class="exam-info">
           <h3 id="exam-heading"></h3>
           <p id="exam-period"></p>
@@ -352,6 +488,7 @@
         <section aria-labelledby="subject-topic-ranking-title">
           <h3 id="subject-topic-ranking-title">Ranking por incidência</h3>
           <ol id="subject-topic-ranking" class="subject-topic-ranking"></ol>
+          <button type="button" class="btn" id="ranking-more" aria-controls="subject-topic-ranking" aria-expanded="false" hidden>Ver mais</button>
           <p id="subject-topic-ranking-note" class="subject-topic-ranking-note"></p>
         </section>
       </div>
@@ -415,6 +552,18 @@
     <!-- A ordem importa. Primeiro carregamos os dados, depois o comportamento. -->
     <script src="dados/conteudos.js"></script>
     <script src="dados/vestibulares.js"></script>
+    <script src="dados/concursos-militares.js"></script>
+    <script src="dados/unicamp.js"></script>
+    <script src="dados/fatec.js"></script>
+    <script src="dados/uerj.js"></script>
+    <script src="dados/ufmg.js"></script>
+    <script src="dados/ufpr.js"></script>
+    <script src="dados/unb.js"></script>
+    <script src="dados/ita.js"></script>
+    <script src="dados/epcar.js"></script>
+    <script src="dados/escola-naval.js"></script>
+    <script src="dados/efomm.js"></script>
+    <script src="dados/incidencias.js"></script>
     <script src="aplicativo.js"></script>
   </body>
 </html>

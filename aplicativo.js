@@ -27,7 +27,7 @@
   };
   function isVisibleSubject(section) {
     const subjectId = section.exam ? section.id.split("--")[1] : section.id;
-    return !hiddenSubjects.has(subjectId) || (section.exam === "enem" && subjectId === "espanhol");
+    return section.exam === "uerj" || section.exam === "ufmg" || section.exam === "ufpr" || section.exam === "unb" || !hiddenSubjects.has(subjectId) || (section.exam === "enem" && subjectId === "espanhol");
   }
   const allSections = [...curriculum, ...Object.values(exams).flatMap((e) => e.subjects)];
   let selectedExam = "enem",
@@ -355,7 +355,8 @@
     thead.append(head);
     const body = node("tbody");
     table.append(thead, body);
-    for (const [i, t] of s.topics.entries()) {
+    const rankedTopics = [...s.topics].sort((a, b) => b.count - a.count);
+    for (const [i, t] of rankedTopics.entries()) {
       const angle = (2 * Math.PI * t.count) / s.total,
         end = start + angle,
         color = palette[i % palette.length],
@@ -410,7 +411,7 @@
             ? "Contagens e classificação: De Questões. "
             : s.exam === "tjsp"
               ? "Classificação preliminar e não oficial. "
-              : "Classificação própria do levantamento anterior. "),
+              : exams[s.exam].classification || "Classificação própria do levantamento anterior. "),
       ),
     );
     const a = node("a", "", s.exam === "enem" ? "Fonte por disciplina" : "Acervo de provas");
@@ -686,7 +687,7 @@
           const paper = exams[s.exam].papers?.find((p) => p.edicao === question.edicao);
           const label = question.rotulo || question.edicao;
           const entry = node("li"),
-            link = node("a", "", label + " · questão " + String(question.questao).padStart(2, "0"));
+            link = node("a", "", label + " · " + (question.referencia || "questão " + String(question.questao).padStart(2, "0")));
           link.href = question.fonte || paper.prova;
           link.target = "_blank";
           link.rel = "noopener";
@@ -1146,6 +1147,7 @@
     $("review-options").append(button);
   }
   function stats() {
+    if (currentPage === "exams") updateExamPicker();
     updateReviewCards();
     updateDashboard();
     contentStats();
@@ -1295,6 +1297,7 @@
         Number((tv.t.contents || []).some((c) => items[c.id].pinned && !items[c.id].studied));
       const ordered = [...sv.topics].sort(
         (a, b) =>
+          (currentPage === "exams" ? b.t.count - a.t.count : 0) ||
           (pending ? topicPriority(b) - topicPriority(a) : 0) || comparePins(a.t.id, b.t.id),
       );
       reorder(
@@ -1865,13 +1868,15 @@
   function rankTopicIncidence(topicId) {
     const ranking = [];
     for (const [key, exam] of Object.entries(exams)) {
-      // O TJSP ocupa uma seção separada no guia de estudos.
-      if (key === "tjsp") continue;
       let count = 0;
       let total = 0;
       let primary = null;
       for (const subject of exam.subjects) {
-        const matches = subject.topics.filter((topic) => topic.guideTopics?.includes(topicId));
+        const matches = subject.topics.filter((topic) => {
+          const ids = topic.guideTopics?.length ? topic.guideTopics
+            : window.atlasDados.incidencias[subject.title]?.[topic.title];
+          return ids?.includes(topicId);
+        });
         if (!matches.length || !subject.total) continue;
         total += subject.total;
         for (const topic of matches) {
@@ -1879,13 +1884,27 @@
           if (!primary || topic.count > primary.topic.count) primary = { subject, topic };
         }
       }
-      const share = count > 0 && total > 0 ? count / total : null;
+      if (!count || !total) continue;
+      const share = count / total;
       ranking.push({ key, name: exam.name, count, total, primary, share });
     }
     return ranking.sort(
-      (a, b) => (b.share ?? -1) - (a.share ?? -1) || a.name.localeCompare(b.name, "pt-BR"),
+      (a, b) => b.share - a.share || a.name.localeCompare(b.name, "pt-BR"),
     );
   }
+
+  const rankingLimit = 10;
+  const rankingMore = $("ranking-more");
+  function toggleRanking(expanded) {
+    const rows = Array.from($("subject-topic-ranking").children);
+    for (const row of rows.slice(rankingLimit)) row.hidden = !expanded;
+    rankingMore.hidden = rows.length <= rankingLimit;
+    rankingMore.setAttribute("aria-expanded", String(expanded));
+    rankingMore.textContent = expanded ? "Ver menos" : "Ver mais (" + (rows.length - rankingLimit) + ")";
+  }
+  rankingMore.addEventListener("click", () => {
+    toggleRanking(rankingMore.getAttribute("aria-expanded") !== "true");
+  });
 
   function showSubjectTopic(subject, topic) {
     const entry = items[topic.id];
@@ -1918,21 +1937,13 @@
 
     const ranking = rankTopicIncidence(topic.id);
     const highlights = $("subject-topic-highlights");
-    highlights.textContent = ranking.filter(result => result.share !== null).slice(0, 3)
+    highlights.textContent = ranking.slice(0, 3)
       .map(result => result.name + " " + incidenceFormat.format(result.share)).join(" \u00b7 ");
     highlights.hidden = !highlights.textContent;
     const list = $("subject-topic-ranking");
     list.replaceChildren();
     for (const result of ranking) {
       const row = node("li");
-      if (result.share === null) {
-        row.append(
-          node("span", "", result.name),
-          node("small", "", "Sem registro de incidência"),
-        );
-        list.append(row);
-        continue;
-      }
       const link = node("a", "", result.name);
       const { subject: examSubject, topic: examTopic } = result.primary;
       link.href = "#vestibulares/" + result.key + "/" + examSubject.id + "/" + examTopic.id;
@@ -1941,8 +1952,10 @@
       row.append(link, percent, count);
       list.append(row);
     }
-    $("subject-topic-ranking-note").textContent =
-      "Estimativa por disciplina na base de cada prova. Uma categoria pode cobrir vários tópicos.";
+    toggleRanking(false);
+    $("subject-topic-ranking-note").textContent = !ranking.length
+      ? "Sem incidência registrada para este tema."
+      : "Estimativa por disciplina na base de cada prova. Uma categoria pode cobrir vários tópicos.";
     $("subject-topic-open").href = "#materias/" + subject.id + "/" + topic.id;
     subjectTopicDialog.showModal();
   }
@@ -1952,6 +1965,41 @@
   });
 
   // Troca a seção exibida conforme o endereço depois de #.
+  const examCards = [...document.querySelectorAll("[data-exam]")];
+  const examCategories = document.querySelectorAll(".exam-categories button");
+  const lastExamByCategory = new Map();
+
+  function updateExamPicker() {
+    const current = selectedExam === "unicamp2" ? "unicamp" : selectedExam;
+    const group = examCards.find(card => card.dataset.exam === current).dataset.group;
+    lastExamByCategory.set(group, selectedExam);
+    for (const tab of examCategories) {
+      tab.setAttribute("aria-pressed", String(tab.dataset.category === group));
+    }
+    for (const card of examCards) {
+      const active = card.dataset.exam === current;
+      card.hidden = card.dataset.group !== group;
+      card.setAttribute("aria-pressed", String(active));
+      if (card.hidden) continue;
+      const exam = exams[active ? selectedExam : card.dataset.exam];
+      const topics = exam.subjects.filter(isVisibleSubject).flatMap(subject => subject.topics);
+      const done = topics.filter(topic => items[topic.id]?.studied).length;
+      const percent = topics.length ? Math.round(100 * done / topics.length) : 0;
+      card.querySelector(".exam-size").textContent = exam.total.toLocaleString("pt-BR") + " questões";
+      const progress = card.querySelector(".exam-progress");
+      progress.style.setProperty("--done", percent + "%");
+      progress.textContent = percent + "%";
+      progress.setAttribute("aria-label", done + " de " + topics.length + " tópicos estudados");
+    }
+  }
+
+  for (const tab of examCategories) {
+    tab.addEventListener("click", () => {
+      const group = tab.dataset.category;
+      location.hash = "vestibulares/" + (lastExamByCategory.get(group) || group);
+    });
+  }
+
   function changePage() {
     const [page, chosen, guideTopics, examTopic] = location.hash.slice(1).split("/");
     calendarPick = page === "planejamento" && guideTopics === "agendar" && plannable.get(examTopic)?.topic ? examTopic : null;
@@ -2047,6 +2095,9 @@
     $("exam-section").hidden = !examView;
     if (examView) {
       const e = exams[selectedExam];
+      const isUnicamp = selectedExam === "unicamp" || selectedExam === "unicamp2";
+      $("unicamp-phase-picker").hidden = !isUnicamp;
+      if (isUnicamp) $("unicamp-phase").value = selectedExam;
       $("exam-heading").textContent =
         e.name + " · " + e.subjects.filter(isVisibleSubject).length + " disciplinas exibidas";
       $("exam-period").textContent =
@@ -2080,8 +2131,7 @@
         papers.append(entry);
       }
       $("exam-source").href = e.source;
-      for (const button of document.querySelectorAll("[data-exam]"))
-        button.setAttribute("aria-pressed", String(button.dataset.exam === selectedExam));
+
     }
     $("search").value = "";
     $("filter").value = "all";
@@ -2201,6 +2251,9 @@
   });
   $("nav-exams").addEventListener("click", () => {
     location.hash = "vestibulares/" + selectedExam;
+  });
+  $("unicamp-phase").addEventListener("change", (event) => {
+    location.hash = "vestibulares/" + event.target.value;
   });
   $("exam-section").addEventListener("click", (e) => {
     const b = e.target.closest("[data-exam]");

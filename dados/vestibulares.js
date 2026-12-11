@@ -1292,6 +1292,7 @@ window.atlasDados.vestibulares = {
         topics: [
           {
             id: "exam-enem--arte--musica-e-artes-cenicas",
+            guideTopics: ["arte--musica","arte--danca-e-teatro"],
             title: "Música e artes cênicas",
             count: 12,
             total: 51,
@@ -1300,6 +1301,7 @@ window.atlasDados.vestibulares = {
           },
           {
             id: "exam-enem--arte--arte-contemporanea",
+            guideTopics: ["arte--audiovisual-e-arte-contemporanea"],
             title: "Arte contemporânea",
             count: 11,
             total: 51,
@@ -1308,6 +1310,7 @@ window.atlasDados.vestibulares = {
           },
           {
             id: "exam-enem--arte--cultura-e-diversidade",
+            guideTopics: ["arte--arte-brasileira-e-diversidade"],
             title: "Cultura e diversidade",
             count: 9,
             total: 51,
@@ -1316,6 +1319,7 @@ window.atlasDados.vestibulares = {
           },
           {
             id: "exam-enem--arte--fundamentos-da-arte",
+            guideTopics: ["arte--linguagens-e-elementos"],
             title: "Fundamentos da arte",
             count: 8,
             total: 51,
@@ -1324,6 +1328,7 @@ window.atlasDados.vestibulares = {
           },
           {
             id: "exam-enem--arte--vanguardas-e-modernismo",
+            guideTopics: ["arte--historia-da-arte"],
             title: "Vanguardas e Modernismo",
             count: 7,
             total: 51,
@@ -1332,6 +1337,7 @@ window.atlasDados.vestibulares = {
           },
           {
             id: "exam-enem--arte--historia-da-arte",
+            guideTopics: ["arte--historia-da-arte"],
             title: "História da arte",
             count: 4,
             total: 51,
@@ -1349,6 +1355,7 @@ window.atlasDados.vestibulares = {
         topics: [
           {
             id: "exam-enem--educacao-fisica--esporte",
+            guideTopics: ["educacao-fisica--esportes-e-organizacao"],
             title: "Esporte",
             count: 17,
             total: 34,
@@ -1357,6 +1364,7 @@ window.atlasDados.vestibulares = {
           },
           {
             id: "exam-enem--educacao-fisica--corpo-e-saude",
+            guideTopics: ["educacao-fisica--exercicio-e-saude"],
             title: "Corpo e saúde",
             count: 11,
             total: 34,
@@ -1365,6 +1373,7 @@ window.atlasDados.vestibulares = {
           },
           {
             id: "exam-enem--educacao-fisica--praticas-corporais",
+            guideTopics: ["educacao-fisica--cultura-corporal","educacao-fisica--diversidade-de-praticas"],
             title: "Práticas corporais",
             count: 6,
             total: 34,
@@ -8833,6 +8842,7 @@ window.atlasDados.vestibulares = {
         topics: [
           {
             id: "exam-fuvest--arte--arte-contemporanea-e-critica-social",
+            guideTopics: ["arte--audiovisual-e-arte-contemporanea","arte--patrimonio-e-critica"],
             title: "Arte contemporânea e crítica social",
             count: 6,
             total: 12,
@@ -8931,6 +8941,7 @@ window.atlasDados.vestibulares = {
           },
           {
             id: "exam-fuvest--arte--estetica-e-processos-de-criacao",
+            guideTopics: ["arte--linguagens-e-elementos"],
             title: "Estética e processos de criação",
             count: 2,
             total: 12,
@@ -8971,6 +8982,7 @@ window.atlasDados.vestibulares = {
           },
           {
             id: "exam-fuvest--arte--patrimonio-museus-e-acessibilidade",
+            guideTopics: ["arte--patrimonio-e-critica"],
             title: "Patrimônio, museus e acessibilidade",
             count: 2,
             total: 12,
@@ -9011,6 +9023,7 @@ window.atlasDados.vestibulares = {
           },
           {
             id: "exam-fuvest--arte--cinema-e-linguagens-audiovisuais",
+            guideTopics: ["arte--audiovisual-e-arte-contemporanea"],
             title: "Cinema e linguagens audiovisuais",
             count: 1,
             total: 12,
@@ -9036,6 +9049,7 @@ window.atlasDados.vestibulares = {
           },
           {
             id: "exam-fuvest--arte--modernismo-e-historia-da-arte",
+            guideTopics: ["arte--historia-da-arte"],
             title: "Modernismo e história da arte",
             count: 1,
             total: 12,
@@ -9069,6 +9083,7 @@ window.atlasDados.vestibulares = {
         topics: [
           {
             id: "exam-fuvest--educacao-fisica--cultura-corporal-e-praticas-sociais",
+            guideTopics: ["educacao-fisica--cultura-corporal","educacao-fisica--corpo-e-sociedade"],
             title: "Cultura corporal e práticas sociais",
             count: 4,
             total: 7,
@@ -9139,6 +9154,7 @@ window.atlasDados.vestibulares = {
           },
           {
             id: "exam-fuvest--educacao-fisica--esporte-tecnologia-e-inclusao",
+            guideTopics: ["educacao-fisica--esportes-e-organizacao"],
             title: "Esporte, tecnologia e inclusão",
             count: 2,
             total: 7,
@@ -9177,6 +9193,7 @@ window.atlasDados.vestibulares = {
           },
           {
             id: "exam-fuvest--educacao-fisica--treinamento-exercicio-e-saude",
+            guideTopics: ["educacao-fisica--exercicio-e-saude","educacao-fisica--treinamento"],
             title: "Treinamento, exercício e saúde",
             count: 1,
             total: 7,
@@ -23462,6 +23479,7 @@ window.atlasDados.vestibulares = {
         topics: [
           {
             id: "exam-unesp--arte--vanguardas-e-modernismo",
+            guideTopics: ["arte--historia-da-arte"],
             title: "Vanguardas e Modernismo",
             count: 5,
             total: 11,
@@ -23527,6 +23545,7 @@ window.atlasDados.vestibulares = {
           },
           {
             id: "exam-unesp--arte--arte-contemporanea",
+            guideTopics: ["arte--audiovisual-e-arte-contemporanea"],
             title: "Arte contemporânea",
             count: 4,
             total: 11,
@@ -23581,6 +23600,7 @@ window.atlasDados.vestibulares = {
           },
           {
             id: "exam-unesp--arte--historia-da-arte-e-realismo",
+            guideTopics: ["arte--historia-da-arte"],
             title: "História da arte e Realismo",
             count: 2,
             total: 11,

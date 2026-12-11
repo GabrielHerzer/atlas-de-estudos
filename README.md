@@ -24,7 +24,6 @@ Para experimentar a árvore por matéria, abra `index.html` em uma cópia da bra
 | JavaScript | Controla o calendário, os filtros, as marcações e a sincronização do progresso. |
 | localStorage | Guarda preferências e progresso no navegador. |
 | IndexedDB | Armazena os anexos no navegador. |
-| JSON | Permite exportar e restaurar o backup do progresso. |
 | SVG | Representa o símbolo do Atlas no cabeçalho e na aba do navegador. |
 | Python | Implementa o servidor, o registro de sessões e os scripts de verificação. |
 | Flask | Define as rotas de conta, progresso e sessões de estudo. |
@@ -63,7 +62,7 @@ A versão com servidor também permite registrar sessões com matéria, tópico 
 
 ## Como preservar o progresso local
 
-Antes de trocar de navegador ou mudar a pasta do Atlas, use **Salvar backup**. Abra o Atlas no novo local e escolha **Restaurar backup**. O arquivo JSON guarda as marcações. PDFs e imagens anexados ficam no armazenamento do navegador e precisam ser copiados separadamente.
+O Atlas salva as marcações automaticamente neste navegador. No modo visitante, use o mesmo navegador e aparelho para retomar seus estudos. Os anexos também ficam armazenados localmente.
 
 Ao editar o catálogo, preserve o `id` dos tópicos existentes. O Atlas usa esse identificador para associar cada tópico às marcações já salvas.
 

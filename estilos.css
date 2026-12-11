@@ -3835,3 +3835,75 @@ body.skill-page > header.hero, body.skill-page > main.wrap {display:none!importa
 @media (max-height:450px) {
   #skill-hits { max-height:calc(100dvh - 180px) }
 }
+
+/* Trilhas concluídas e pulso de desbloqueio */
+.skill-gold, .skill-current {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.skill-gold { stroke: #edb653; stroke-width: 3.5; }
+.skill-current {
+  stroke: #fff6c8;
+  stroke-width: 3;
+  stroke-dasharray: 12 100;
+  stroke-dashoffset: 12;
+  animation: skill-flow 4.8s linear infinite;
+}
+.skill-current.skill-surge {
+  animation: skill-burst 950ms ease-in-out, skill-flow 4.8s linear 950ms infinite;
+}
+@keyframes skill-flow {
+  0% { stroke-dashoffset: 12; opacity: 0 }
+  9%, 42% { opacity: .85 }
+  54%, 100% { stroke-dashoffset: -100; opacity: 0 }
+}
+@keyframes skill-burst {
+  from { stroke-dashoffset: 12; stroke-width: 5 }
+  50% { stroke-width: 7; stroke: #fffde8 }
+  to { stroke-dashoffset: -100; stroke-width: 4 }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .skill-node.skill-arrival { animation: skill-arrival 1s ease-out .58s }
+  @keyframes skill-arrival {
+    30% { box-shadow: 0 0 0 4px #ffda86aa, 0 0 32px 9px #ffbd4899, inset 0 0 18px #fff0ae44 }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skill-current { display: none }
+}
+
+/* Progresso, domínio e caminho de pré-requisitos */
+.skill-origin .skill-action:disabled { opacity:1; cursor:default }
+.branch-track { display:block; height:5px; margin-top:9px; border-radius:8px; overflow:hidden; background:#1c1918 }
+.branch-track span { display:block; height:100%; border-radius:inherit; background:linear-gradient(90deg,#c78632,#ffdd86) }
+#tree-board .skill-node, #tree-board path { transition:opacity .18s ease }
+#tree-board.tracing .skill-node:not(.on-route) { opacity:.53 }
+#tree-board.tracing path:not(.on-route) { opacity:.18; animation-play-state:paused }
+#tree-board.tracing path.on-route:not(.skill-current) { stroke:#ffe298; stroke-width:4 }
+#tree-board.tracing .skill-node.on-route { border-color:#ffe7a8; box-shadow:0 0 17px #ffc45766 }
+.skill-node.skill-done:is([data-mastery="3"],[data-mastery="4"],[data-mastery="5"]) {
+  background:linear-gradient(130deg,#825823,#513716); border-color:#ffd27c;
+}
+.skill-node.skill-done[data-mastery="5"] { outline:2px solid #ffdf8e; outline-offset:2px }
+.skill-node.skill-done[data-mastery="5"]::after {
+  content:""; position:absolute; inset:0; pointer-events:none; border-radius:inherit;
+  border:2px solid transparent;
+  background:linear-gradient(115deg,transparent 35%,#fffbe1 50%,transparent 65%) border-box;
+  background-size:300% 100%;
+  mask:linear-gradient(white 0 0) padding-box,linear-gradient(white 0 0);
+  mask-composite:exclude;
+}
+.tree-celebration {
+  position:absolute; top:19%; left:50%; transform:translateX(-50%); z-index:5;
+  width:max-content; max-width:85%; padding:14px 22px; text-align:center; pointer-events:none;
+  border:1px solid #f2c36b; border-radius:22px; color:#ffe5a6; font-weight:700;
+  background:linear-gradient(125deg,#45361f,#182f34); box-shadow:0 6px 36px #ffbd4933;
+}
+.tree-spark { position:absolute; top:50%; left:50%; width:4px; height:4px; border-radius:50%; background:#ffe7ac; box-shadow:0 0 7px #ffbd46 }
+@media (prefers-reduced-motion:no-preference) {
+  .skill-node.skill-done[data-mastery="5"]::after { animation:mastery-shine 4s ease infinite }
+  @keyframes mastery-shine { 0% { background-position:100% 0 } 55%,100% { background-position:0 0 } }
+  .tree-celebration { animation:tree-finish 3.3s ease both }
+  @keyframes tree-finish { 0%,100% { opacity:0 } 12%,85% { opacity:1 } }
+}

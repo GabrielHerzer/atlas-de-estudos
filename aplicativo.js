@@ -2336,6 +2336,9 @@
     function setStars(stars) {
       items[topic.id].stars = stars;
       updateStars(stars);
+      const bubble = Array.from($("tree-board").querySelectorAll("[data-skill]"))
+        .find(el => el.dataset.skill === topic.id);
+      if (bubble) showSkillMastery(bubble, stars);
       changed(topic.id);
     }
     rating.outer.onchange = e => setStars(Number(e.target.value));
@@ -2527,6 +2530,43 @@
     place(root, 0);
     return {subject, topics, rootKey, active, placements, leaves, height};
   }
+  function showSkillMastery(bubble, stars) {
+    bubble.dataset.mastery = stars;
+    const state = bubble.querySelector(".skill-action small");
+    if (bubble.classList.contains("skill-done")) {
+      state.textContent = stars ? "✓ Estudado · ★ " + stars + "/5" : "✓ Estudado";
+    }
+  }
+
+  function celebrateTree(subject) {
+    const board = $("tree-board");
+    const notice = node("div", "tree-celebration", "✦ " + subject.title + " · 100% estudado");
+    notice.setAttribute("role", "status");
+    $("skill-tree").querySelector(".tree-celebration")?.remove();
+    $("skill-tree").append(notice);
+    setTimeout(() => notice.remove(), 3300);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    for (const el of board.querySelectorAll("[data-branch]")) {
+      if (el.dataset.branch !== subject.id) continue;
+      const delay = Number(el.dataset.depth) * 150;
+      if (el.matches(".skill-current")) {
+        el.animate([{strokeDashoffset:"12",strokeWidth:6},{strokeDashoffset:"-100",strokeWidth:4}],
+          {duration:620,delay});
+      } else if (el.matches(".skill-node")) {
+        el.animate([{boxShadow:"0 0 0 transparent"},{boxShadow:"0 0 35px 8px #ffcc62bc"},{boxShadow:"0 0 0 transparent"}],
+          {duration:850,delay});
+      }
+    }
+    for (let i=0; i<24; i++) {
+      const spark = node("i", "tree-spark");
+      notice.append(spark);
+      const angle = i * Math.PI / 12;
+      spark.animate([{transform:"translate(0,0)",opacity:1},
+        {transform:"translate("+Math.cos(angle)*165+"px,"+Math.sin(angle)*95+"px)",opacity:0}],
+        {duration:1100,delay:(i%4)*80,fill:"both",easing:"ease-out"});
+    }
+  }
+
   let treeZoom = null;
   function drawSkills(key, exam = "geral", anchorId) {
     const subjects = treeCurriculum(exam);
@@ -2549,6 +2589,7 @@
     const board = $("tree-board");
     const anchorSelector = anchorId && '[data-skill="' + anchorId + '"]';
     const before = anchorSelector && board.querySelector(anchorSelector)?.getBoundingClientRect();
+    board.classList.remove("tracing");
     board.replaceChildren();
     const maps = (overview ? subjects : [subject]).map(layoutTree);
     if (overview) maps.sort((a,b) => priority(a.subject.id) - priority(b.subject.id));
@@ -2583,18 +2624,41 @@
       const hub = node("strong","tree-hub",exams[exam].name);
       hub.style.left = width/2+"px"; hub.style.top = size/2+"px";board.append(hub);
     }
+    // Sobrepõe as rotas concluídas para que um ramo comum não apague o dourado.
+    const gold = document.createElementNS(lines.namespaceURI, "g");
+    const parents = new Map();
+    function connect(path, completed, destination, branch, depth, parent) {
+      path.dataset.to = destination;
+      path.dataset.branch = branch;
+      path.dataset.depth = depth;
+      if (parent) parents.set(destination, parent);
+      if (!completed) {
+        lines.append(path);
+        return;
+      }
+      const fresh = destination === anchorId;
+      path.classList.add("skill-gold");
+      gold.append(path);
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const pulse = path.cloneNode(false);
+      pulse.setAttribute("class", "skill-current");
+      pulse.setAttribute("pathLength", "100");
+      if (fresh) pulse.classList.add("skill-surge");
+      gold.append(pulse);
+    }
     for (const {subject,placements,rootKey,active} of maps) {
     if (overview) {
       const root = placements.at(-1);
       const spoke = document.createElementNS(lines.namespaceURI,"path");
-      spoke.setAttribute("d", "M "+width/2+" "+size/2+" L "+x(root)+" "+y(root));lines.append(spoke);
+      spoke.setAttribute("d", "M "+width/2+" "+size/2+" L "+x(root)+" "+y(root));
+      connect(spoke, active, root.topic.id, subject.id, 0);
     }
     for (const p of placements) {
       for (const child of p.branches) {
         const line = document.createElementNS(lines.namespaceURI,"path");
         const mid = (y(p)+y(child))/2;
         line.setAttribute("d", overview ? "M "+x(p)+" "+y(p)+" L "+x(child)+" "+y(child) : "M "+x(p)+" "+y(p)+" V "+mid+" H "+x(child)+" V "+y(child));
-        lines.append(line);
+        connect(line, p.done && child.done, child.topic.id, subject.id, child.depth, p.topic.id);
       }
       const button = document.createElement("button");
       const bubble = node("div", "");
@@ -2603,10 +2667,30 @@
       bubble.style.left = x(p)+"px"; bubble.style.top = y(p)+"px";
       bubble.style.transform = "translate(-50%, -50%) scale("+zoom+")";
       bubble.dataset.skill = p.topic.id;
+      if (p.done && anchorId === p.topic.id) bubble.classList.add("skill-arrival");
       const title = document.createElement("strong"), state = document.createElement("small");
       title.textContent = p.topic.title;
       state.textContent = p.isRoot ? (active ? "◆ Matéria desbloqueada" : "◇ Desbloquear matéria") : (p.done ? "✓ Estudado" : "◇ Marcar como estudado");
       button.append(title,state);
+      bubble.dataset.branch = subject.id;
+      bubble.dataset.depth = p.depth;
+      if (p.isRoot) {
+        const total = subject.topics.length;
+        const done = subject.topics.filter(t => items[t.id].studied).length;
+        const percent = total ? Math.round(done * 100 / total) : 0;
+        const track = node("span", "branch-track");
+        const fill = node("span");
+        fill.style.width = percent + "%";
+        const changedTopic = subject.topics.find(t => t.id === anchorId);
+        if (changedTopic && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          const previous = done + (items[anchorId].studied ? -1 : 1);
+          fill.animate([{width:previous * 100 / total + "%"}, {width:fill.style.width}],
+            {duration:600, easing:"ease-out"});
+        }
+        track.append(fill);
+        state.textContent = (active ? done + " de " + total + " estudados" : "Desbloquear matéria") + " · " + percent + "%";
+        button.append(track);
+      }
       button.disabled = p.preview || (p.isRoot && p.done);
       if (p.preview) {
         bubble.classList.add("skill-preview");
@@ -2623,9 +2707,28 @@
           changed(p.topic.id);
         }
         drawSkills(overview ? "todas" : subject.id, exam, p.topic.id);
+        if (!p.isRoot && !p.done && subject.topics.every(t => items[t.id].studied)) {
+          celebrateTree(subject);
+        }
 
       };
       bubble.append(button);
+      if (!p.isRoot) showSkillMastery(bubble, items[p.topic.id].stars);
+      function tracePath() {
+        const chain = new Set();
+        for (let id = p.topic.id; id && !chain.has(id); id = parents.get(id)) chain.add(id);
+        for (const el of board.querySelectorAll("[data-to], [data-skill]")) {
+          el.classList.toggle("on-route", chain.has(el.dataset.to || el.dataset.skill));
+        }
+        board.classList.add("tracing");
+      }
+      const stopTrace = () => board.classList.remove("tracing");
+      bubble.onpointerenter = event => {
+        if (event.pointerType === "mouse" && !event.buttons) tracePath();
+      };
+      bubble.onpointerleave = stopTrace;
+      bubble.addEventListener("focusin", () => { if (bubble.querySelector(":focus-visible")) tracePath(); });
+      bubble.addEventListener("focusout", stopTrace);
       if (!p.isRoot && !p.preview) {
         const openDetails = () => editSkill(p.topic, subject, exam);
         bubble.addEventListener("contextmenu", event => {
@@ -2640,6 +2743,7 @@
       board.append(bubble);
     }
     }
+    lines.append(gold);
     const viewport = board.parentElement;
     if (anchorSelector) {
       const anchor = board.querySelector(anchorSelector);

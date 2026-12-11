@@ -56,6 +56,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "matematica--aritmetica-e-proporcionalidade",
+        prerequisite: "matematica--fundamentos-e-linguagem-matematica",
         title: "Aritmética e proporcionalidade",
         text: "Operações; frações; decimais; divisibilidade; números primos; fatoração; MMC e MDC; razão e proporção; regra de três simples e composta; grandezas direta e inversamente proporcionais; escalas; porcentagens; estimativas; arredondamento; unidades e conversões.",
         level: 1,
@@ -124,6 +125,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "matematica--algebra-e-equacoes",
+        prerequisite: "matematica--aritmetica-e-proporcionalidade",
         title: "Álgebra e equações",
         text: "Expressões algébricas; produtos notáveis; fatoração; frações algébricas; potenciação e radiciação; equações e inequações de primeiro e segundo graus; sistemas; equações fracionárias, irracionais e modulares; discussão de soluções; parâmetros.",
         level: 2,
@@ -172,6 +174,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "matematica--funcoes",
+        prerequisite: "matematica--algebra-e-equacoes",
         title: "Funções",
         text: "Domínio, contradomínio e imagem; zeros e sinais; crescimento e decrescimento; máximos e mínimos; paridade; injetividade, sobrejetividade e bijetividade; composição e inversa; translações, reflexões e escalas de gráficos; modelagem.",
         level: 2,
@@ -216,6 +219,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "matematica--familias-de-funcoes",
+        prerequisite: "matematica--funcoes",
         title: "Famílias de funções",
         text: "Funções afim, quadrática, modular, polinomial, racional, exponencial e logarítmica; propriedades dos logaritmos; equações e inequações exponenciais e logarítmicas; funções definidas por partes; funções potência e raiz.",
         level: 2,
@@ -245,6 +249,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "matematica--sequencias-e-matematica-financeira",
+        prerequisite: "matematica--aritmetica-e-proporcionalidade",
         title: "Sequências e matemática financeira",
         text: "Sequências; padrões e recorrências; PA e PG; termo geral e somas; soma de PG infinita convergente; juros simples e compostos; descontos; aumentos sucessivos; inflação; equivalência de valores; financiamentos e amortização em problemas contextualizados.",
         level: 2,
@@ -297,6 +302,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "matematica--geometria-plana",
+        prerequisite: "matematica--fundamentos-e-linguagem-matematica",
         title: "Geometria plana",
         text: "Pontos, retas e ângulos; paralelismo e perpendicularidade; triângulos; congruência e semelhança; pontos notáveis; Tales; Pitágoras; relações métricas; polígonos; quadriláteros; circunferência e círculo; tangências; arcos; ângulos inscritos; perímetros e áreas; ladrilhamentos; transformações e simetrias.",
         level: 2,
@@ -373,6 +379,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "matematica--trigonometria",
+        prerequisite: "matematica--geometria-plana",
         title: "Trigonometria",
         text: "Seno, cosseno e tangente; relações no triângulo retângulo; leis dos senos e cossenos; graus e radianos; ciclo trigonométrico; identidades; soma, diferença e duplicação de arcos; equações e inequações; funções periódicas; amplitude, período e fase.",
         level: 3,
@@ -421,6 +428,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "matematica--geometria-espacial",
+        prerequisite: "matematica--geometria-plana",
         title: "Geometria espacial",
         text: "Posições relativas de retas e planos; projeções; distâncias e ângulos no espaço; poliedros e relação de Euler; prismas; pirâmides; cilindros; cones; esferas; troncos; planificações; seções; áreas e volumes; semelhança de sólidos; sólidos compostos e inscrição.",
         level: 3,
@@ -489,6 +497,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "matematica--geometria-analitica",
+        prerequisite: "matematica--algebra-e-equacoes",
         title: "Geometria analítica",
         text: "Plano cartesiano; distância; ponto médio e divisão de segmentos; alinhamento; reta e coeficiente angular; posições relativas; distância de ponto a reta; áreas em coordenadas; circunferências; tangências; parábola, elipse e hipérbole nos programas que as exigem.",
         level: 3,
@@ -541,6 +550,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "matematica--combinatoria-e-probabilidade",
+        prerequisite: "matematica--aritmetica-e-proporcionalidade",
         title: "Combinatória e probabilidade",
         text: "Princípios aditivo e multiplicativo; fatorial; permutações simples, com repetição e circulares; arranjos e combinações; binômio de Newton; triângulo de Pascal; espaço amostral; eventos; união e interseção; probabilidade condicional; independência; contagem por complemento; distribuição binomial.",
         level: 3,
@@ -601,6 +611,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "matematica--estatistica-e-leitura-de-dados",
+        prerequisite: "matematica--aritmetica-e-proporcionalidade",
         title: "Estatística e leitura de dados",
         text: "População e amostra; variáveis; frequências; tabelas e gráficos; média simples e ponderada; mediana; moda; amplitude; variância e desvio padrão; quartis e percentis; interpretação de amostragem, correlação e vieses; gráficos enganosos.",
         level: 2,
@@ -657,6 +668,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "matematica--matrizes-sistemas-e-determinantes",
+        prerequisite: "matematica--algebra-e-equacoes",
         title: "Matrizes, sistemas e determinantes",
         text: "Operações com matrizes; matriz inversa; determinantes e propriedades; sistemas lineares; escalonamento; classificação e discussão de sistemas; aplicações de matrizes em transformações e organização de dados.",
         level: 2,
@@ -693,6 +705,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "matematica--polinomios-e-numeros-complexos",
+        prerequisite: "matematica--algebra-e-equacoes",
         title: "Polinômios e números complexos",
         text: "Operações; divisão e teorema do resto; raízes; multiplicidade; fatoração; relações de Girard; raízes complexas; forma algébrica e trigonométrica; conjugado; módulo e argumento; potências e raízes de complexos; representação no plano.",
         level: 3,
@@ -749,6 +762,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "matematica--aprofundamentos-seletivos",
+        prerequisite: "matematica--familias-de-funcoes",
         title: "Aprofundamentos seletivos",
         text: "Para programas mais exigentes: desigualdades algébricas; indução; equações funcionais; divisibilidade e congruências; combinatória avançada; geometria de demonstração; polinômios e complexos em maior profundidade. Cálculo diferencial e integral não é um requisito geral do ensino médio ou dos vestibulares.",
         level: 3,
@@ -836,6 +850,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "fisica--cinematica",
+        prerequisite: "fisica--medidas-unidades-e-vetores",
         title: "Cinemática",
         text: "Referencial; posição; deslocamento; distância; velocidades média e instantânea; aceleração; movimentos uniforme e uniformemente variado; gráficos; queda livre; lançamentos vertical, horizontal e oblíquo; composição de movimentos; velocidade relativa; movimento circular.",
         level: 2,
@@ -896,6 +911,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "fisica--dinamica",
+        prerequisite: "fisica--cinematica",
         title: "Dinâmica",
         text: "Leis de Newton; peso; normal; tração; força elástica; atrito; planos inclinados; sistemas de corpos; elevadores; polias; força resultante centrípeta; curvas, lombadas e movimento circular vertical.",
         level: 3,
@@ -952,6 +968,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "fisica--trabalho-energia-e-potencia",
+        prerequisite: "fisica--dinamica",
         title: "Trabalho, energia e potência",
         text: "Trabalho de forças constantes e variáveis em gráficos; energia cinética; energias potenciais; conservação da energia; forças dissipativas; potência; rendimento; fontes de energia e conversões.",
         level: 2,
@@ -992,6 +1009,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "fisica--impulso-e-quantidade-de-movimento",
+        prerequisite: "fisica--dinamica",
         title: "Impulso e quantidade de movimento",
         text: "Impulso; momento linear; conservação da quantidade de movimento; colisões elásticas e inelásticas; explosões; recuo; centro de massa; análise vetorial de interações.",
         level: 3,
@@ -1032,6 +1050,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "fisica--estatica-e-gravitacao",
+        prerequisite: "fisica--dinamica",
         title: "Estática e gravitação",
         text: "Equilíbrio de ponto material e corpo extenso; torque; alavancas; centro de gravidade; leis de Kepler; gravitação universal; campo gravitacional; órbitas; satélites; energia e velocidade de escape em programas mais aprofundados.",
         level: 3,
@@ -1080,6 +1099,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "fisica--hidrostatica-e-fluidos",
+        prerequisite: "fisica--dinamica",
         title: "Hidrostática e fluidos",
         text: "Massa específica e densidade; pressão; pressão atmosférica; Stevin; Pascal; vasos comunicantes; manômetros; Arquimedes; empuxo e flutuação; vazão e continuidade; Bernoulli em programas específicos.",
         level: 2,
@@ -1132,6 +1152,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "fisica--termologia-e-calorimetria",
+        prerequisite: "fisica--medidas-unidades-e-vetores",
         title: "Termologia e calorimetria",
         text: "Temperatura e equilíbrio térmico; escalas; dilatação; calor sensível e latente; capacidade térmica e calor específico; mudanças de estado; diagramas de fase; trocas de calor; condução, convecção e radiação; isolamento térmico.",
         level: 2,
@@ -1180,6 +1201,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "fisica--gases-e-termodinamica",
+        prerequisite: "fisica--termologia-e-calorimetria",
         title: "Gases e termodinâmica",
         text: "Gás ideal; transformações isotérmica, isobárica, isovolumétrica e adiabática; teoria cinética; energia interna; trabalho em diagramas; leis da termodinâmica; máquinas térmicas; refrigeradores; ciclos; rendimento e entropia em abordagem introdutória.",
         level: 3,
@@ -1228,6 +1250,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "fisica--oscilacoes-ondas-e-acustica",
+        prerequisite: "fisica--cinematica",
         title: "Oscilações, ondas e acústica",
         text: "Movimento harmônico simples; molas e pêndulos; período e frequência; ondas mecânicas e eletromagnéticas; velocidade, comprimento e amplitude; reflexão, refração, difração, interferência e polarização; ondas estacionárias; cordas e tubos; ressonância; batimentos; Doppler; intensidade e decibéis.",
         level: 3,
@@ -1284,6 +1307,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "fisica--optica-geometrica",
+        prerequisite: "fisica--medidas-unidades-e-vetores",
         title: "Óptica geométrica",
         text: "Propagação da luz; sombras; eclipses; câmara escura; reflexão; espelhos planos e esféricos; refração; Snell; reflexão total; prismas; dispersão; lentes; formação de imagens; instrumentos ópticos; olho humano e defeitos da visão.",
         level: 2,
@@ -1352,6 +1376,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "fisica--eletrostatica",
+        prerequisite: "fisica--medidas-unidades-e-vetores",
         title: "Eletrostática",
         text: "Carga elétrica; eletrização; condutores e isolantes; lei de Coulomb; campo e potencial; trabalho e energia potencial elétrica; linhas de campo; equilíbrio eletrostático; blindagem; capacitores e associações.",
         level: 3,
@@ -1400,6 +1425,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "fisica--eletrodinamica",
+        prerequisite: "fisica--eletrostatica",
         title: "Eletrodinâmica",
         text: "Corrente; tensão; resistência; leis de Ohm; resistividade; associações; circuitos; leis de Kirchhoff; geradores e receptores; instrumentos de medida; efeito Joule; potência e consumo; instalações domésticas; fusíveis, disjuntores e segurança.",
         level: 2,
@@ -1464,6 +1490,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "fisica--magnetismo-e-inducao",
+        prerequisite: "fisica--eletrodinamica",
         title: "Magnetismo e indução",
         text: "Ímãs; campo terrestre; campos de fios, espiras e solenoides; força sobre cargas e correntes; movimento de partículas; torque em espiras; fluxo; Faraday e Lenz; indução; motores, geradores e transformadores; corrente alternada introdutória.",
         level: 3,
@@ -1516,6 +1543,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "fisica--fisica-moderna-e-aplicacoes",
+        prerequisite: "fisica--oscilacoes-ondas-e-acustica",
         title: "Física moderna e aplicações",
         text: "Fótons; Planck; efeito fotoelétrico; dualidade onda-partícula; modelos atômicos; espectros; radioatividade; emissões alfa, beta e gama; meia-vida; fissão e fusão; energia nuclear; relatividade restrita introdutória; radiações médicas; semicondutores e tecnologias de comunicação.",
         level: 2,
@@ -1638,6 +1666,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "quimica--estrutura-atomica-e-periodicidade",
+        prerequisite: "quimica--materia-propriedades-e-separacao",
         title: "Estrutura atômica e periodicidade",
         text: "Modelos atômicos; prótons, nêutrons e elétrons; íons; isótopos, isóbaros e isótonos; distribuição eletrônica; níveis e subníveis; tabela periódica; raio, energia de ionização, afinidade eletrônica e eletronegatividade.",
         level: 2,
@@ -1678,6 +1707,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "quimica--ligacoes-e-interacoes",
+        prerequisite: "quimica--estrutura-atomica-e-periodicidade",
         title: "Ligações e interações",
         text: "Ligações iônica, covalente e metálica; estruturas de Lewis; regra do octeto e exceções; geometria molecular; polaridade; forças intermoleculares; ligações de hidrogênio; relação entre estrutura, solubilidade e temperaturas de fusão e ebulição.",
         level: 2,
@@ -1718,6 +1748,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "quimica--funcoes-e-reacoes-inorganicas",
+        prerequisite: "quimica--ligacoes-e-interacoes",
         title: "Funções e reações inorgânicas",
         text: "Ácidos, bases, sais e óxidos; identificação e nomenclatura; propriedades; neutralização; precipitação; síntese; decomposição; simples e dupla troca; combustão; balanceamento; equações iônicas; número de oxidação e reações redox.",
         level: 2,
@@ -1774,6 +1805,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "quimica--quantificacao-e-estequiometria",
+        prerequisite: "quimica--funcoes-e-reacoes-inorganicas",
         title: "Quantificação e estequiometria",
         text: "Massas atômica e molecular; mol; constante de Avogadro; massa molar; fórmulas percentual, mínima e molecular; leis ponderais; relações massa, mol e volume; reagente limitante; excesso; pureza; rendimento; misturas e reações sucessivas.",
         level: 3,
@@ -1830,6 +1862,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "quimica--gases",
+        prerequisite: "quimica--quantificacao-e-estequiometria",
         title: "Gases",
         text: "Pressão, volume e temperatura; leis dos gases; equação de estado; misturas; pressões parciais; volume molar; densidade gasosa; transformações e aplicações em reações químicas.",
         level: 2,
@@ -1870,6 +1903,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "quimica--solucoes-e-propriedades-coligativas",
+        prerequisite: "quimica--quantificacao-e-estequiometria",
         title: "Soluções e propriedades coligativas",
         text: "Solubilidade e curvas; concentrações comum, molar e percentual; título; ppm; diluição; mistura de soluções; titulação; eletrólitos; pressão de vapor; tonoscopia, ebulioscopia, crioscopia; osmose e pressão osmótica.",
         level: 2,
@@ -1922,6 +1956,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "quimica--termoquimica",
+        prerequisite: "quimica--quantificacao-e-estequiometria",
         title: "Termoquímica",
         text: "Entalpia; processos exotérmicos e endotérmicos; equações termoquímicas; entalpias de formação e combustão; lei de Hess; energia de ligação; energia dos combustíveis; relação entre energia e quantidade de matéria.",
         level: 2,
@@ -1962,6 +1997,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "quimica--cinetica-quimica",
+        prerequisite: "quimica--funcoes-e-reacoes-inorganicas",
         title: "Cinética química",
         text: "Velocidade das reações; concentração e tempo; teoria das colisões; energia de ativação; temperatura; superfície; pressão; catalisadores; diagramas de energia; leis de velocidade e ordens de reação nos programas que exigem abordagem quantitativa.",
         level: 2,
@@ -2011,6 +2047,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "quimica--equilibrio-quimico",
+        prerequisite: "quimica--cinetica-quimica",
         title: "Equilíbrio químico",
         text: "Equilíbrio dinâmico; constantes Kc e Kp; quociente de reação; deslocamentos e Le Chatelier; equilíbrios homogêneos e heterogêneos; dissociação e ionização; solubilidade e Kps; precipitação seletiva.",
         level: 3,
@@ -2051,6 +2088,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "quimica--equilibrio-acido-base",
+        prerequisite: "quimica--equilibrio-quimico",
         title: "Equilíbrio ácido-base",
         text: "Teorias ácido-base; força dos ácidos e bases; Ka e Kb; produto iônico da água; pH e pOH; hidrólise de sais; soluções tampão; titulação e indicadores; efeitos de diluição e mistura.",
         level: 3,
@@ -2095,6 +2133,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "quimica--eletroquimica-e-quimica-nuclear",
+        prerequisite: "quimica--funcoes-e-reacoes-inorganicas",
         title: "Eletroquímica e química nuclear",
         text: "Pilhas; ânodo e cátodo; potenciais; espontaneidade; corrosão e proteção; eletrólise ígnea e aquosa; leis de Faraday; baterias; radioatividade; meia-vida; transmutação; fissão e fusão; aplicações e resíduos nucleares.",
         level: 3,
@@ -2155,6 +2194,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "quimica--fundamentos-de-quimica-organica",
+        prerequisite: "quimica--ligacoes-e-interacoes",
         title: "Fundamentos de química orgânica",
         text: "Carbono; hibridização em abordagem escolar; cadeias; representações estruturais; nomenclatura; hidrocarbonetos; funções oxigenadas, nitrogenadas, sulfuradas e halogenadas; propriedades físicas; acidez e basicidade orgânicas.",
         level: 2,
@@ -2199,6 +2239,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "quimica--isomeria-e-reacoes-organicas",
+        prerequisite: "quimica--fundamentos-de-quimica-organica",
         title: "Isomeria e reações orgânicas",
         text: "Isomeria constitucional; tautomeria; isomeria geométrica e óptica; quiralidade; adição; substituição; eliminação; oxidação e redução; esterificação; hidrólise; saponificação; combustão; polimerização.",
         level: 3,
@@ -2259,6 +2300,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "quimica--biomoleculas-materiais-e-ambiente",
+        prerequisite: "quimica--fundamentos-de-quimica-organica",
         title: "Biomoléculas, materiais e ambiente",
         text: "Carboidratos; lipídios; proteínas; aminoácidos; enzimas; ácidos nucleicos; sabões e detergentes; polímeros; petróleo e refino; biocombustíveis; metais, ligas, vidros e cerâmicas; reciclagem; chuva ácida; ozônio; efeito estufa; poluição e química verde.",
         level: 2,
@@ -2393,6 +2435,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "biologia--citologia",
+        prerequisite: "biologia--ciencia-origem-da-vida-e-bioquimica",
         title: "Citologia",
         text: "Procariontes e eucariontes; células animal e vegetal; membrana e transportes; difusão e osmose; organelas; citoesqueleto; núcleo; cromossomos; ciclo celular; mitose; meiose; diferenciação; apoptose; câncer; células-tronco.",
         level: 2,
@@ -2461,6 +2504,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "biologia--metabolismo-energetico",
+        prerequisite: "biologia--citologia",
         title: "Metabolismo energético",
         text: "ATP; respiração celular; glicólise; ciclo de Krebs; cadeia respiratória; fermentações; fotossíntese; etapa fotoquímica e fixação de carbono; quimiossíntese; relação entre metabolismo e ambiente.",
         level: 3,
@@ -2509,6 +2553,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "biologia--genetica-molecular-e-biotecnologia",
+        prerequisite: "biologia--citologia",
         title: "Genética molecular e biotecnologia",
         text: "Replicação; transcrição; tradução; código genético; expressão gênica; mutações; regulação e epigenética introdutória; DNA recombinante; transgênicos; clonagem; PCR; testes de DNA; sequenciamento; edição gênica; terapia gênica e bioética.",
         level: 3,
@@ -2577,6 +2622,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "biologia--genetica-classica-e-populacional",
+        prerequisite: "biologia--citologia",
         title: "Genética clássica e populacional",
         text: "Leis de Mendel; mono e di-hibridismo; dominância incompleta; codominância; alelos múltiplos; alelos letais; interação gênica; epistasia; herança quantitativa; sistemas sanguíneos; heredogramas; ligação gênica; crossing-over; heranças ligadas ao sexo e mitocondrial; Hardy-Weinberg.",
         level: 3,
@@ -2645,6 +2691,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "biologia--evolucao",
+        prerequisite: "biologia--genetica-classica-e-populacional",
         title: "Evolução",
         text: "Lamarck e Darwin; teoria sintética; evidências evolutivas; variabilidade; seleção natural e sexual; deriva; fluxo gênico; adaptação; especiação; isolamento reprodutivo; homologia e analogia; convergência; evolução humana; resistência a antibióticos e inseticidas.",
         level: 2,
@@ -2709,6 +2756,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "biologia--classificacao-e-microrganismos",
+        prerequisite: "biologia--ciencia-origem-da-vida-e-bioquimica",
         title: "Classificação e microrganismos",
         text: "Taxonomia; nomenclatura; cladogramas; filogenia; domínios e grandes grupos; vírus; bactérias; arqueias; protozoários; algas; fungos; ciclos, reprodução, importância ecológica, econômica e sanitária.",
         level: 2,
@@ -2765,6 +2813,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "biologia--botanica-diversidade-e-reproducao",
+        prerequisite: "biologia--classificacao-e-microrganismos",
         title: "Botânica: diversidade e reprodução",
         text: "Briófitas; pteridófitas; gimnospermas; angiospermas; alternância de gerações; flores; polinização; fecundação; sementes e frutos; dispersão; reprodução vegetativa; monocotiledôneas e eudicotiledôneas.",
         level: 2,
@@ -2821,6 +2870,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "biologia--botanica-estrutura-e-fisiologia",
+        prerequisite: "biologia--botanica-diversidade-e-reproducao",
         title: "Botânica: estrutura e fisiologia",
         text: "Tecidos vegetais; raiz, caule e folha; absorção mineral; xilema e floema; seivas; transpiração; estômatos; nutrição; hormônios; tropismos e nastismos; germinação; fotoperiodismo; adaptações ambientais.",
         level: 3,
@@ -2881,6 +2931,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "biologia--zoologia-e-desenvolvimento",
+        prerequisite: "biologia--classificacao-e-microrganismos",
         title: "Zoologia e desenvolvimento",
         text: "Poríferos; cnidários; platelmintos; nematódeos; anelídeos; moluscos; artrópodes; equinodermos; cordados; vertebrados; simetria; cavidades; segmentação; características e ciclos; embriologia; fecundação; segmentação; gastrulação; folhetos; anexos embrionários.",
         level: 2,
@@ -2969,6 +3020,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "biologia--histologia-e-fisiologia-humana",
+        prerequisite: "biologia--citologia",
         title: "Histologia e fisiologia humana",
         text: "Tecidos epitelial, conjuntivo, muscular e nervoso; homeostase; sistemas digestório, respiratório, circulatório, linfático, excretor, nervoso, sensorial, endócrino, locomotor e tegumentar; integração entre órgãos; nutrição e exercício.",
         level: 3,
@@ -2998,6 +3050,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "biologia--reproducao-e-saude",
+        prerequisite: "biologia--histologia-e-fisiologia-humana",
         title: "Reprodução e saúde",
         text: "Sistemas reprodutores; gametogênese; ciclos ovariano e uterino; fecundação; gestação; contracepção; infecções sexualmente transmissíveis; imunidade inata e adquirida; anticorpos; vacinas e soros; doenças infecciosas; parasitoses; vetores; prevenção e saneamento.",
         level: 2,
@@ -3062,6 +3115,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "biologia--ecologia-de-organismos-e-populacoes",
+        prerequisite: "biologia--ciencia-origem-da-vida-e-bioquimica",
         title: "Ecologia de organismos e populações",
         text: "Habitat e nicho; fatores bióticos e abióticos; cadeias e teias; níveis tróficos; fluxo de energia; produtividade; pirâmides; relações ecológicas; crescimento populacional; capacidade de suporte; competição; dinâmica de comunidades; sucessão ecológica.",
         level: 2,
@@ -3122,6 +3176,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "biologia--ecossistemas-e-conservacao",
+        prerequisite: "biologia--ecologia-de-organismos-e-populacoes",
         title: "Ecossistemas e conservação",
         text: "Ciclos da água, carbono, nitrogênio, oxigênio e fósforo; biomas brasileiros e mundiais; ecossistemas aquáticos; biodiversidade; serviços ecossistêmicos; conservação; unidades de proteção; desmatamento; queimadas; espécies invasoras; eutrofização; bioacumulação; mudanças climáticas e sustentabilidade.",
         level: 2,
@@ -3268,6 +3323,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "geografia--terra-geologia-e-relevo",
+        prerequisite: "geografia--conceitos-e-cartografia",
         title: "Terra, geologia e relevo",
         text: "Movimentos da Terra; estações; fusos; estrutura terrestre; tempo geológico; tectônica; vulcanismo; terremotos; rochas; agentes internos e externos; intemperismo; erosão; sedimentação; relevo brasileiro; riscos e movimentos de massa.",
         level: 2,
@@ -3336,6 +3392,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "geografia--climatologia-aguas-e-solos",
+        prerequisite: "geografia--terra-geologia-e-relevo",
         title: "Climatologia, águas e solos",
         text: "Tempo e clima; elementos e fatores climáticos; circulação atmosférica; massas de ar; frentes; chuvas; tipos climáticos; El Niño e La Niña; eventos extremos; ciclo hidrológico; bacias; aquíferos; oceanos; formação e degradação dos solos.",
         level: 2,
@@ -3400,6 +3457,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "geografia--biogeografia-e-meio-ambiente",
+        prerequisite: "geografia--climatologia-aguas-e-solos",
         title: "Biogeografia e meio ambiente",
         text: "Vegetação; biomas; domínios morfoclimáticos; biodiversidade; desmatamento; queimadas; desertificação e arenização; poluição; conservação; mudanças climáticas; acordos ambientais; sustentabilidade e justiça ambiental.",
         level: 2,
@@ -3456,6 +3514,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "geografia--populacao",
+        prerequisite: "geografia--conceitos-e-cartografia",
         title: "População",
         text: "Crescimento; transição demográfica; taxas; pirâmides etárias; envelhecimento; distribuição; indicadores sociais; renda; desigualdades raciais e de gênero; migrações internas e internacionais; refugiados; deslocamentos ambientais.",
         level: 1,
@@ -3512,6 +3571,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "geografia--urbanizacao",
+        prerequisite: "geografia--populacao",
         title: "Urbanização",
         text: "Rede e hierarquia urbanas; metropolização; conurbação; megalópoles; cidades globais; segregação; habitação; mobilidade; saneamento; gentrificação; desigualdade; clima urbano; planejamento e direito à cidade.",
         level: 2,
@@ -3572,6 +3632,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "geografia--espaco-agrario",
+        prerequisite: "geografia--conceitos-e-cartografia",
         title: "Espaço agrário",
         text: "Estrutura fundiária; sistemas agrícolas; agricultura familiar e empresarial; agronegócio; cadeias produtivas; pecuária; agroindústria; modernização; Revolução Verde; fronteiras; conflitos; reforma agrária; povos tradicionais; segurança alimentar.",
         level: 2,
@@ -3636,6 +3697,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "geografia--industria-trabalho-e-globalizacao",
+        prerequisite: "geografia--conceitos-e-cartografia",
         title: "Indústria, trabalho e globalização",
         text: "Revoluções industriais; modelos produtivos; fatores locacionais; industrialização brasileira; desconcentração; empresas transnacionais; divisão internacional do trabalho; finanças; comércio; blocos; plataformas digitais; precarização e cadeias globais.",
         level: 2,
@@ -3692,6 +3754,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "geografia--energia-recursos-e-infraestrutura",
+        prerequisite: "geografia--industria-trabalho-e-globalizacao",
         title: "Energia, recursos e infraestrutura",
         text: "Fontes renováveis e não renováveis; matrizes elétrica e energética; petróleo; gás; carvão; hidrelétricas; nuclear; solar; eólica; biomassa; mineração; transição energética; transportes; logística; telecomunicações; redes e fluxos.",
         level: 2,
@@ -3764,6 +3827,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "geografia--geopolitica-mundial",
+        prerequisite: "geografia--conceitos-e-cartografia",
         title: "Geopolítica mundial",
         text: "Estado, nação e soberania; fronteiras; colonialismo; imperialismo; Guerra Fria; multipolaridade; organismos internacionais; conflitos territoriais; guerras; poder econômico e cultural; disputas por recursos e tecnologia.",
         level: 3,
@@ -3816,6 +3880,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "geografia--brasil-e-regionalizacao-mundial",
+        prerequisite: "geografia--conceitos-e-cartografia",
         title: "Brasil e regionalização mundial",
         text: "Formação territorial brasileira; regionalizações; Amazônia; Nordeste; Centro-Oeste; Sudeste e Sul; contrastes regionais; América; Europa; África; Ásia; Oriente Médio; Oceania; regiões polares; regionalização socioeconômica e cultural.",
         level: 2,
@@ -3946,6 +4011,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "historia--pre-historia-e-primeiras-sociedades",
+        prerequisite: "historia--conhecimento-historico",
         title: "Pré-história e primeiras sociedades",
         text: "Origem e dispersão humana; sociedades caçadoras e coletoras; agricultura; sedentarização; divisão do trabalho; cidades; Estado; escrita; povos originários das Américas e primeiros habitantes do atual Brasil.",
         level: 1,
@@ -3990,6 +4056,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "historia--antiguidade",
+        prerequisite: "historia--conhecimento-historico",
         title: "Antiguidade",
         text: "Mesopotâmia; Egito; povos hebreus, fenícios e persas; sociedades africanas antigas; Grécia; pólis; democracia; escravidão; cultura helenística; Roma; República e Império; cidadania; expansão; cristianismo e crise romana.",
         level: 2,
@@ -4054,6 +4121,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "historia--idade-media",
+        prerequisite: "historia--conhecimento-historico",
         title: "Idade Média",
         text: "Império Bizantino; Islã; expansão árabe; reinos africanos; formação da Europa feudal; Igreja; relações senhoriais; cidades e comércio; Cruzadas; universidades; crise do século XIV; centralização política.",
         level: 2,
@@ -4110,6 +4178,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "historia--historia-moderna",
+        prerequisite: "historia--idade-media",
         title: "História moderna",
         text: "Renascimento; humanismo; reformas religiosas; absolutismo; mercantilismo; expansão marítima; colonização; tráfico atlântico; escravidão; povos indígenas; sociedades maia, asteca e inca; conquista da América; revoluções inglesas; Iluminismo.",
         level: 2,
@@ -4174,6 +4243,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "historia--revolucoes-e-seculo-xix",
+        prerequisite: "historia--historia-moderna",
         title: "Revoluções e século XIX",
         text: "Revolução Industrial; independência dos Estados Unidos; Revolução Francesa; Napoleão; independências latino-americanas e Haiti; liberalismo; nacionalismo; unificações; movimentos operários; socialismo e anarquismo; imperialismo; partilha da África e da Ásia.",
         level: 3,
@@ -4230,6 +4300,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "historia--brasil-colonial",
+        prerequisite: "historia--conhecimento-historico",
         title: "Brasil Colonial",
         text: "Povos indígenas; conquista portuguesa; administração; açúcar; escravidões indígena e africana; resistência; quilombos; Igreja e missões; invasões; interiorização; bandeiras; pecuária; mineração; sociedade e cultura; revoltas; crise colonial e independência.",
         level: 2,
@@ -4302,6 +4373,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "historia--brasil-imperio",
+        prerequisite: "historia--brasil-colonial",
         title: "Brasil Império",
         text: "Primeiro Reinado; Constituição de 1824; Confederação do Equador; Regências e revoltas; Segundo Reinado; parlamentarismo; café; imigração; escravidão; abolicionismo; Guerra do Paraguai; sociedade e cultura; crise monárquica e proclamação da República.",
         level: 2,
@@ -4362,6 +4434,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "historia--primeira-republica-e-era-vargas",
+        prerequisite: "historia--brasil-imperio",
         title: "Primeira República e Era Vargas",
         text: "República da Espada; oligarquias; coronelismo; café; industrialização; movimentos sociais; Canudos, Contestado e Revolta da Vacina; tenentismo; 1930; governos Vargas; Estado Novo; trabalhismo; propaganda; cultura e relações internacionais.",
         level: 2,
@@ -4426,6 +4499,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "historia--mundo-na-primeira-metade-do-seculo-xx",
+        prerequisite: "historia--conhecimento-historico",
         title: "Mundo na primeira metade do século XX",
         text: "Primeira Guerra; Revolução Russa; período entreguerras; crise de 1929; fascismo e nazismo; autoritarismos; Segunda Guerra; Holocausto; resistência; transformações sociais, culturais e científicas.",
         level: 3,
@@ -4474,6 +4548,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "historia--mundo-apos-1945",
+        prerequisite: "historia--mundo-na-primeira-metade-do-seculo-xx",
         title: "Mundo após 1945",
         text: "Guerra Fria; descolonização; independências africanas e asiáticas; revoluções chinesa e cubana; guerras da Coreia e do Vietnã; direitos civis; feminismos; ditaduras latino-americanas; Oriente Médio; fim da URSS e reorganização mundial.",
         level: 3,
@@ -4522,6 +4597,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "historia--brasil-de-1945-ao-presente",
+        prerequisite: "historia--primeira-republica-e-era-vargas",
         title: "Brasil de 1945 ao presente",
         text: "República de 1946; populismo e desenvolvimentismo; governos Dutra, Vargas, JK, Jânio e Jango; golpe de 1964; ditadura; repressão e resistência; economia; abertura; redemocratização; Constituição de 1988; cidadania; movimentos sociais; economia e governos da Nova República.",
         level: 3,
@@ -4582,6 +4658,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "historia--historia-contemporanea-e-temas-sociais",
+        prerequisite: "historia--mundo-apos-1945",
         title: "História contemporânea e temas sociais",
         text: "Globalização; democracia e autoritarismo; conflitos recentes; migrações; racismo; relações de gênero; povos indígenas; culturas africanas e afro-brasileiras; trabalho; ciência; ambiente; religiosidade; movimentos sociais; usos políticos da memória.",
         level: 3,
@@ -4704,6 +4781,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "portugues-gramatica-e-analise-linguistica--estrutura-e-formacao-de-palavras",
+        prerequisite: "portugues-gramatica-e-analise-linguistica--fonologia-e-escrita",
         title: "Estrutura e formação de palavras",
         text: "Radical; afixos; desinências; vogal temática; derivação; composição; abreviação; siglas; empréstimos; neologismos; famílias de palavras; processos produtivos e efeitos de sentido.",
         level: 2,
@@ -4760,6 +4838,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "portugues-gramatica-e-analise-linguistica--classes-de-palavras",
+        prerequisite: "portugues-gramatica-e-analise-linguistica--estrutura-e-formacao-de-palavras",
         title: "Classes de palavras",
         text: "Substantivo; artigo; adjetivo; numeral; pronome; verbo; advérbio; preposição; conjunção; interjeição; classificação, flexão e funcionamento em contexto; substantivação e mudança de classe.",
         level: 1,
@@ -4816,6 +4895,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "portugues-gramatica-e-analise-linguistica--verbos",
+        prerequisite: "portugues-gramatica-e-analise-linguistica--classes-de-palavras",
         title: "Verbos",
         text: "Tempos e modos; aspecto; formas nominais; conjugação; verbos regulares e irregulares; locuções; correlação temporal; vozes ativa, passiva e reflexiva; valores do imperativo e do subjuntivo.",
         level: 2,
@@ -4860,6 +4940,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "portugues-gramatica-e-analise-linguistica--sintaxe-da-oracao",
+        prerequisite: "portugues-gramatica-e-analise-linguistica--classes-de-palavras",
         title: "Sintaxe da oração",
         text: "Frase, oração e período; sujeito e predicado; tipos de sujeito; predicação verbal; objetos; predicativos; complemento nominal; adjuntos; aposto; vocativo; ordem dos termos; análise contextual de funções.",
         level: 2,
@@ -4916,6 +4997,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "portugues-gramatica-e-analise-linguistica--sintaxe-do-periodo",
+        prerequisite: "portugues-gramatica-e-analise-linguistica--sintaxe-da-oracao",
         title: "Sintaxe do período",
         text: "Coordenação e subordinação; orações substantivas, adjetivas e adverbiais; orações reduzidas; relações lógico-semânticas; conectivos; reescrita; paralelismo; estruturas correlativas.",
         level: 3,
@@ -4956,6 +5038,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "portugues-gramatica-e-analise-linguistica--relacoes-sintaticas-e-pontuacao",
+        prerequisite: "portugues-gramatica-e-analise-linguistica--sintaxe-da-oracao",
         title: "Relações sintáticas e pontuação",
         text: "Concordância nominal e verbal; regência; crase; colocação pronominal; emprego de pronomes relativos; vírgula, ponto e vírgula, dois-pontos, travessão, parênteses e aspas; efeitos expressivos da pontuação.",
         level: 3,
@@ -4992,6 +5075,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "portugues-gramatica-e-analise-linguistica--semantica-e-pragmatica",
+        prerequisite: "portugues-gramatica-e-analise-linguistica--fonologia-e-escrita",
         title: "Semântica e pragmática",
         text: "Sinonímia; antonímia; hiperonímia e hiponímia; homonímia; paronímia; polissemia; ambiguidade; denotação e conotação; pressupostos; subentendidos; ironia; atos de fala; modalização; escolhas lexicais.",
         level: 2,
@@ -5056,6 +5140,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "portugues-gramatica-e-analise-linguistica--coesao-e-organizacao-textual",
+        prerequisite: "portugues-gramatica-e-analise-linguistica--semantica-e-pragmatica",
         title: "Coesão e organização textual",
         text: "Referenciação; anáfora e catáfora; substituição; elipse; retomada lexical; conectivos; progressão temática; coerência; relações entre tempos verbais, pronomes e organização do texto.",
         level: 2,
@@ -5100,6 +5185,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "portugues-gramatica-e-analise-linguistica--figuras-de-linguagem",
+        prerequisite: "portugues-gramatica-e-analise-linguistica--semantica-e-pragmatica",
         title: "Figuras de linguagem",
         text: "Metáfora; comparação; metonímia; personificação; sinestesia; antítese; paradoxo; hipérbole; eufemismo; ironia; gradação; anáfora; elipse; zeugma; pleonasmo; hipérbato; aliteração e assonância.",
         level: 1,
@@ -5176,6 +5262,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "portugues-gramatica-e-analise-linguistica--variacao-linguistica-e-discurso",
+        prerequisite: "portugues-gramatica-e-analise-linguistica--semantica-e-pragmatica",
         title: "Variação linguística e discurso",
         text: "Variações regional, social, histórica e situacional; registro; oralidade; norma-padrão e usos cultos; adequação; preconceito linguístico; identidade; vozes sociais; discursos direto, indireto e indireto livre.",
         level: 2,
@@ -5274,6 +5361,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "literatura--narrativa",
+        prerequisite: "literatura--teoria-e-leitura-literaria",
         title: "Narrativa",
         text: "Enredo; conflito; personagens; narrador; focalização; tempo; espaço; fluxo de consciência; memória; discurso indireto livre; conto, crônica, novela e romance; literatura fantástica; realismo e experimentação.",
         level: 2,
@@ -5334,6 +5422,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "literatura--poesia-e-teatro",
+        prerequisite: "literatura--teoria-e-leitura-literaria",
         title: "Poesia e teatro",
         text: "Eu lírico; verso e estrofe; métrica; ritmo; rima; sonoridade; imagens; formas fixas e verso livre; poesia visual; tragédia, comédia e drama; texto dramático e encenação.",
         level: 2,
@@ -5386,6 +5475,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "literatura--tradicoes-de-lingua-portuguesa",
+        prerequisite: "literatura--teoria-e-leitura-literaria",
         title: "Tradições de língua portuguesa",
         text: "Trovadorismo; cantigas; Humanismo; crônica e teatro vicentino; Classicismo; Camões; epopeia; literatura de informação e catequese no Brasil; Barroco; Arcadismo.",
         level: 2,
@@ -5434,6 +5524,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "literatura--romantismo",
+        prerequisite: "literatura--tradicoes-de-lingua-portuguesa",
         title: "Romantismo",
         text: "Romantismo português e brasileiro; nacionalismo; indianismo; subjetividade; ultrarromantismo; condoreirismo; romance urbano, histórico, regional e indianista; escravidão e abolicionismo.",
         level: 2,
@@ -5474,6 +5565,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "literatura--literatura-da-segunda-metade-do-seculo-xix",
+        prerequisite: "literatura--romantismo",
         title: "Literatura da segunda metade do século XIX",
         text: "Realismo; Naturalismo; romance psicológico; crítica social; Machado de Assis; Eça de Queirós; Aluísio Azevedo; Parnasianismo; Simbolismo; características, tensões e diferenças entre movimentos.",
         level: 2,
@@ -5522,6 +5614,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "literatura--pre-modernismo-e-modernismo",
+        prerequisite: "literatura--literatura-da-segunda-metade-do-seculo-xix",
         title: "Pré-modernismo e modernismo",
         text: "Euclides da Cunha; Lima Barreto; Monteiro Lobato; Augusto dos Anjos; vanguardas europeias; Semana de 1922; manifestos; modernismo português; primeira geração brasileira; ruptura, oralidade e identidade nacional.",
         level: 2,
@@ -5570,6 +5663,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "literatura--modernismo-de-1930-e-1945",
+        prerequisite: "literatura--pre-modernismo-e-modernismo",
         title: "Modernismo de 1930 e 1945",
         text: "Poesia de Drummond, Cecília Meireles, Vinicius e Murilo Mendes; romance de 1930; Rachel de Queiroz, Graciliano Ramos e outros; João Cabral; Guimarães Rosa; Clarice Lispector; novas formas de linguagem e subjetividade.",
         level: 3,
@@ -5606,6 +5700,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "literatura--producao-contemporanea",
+        prerequisite: "literatura--modernismo-de-1930-e-1945",
         title: "Produção contemporânea",
         text: "Pós-1945; concretismo; poesia marginal; conto e crônica; romances contemporâneos; literatura de autoria feminina; literatura negra e indígena; periferias; memória; ditadura; identidades e desigualdades.",
         level: 3,
@@ -5658,6 +5753,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "literatura--literaturas-africanas-e-diasporas",
+        prerequisite: "literatura--teoria-e-leitura-literaria",
         title: "Literaturas africanas e diásporas",
         text: "Produção de países africanos de língua portuguesa; colonialismo e independência; oralidade; tradição; relações de gênero; diáspora; identidades; autores africanos e afro-portugueses; comparação com obras brasileiras e portuguesas.",
         level: 3,
@@ -5702,6 +5798,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "literatura--obras-integrais-e-comparacao-de-linguagens",
+        prerequisite: "literatura--narrativa",
         title: "Obras integrais e comparação de linguagens",
         text: "Leitura das obras exigidas por cada edição; enredo, forma, contexto e passagens; diálogo entre livros; adaptações; quadrinhos; canção; cinema; pintura; relações entre estética e questões sociais. As listas obrigatórias variam por instituição e ano.",
         level: 3,
@@ -5809,6 +5906,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "portugues-interpretacao-e-generos-textuais--argumentacao",
+        prerequisite: "portugues-interpretacao-e-generos-textuais--compreensao-e-inferencia",
         title: "Argumentação",
         text: "Tese e argumentos; exemplos; dados; autoridade; causa e consequência; comparação; concessão; refutação; contra-argumento; falácias; consistência; persuasão; marcas de opinião e modalização.",
         level: 3,
@@ -5869,6 +5967,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "portugues-interpretacao-e-generos-textuais--generos-e-tipos-textuais",
+        prerequisite: "portugues-interpretacao-e-generos-textuais--compreensao-e-inferencia",
         title: "Gêneros e tipos textuais",
         text: "Narração; descrição; exposição; argumentação; injunção; notícia; reportagem; editorial; artigo; entrevista; resenha; crônica; divulgação científica; propaganda; textos legais e instrucionais; cartas e gêneros digitais.",
         level: 1,
@@ -5941,6 +6040,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "portugues-interpretacao-e-generos-textuais--linguagem-e-comunicacao",
+        prerequisite: "portugues-interpretacao-e-generos-textuais--compreensao-e-inferencia",
         title: "Linguagem e comunicação",
         text: "Elementos da comunicação; funções da linguagem; contexto de produção e circulação; público-alvo; suporte; registro; intertextualidade; interdiscursividade; polifonia; discurso e relações de poder.",
         level: 1,
@@ -5989,6 +6089,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "portugues-interpretacao-e-generos-textuais--textos-multimodais",
+        prerequisite: "portugues-interpretacao-e-generos-textuais--linguagem-e-comunicacao",
         title: "Textos multimodais",
         text: "Charges; cartuns; tirinhas; memes; infográficos; mapas; gráficos; fotografias; anúncios; campanhas; relações entre imagem e palavra; humor; ironia; composição visual e leitura crítica de mídias.",
         level: 2,
@@ -6053,6 +6154,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "portugues-interpretacao-e-generos-textuais--sintese-e-confronto-de-textos",
+        prerequisite: "portugues-interpretacao-e-generos-textuais--argumentacao",
         title: "Síntese e confronto de textos",
         text: "Resumo; paráfrase; comparação de perspectivas; relações de concordância e oposição; leitura de coletâneas; seleção de informações; verificação de fontes; desinformação e confiabilidade.",
         level: 3,
@@ -6147,6 +6249,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "redacao-e-producao-textual--dissertacao-argumentativa",
+        prerequisite: "redacao-e-producao-textual--planejamento-e-leitura-da-proposta",
         title: "Dissertação argumentativa",
         text: "Introdução; tese; desenvolvimento; argumentos; exemplos; explicação; articulação entre parágrafos; conclusão; coerência; progressão; contra-argumentação; autoria e repertório pertinente.",
         level: 3,
@@ -6203,6 +6306,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "redacao-e-producao-textual--redacao-no-modelo-enem",
+        prerequisite: "redacao-e-producao-textual--dissertacao-argumentativa",
         title: "Redação no modelo Enem",
         text: "Compreensão do tema; texto dissertativo-argumentativo; domínio da escrita formal; organização e seleção de argumentos; coesão; proposta de intervenção relacionada ao problema e respeito aos direitos humanos. Os critérios devem ser conferidos na cartilha da edição.",
         level: 3,
@@ -6236,6 +6340,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "redacao-e-producao-textual--outros-generos-de-vestibulares",
+        prerequisite: "redacao-e-producao-textual--planejamento-e-leitura-da-proposta",
         title: "Outros gêneros de vestibulares",
         text: "Carta pessoal, aberta e argumentativa; artigo de opinião; editorial; manifesto; discurso; crônica; conto; relato; resenha; resumo; textos de divulgação; respostas argumentativas; adequação às características pedidas pela banca.",
         level: 3,
@@ -6296,6 +6401,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "redacao-e-producao-textual--recursos-de-escrita",
+        prerequisite: "redacao-e-producao-textual--planejamento-e-leitura-da-proposta",
         title: "Recursos de escrita",
         text: "Título quando solicitado; impessoalidade ou voz pessoal conforme gênero; escolha vocabular; precisão; exemplos; citações; paráfrases; repertório cultural; conectivos; períodos; pontuação; concisão; revisão gramatical.",
         level: 2,
@@ -6356,6 +6462,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "redacao-e-producao-textual--problemas-recorrentes",
+        prerequisite: "redacao-e-producao-textual--recursos-de-escrita",
         title: "Problemas recorrentes",
         text: "Fuga ou tangenciamento; cópia da coletânea; generalizações; contradições; circularidade; argumento sem explicação; repertório decorativo; desrespeito ao gênero; ambiguidade; falhas de coesão; conclusões desconectadas.",
         level: 2,
@@ -6408,6 +6515,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "redacao-e-producao-textual--eixos-para-repertorio",
+        prerequisite: "redacao-e-producao-textual--planejamento-e-leitura-da-proposta",
         title: "Eixos para repertório",
         text: "Educação; saúde; ambiente; tecnologia; trabalho; cidadania; direitos; desigualdade; raça e gênero; cultura; ciência; mobilidade; moradia; segurança; comunicação; consumo; alimentação; envelhecimento; infância e juventude.",
         level: 2,
@@ -6558,6 +6666,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "ingles--classes-e-grupos-nominais",
+        prerequisite: "ingles--leitura-e-vocabulario",
         title: "Classes e grupos nominais",
         text: "Substantivos contáveis e incontáveis; plural; artigos; pronomes pessoais, possessivos, reflexivos, demonstrativos, relativos e indefinidos; adjetivos; advérbios; comparativos e superlativos; quantificadores; ordem dos termos.",
         level: 1,
@@ -6603,6 +6712,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "ingles--sistema-verbal",
+        prerequisite: "ingles--leitura-e-vocabulario",
         title: "Sistema verbal",
         text: "Present e past simple e continuous; present e past perfect; perfect continuous; formas de futuro; verbos regulares e irregulares; auxiliares; negativas e perguntas; imperativo; gerúndio e infinitivo.",
         level: 2,
@@ -6647,6 +6757,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "ingles--estruturas-e-relacoes",
+        prerequisite: "ingles--sistema-verbal",
         title: "Estruturas e relações",
         text: "Modal verbs; voz passiva; reported speech; conditionals; wish; relative clauses; question tags; perguntas indiretas; preposições; conectivos; causa, oposição, condição, tempo e finalidade.",
         level: 3,
@@ -6699,6 +6810,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "ingles--generos-e-cultura",
+        prerequisite: "ingles--leitura-e-vocabulario",
         title: "Gêneros e cultura",
         text: "Notícias; artigos; publicidade; cartuns; letras de canção; poemas; textos científicos e digitais; humor; ironia; variedades do inglês; temas sociais e culturais; relação entre linguagem e contexto.",
         level: 2,
@@ -6805,6 +6917,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "espanhol--escrita-e-classes-de-palavras",
+        prerequisite: "espanhol--leitura-e-vocabulario",
         title: "Escrita e classes de palavras",
         text: "Ortografia; acentuação; artigos; substantivos; gênero e número; adjetivos; comparativos e superlativos; pronomes; demonstrativos; possessivos; indefinidos; advérbios; quantificadores; preposições e conjunções.",
         level: 1,
@@ -6869,6 +6982,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "espanhol--verbos-e-estruturas",
+        prerequisite: "espanhol--leitura-e-vocabulario",
         title: "Verbos e estruturas",
         text: "Tempos do indicativo; subjuntivo; imperativo; formas não pessoais; perífrases; ser, estar, haber e tener; pretéritos; verbos irregulares; gustar e semelhantes; voz passiva; condicional; discurso indireto.",
         level: 2,
@@ -6925,6 +7039,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "espanhol--usos-especificos",
+        prerequisite: "espanhol--verbos-e-estruturas",
         title: "Usos específicos",
         text: "Colocação pronominal; complemento direto e indireto; lo; apócope; muy e mucho; por e para; sino e si no; tú, vos, usted e ustedes; voseo; conectores; relações lógico-semânticas.",
         level: 2,
@@ -6977,6 +7092,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "espanhol--generos-e-diversidade-cultural",
+        prerequisite: "espanhol--leitura-e-vocabulario",
         title: "Gêneros e diversidade cultural",
         text: "Artigos; notícias; anúncios; cartuns; canções; poemas; variedades do espanhol; culturas hispano-americanas; identidades; migração; questões sociais e leitura crítica.",
         level: 2,
@@ -7095,6 +7211,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "filosofia--conhecimento-e-ciencia",
+        prerequisite: "filosofia--introducao-e-pensamento-antigo",
         title: "Conhecimento e ciência",
         text: "Sujeito e objeto; razão e experiência; verdade; opinião; racionalismo; empirismo; criticismo; Descartes; Locke; Hume; Kant; método científico; indução; dedução; falsificação; paradigmas; limites da ciência.",
         level: 3,
@@ -7171,6 +7288,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "filosofia--logica",
+        prerequisite: "filosofia--introducao-e-pensamento-antigo",
         title: "Lógica",
         text: "Conceitos e proposições; argumentos; premissas e conclusão; validade e verdade; silogismos; contradição; falácias; análise de raciocínios e linguagem argumentativa.",
         level: 3,
@@ -7211,6 +7329,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "filosofia--etica",
+        prerequisite: "filosofia--introducao-e-pensamento-antigo",
         title: "Ética",
         text: "Virtude; felicidade; dever; liberdade; responsabilidade; autonomia; ética aristotélica e kantiana; utilitarismo; relativismo; dilemas morais; cuidado; alteridade; bioética e ética ambiental.",
         level: 2,
@@ -7271,6 +7390,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "filosofia--politica",
+        prerequisite: "filosofia--etica",
         title: "Política",
         text: "Justiça; poder; Estado; cidadania; democracia; autoridade; Maquiavel; contratualismo de Hobbes, Locke e Rousseau; liberalismo; Marx; direitos; igualdade; liberdade e formas de dominação.",
         level: 3,
@@ -7331,6 +7451,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "filosofia--filosofia-medieval-e-moderna",
+        prerequisite: "filosofia--introducao-e-pensamento-antigo",
         title: "Filosofia medieval e moderna",
         text: "Fé e razão; Agostinho; Tomás de Aquino; patrística e escolástica; humanismo; Renascimento; formação do pensamento moderno; Iluminismo; secularização.",
         level: 3,
@@ -7375,6 +7496,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "filosofia--filosofia-contemporanea",
+        prerequisite: "filosofia--filosofia-medieval-e-moderna",
         title: "Filosofia contemporânea",
         text: "Nietzsche; fenomenologia; existencialismo; materialismo; Escola de Frankfurt; Arendt; Foucault; linguagem; poder; técnica; sociedade de consumo; reconhecimento e condição humana.",
         level: 3,
@@ -7431,6 +7553,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "filosofia--estetica-e-pluralidade-de-tradicoes",
+        prerequisite: "filosofia--introducao-e-pensamento-antigo",
         title: "Estética e pluralidade de tradições",
         text: "Belo; gosto; arte e representação; experiência estética; indústria cultural; cultura e crítica; pensamento brasileiro, africano, afro-diaspórico e indígena; feminismos e decolonialidade nos programas que os incluem.",
         level: 2,
@@ -7537,6 +7660,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "sociologia--cultura-e-socializacao",
+        prerequisite: "sociologia--fundamentos-e-autores-classicos",
         title: "Cultura e socialização",
         text: "Cultura; valores; normas; instituições; socialização; identidade; alteridade; etnocentrismo; relativismo cultural; diversidade; religião; símbolos; patrimônio; culturas popular, erudita e de massa.",
         level: 1,
@@ -7601,6 +7725,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "sociologia--trabalho-e-economia",
+        prerequisite: "sociologia--fundamentos-e-autores-classicos",
         title: "Trabalho e economia",
         text: "Divisão do trabalho; capitalismo; exploração; alienação; mais-valia; fordismo e toyotismo; reestruturação produtiva; globalização; informalidade; desemprego; plataformas; uberização e relações de consumo.",
         level: 2,
@@ -7657,6 +7782,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "sociologia--estado-politica-e-cidadania",
+        prerequisite: "sociologia--fundamentos-e-autores-classicos",
         title: "Estado, política e cidadania",
         text: "Poder; dominação; legitimidade; Estado; democracia; representação; participação; partidos; ideologias; direitos civis, políticos e sociais; políticas públicas; cidadania; movimentos sociais e ação coletiva.",
         level: 2,
@@ -7717,6 +7843,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "sociologia--desigualdades",
+        prerequisite: "sociologia--trabalho-e-economia",
         title: "Desigualdades",
         text: "Classe; estratificação; mobilidade; pobreza; desigualdade de renda; raça; racismo; gênero; sexualidade; geração; interseccionalidade; colonialidade; discriminação; ações afirmativas e acesso a direitos.",
         level: 2,
@@ -7781,6 +7908,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "sociologia--sociedade-brasileira",
+        prerequisite: "sociologia--desigualdades",
         title: "Sociedade brasileira",
         text: "Formação social; escravidão e pós-abolição; relações raciais; povos indígenas; urbanização; campo; família; educação; violência; segurança; patrimonialismo; desigualdade regional; movimentos negros, feministas e indígenas.",
         level: 2,
@@ -7841,6 +7969,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "sociologia--comunicacao-tecnologia-e-ambiente",
+        prerequisite: "sociologia--cultura-e-socializacao",
         title: "Comunicação, tecnologia e ambiente",
         text: "Indústria cultural; mídia; redes sociais; desinformação; vigilância; dados; identidade digital; consumo; algoritmos; sociabilidade; ciência e tecnologia; conflitos ambientais; desenvolvimento e justiça socioambiental.",
         level: 2,
@@ -7951,6 +8080,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "arte--historia-da-arte",
+        prerequisite: "arte--linguagens-e-elementos",
         title: "História da arte",
         text: "Arte rupestre; Antiguidade; tradições medievais; Renascimento; Barroco; Neoclassicismo; Romantismo; Realismo; Impressionismo; Pós-impressionismo; vanguardas; arte moderna e contemporânea.",
         level: 2,
@@ -8007,6 +8137,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "arte--arte-brasileira-e-diversidade",
+        prerequisite: "arte--historia-da-arte",
         title: "Arte brasileira e diversidade",
         text: "Artes indígenas; africanas e afro-brasileiras; arte colonial; Barroco brasileiro; academismo; modernismo; Semana de 1922; antropofagia; concretismo e neoconcretismo; manifestações populares; arte urbana; produção contemporânea.",
         level: 2,
@@ -8063,6 +8194,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "arte--musica",
+        prerequisite: "arte--linguagens-e-elementos",
         title: "Música",
         text: "Som e silêncio; ritmo; melodia; harmonia; timbre; altura; duração; intensidade; gêneros; instrumentos; formas de registro; música brasileira; música popular e de concerto; indústria musical e transformações tecnológicas.",
         level: 2,
@@ -8127,6 +8259,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "arte--danca-e-teatro",
+        prerequisite: "arte--linguagens-e-elementos",
         title: "Dança e teatro",
         text: "Corpo; movimento; espaço; tempo; improvisação; coreografia; danças tradicionais, populares e contemporâneas; atuação; personagem; dramaturgia; encenação; cenografia; figurino; performance e circo.",
         level: 1,
@@ -8191,6 +8324,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "arte--audiovisual-e-arte-contemporanea",
+        prerequisite: "arte--linguagens-e-elementos",
         title: "Audiovisual e arte contemporânea",
         text: "Fotografia; enquadramento; montagem; cinema; publicidade; vídeo; instalação; intervenção; performance; arte conceitual; arte digital; interatividade; apropriação; intertextualidade.",
         level: 2,
@@ -8255,6 +8389,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "arte--patrimonio-e-critica",
+        prerequisite: "arte--historia-da-arte",
         title: "Patrimônio e crítica",
         text: "Patrimônio material e imaterial; memória; museus; curadoria; conservação; acessibilidade; arte e política; gênero e raça; mercado; autoria; direitos culturais; experiência estética e processos criativos.",
         level: 2,
@@ -8373,6 +8508,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "educacao-fisica--esportes-e-organizacao",
+        prerequisite: "educacao-fisica--cultura-corporal",
         title: "Esportes e organização",
         text: "Esportes de marca, precisão, invasão, rede/parede, campo/taco, combate e técnico-combinatórios; fundamentos; tática; regras; competição; cooperação; ética; fair play; Jogos Olímpicos e Paralímpicos.",
         level: 1,
@@ -8418,6 +8554,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "educacao-fisica--exercicio-e-saude",
+        prerequisite: "educacao-fisica--cultura-corporal",
         title: "Exercício e saúde",
         text: "Atividade física e exercício; sedentarismo; aptidão; força; resistência; velocidade; flexibilidade; coordenação; equilíbrio; efeitos cardiovasculares e musculares; alimentação; hidratação; prevenção de lesões.",
         level: 2,
@@ -8478,6 +8615,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "educacao-fisica--treinamento",
+        prerequisite: "educacao-fisica--exercicio-e-saude",
         title: "Treinamento",
         text: "Individualidade; adaptação; sobrecarga; progressão; especificidade; continuidade; reversibilidade; frequência; intensidade; duração; recuperação; avaliação e planejamento de práticas corporais.",
         level: 2,
@@ -8534,6 +8672,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "educacao-fisica--corpo-e-sociedade",
+        prerequisite: "educacao-fisica--cultura-corporal",
         title: "Corpo e sociedade",
         text: "Imagem corporal; padrões estéticos; gênero; raça; deficiência; inclusão; lazer; direito à cidade; mídia; consumo; mercantilização; violência; dopagem; tecnologias no esporte.",
         level: 2,
@@ -8598,6 +8737,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "educacao-fisica--diversidade-de-praticas",
+        prerequisite: "educacao-fisica--cultura-corporal",
         title: "Diversidade de práticas",
         text: "Capoeira; manifestações afro-brasileiras e indígenas; esportes adaptados; dança; ginástica laboral; práticas de conscientização corporal; atividades ao ar livre; segurança e respeito ambiental.",
         level: 1,
@@ -8844,6 +8984,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "temas-transversais-e-complementares--atualidades-e-interdisciplinaridade",
+        prerequisite: "temas-transversais-e-complementares--cidadania-e-formacao-humana",
         title: "Atualidades e interdisciplinaridade",
         text: "Geopolítica; mudanças climáticas; epidemias; transição energética; migrações; desigualdade; tecnologias; informação; segurança alimentar; cidades. Estudar causas, conceitos e consequências, articulando as disciplinas, em vez de decorar manchetes.",
         level: 3,
@@ -8893,6 +9034,7 @@ window.atlasDados.conteudos = [
       },
       {
         id: "temas-transversais-e-complementares--conteudos-dependentes-do-curso-ou-da-instituicao",
+        prerequisite: "temas-transversais-e-complementares--investigacao-e-letramento-cientifico",
         title: "Conteúdos dependentes do curso ou da instituição",
         text: "Provas de habilidades específicas podem exigir desenho, percepção musical, execução instrumental, canto, atuação ou outros conhecimentos próprios. Outras línguas estrangeiras também podem aparecer. Esses requisitos não são universais e devem ser conferidos no edital.",
         level: 3,

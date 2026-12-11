@@ -27,7 +27,7 @@
   };
   function isVisibleSubject(section) {
     const subjectId = section.exam ? section.id.split("--")[1] : section.id;
-    return !hiddenSubjects.has(subjectId) || (section.exam === "enem" && subjectId === "espanhol");
+    return section.exam === "uerj" || section.exam === "ufmg" || section.exam === "ufpr" || section.exam === "unb" || !hiddenSubjects.has(subjectId) || (section.exam === "enem" && subjectId === "espanhol");
   }
   const allSections = [...curriculum, ...Object.values(exams).flatMap((e) => e.subjects)];
   let selectedExam = "enem",
@@ -61,7 +61,7 @@
 
   // O planejamento usa tópicos. Planos antigos de matérias inteiras também são aceitos.
   const plannable = new Map();
-  for (const subject of curriculum.filter(isVisibleSubject)) {
+  for (const subject of allSections) {
     // Preserve whole-subject entries saved by the previous calendar.
     plannable.set(subject.id, { subject, title: subject.title });
     for (const topic of subject.topics)
@@ -105,7 +105,6 @@
   }
   let storageOK = true,
     toastTimer,
-    pendingRestore = null,
     lastSaved = null;
   function validTraining(entry) {
     return (
@@ -138,6 +137,7 @@
   function normalizeItem(v) {
     return {
       studied: v.studied,
+      ...(v.branchesOpened === true || v.studied ? {branchesOpened: true} : {}),
       stars: v.stars,
       pinned: v.pinned === true,
       pinnedAt: v.pinned === true ? v.pinnedAt || 0 : 0,
@@ -165,11 +165,11 @@
   } catch (e) {
     storageOK = false;
     notice(
-      "Não foi possível recuperar o salvamento local. Você pode usar o checklist nesta sessão e salvar um backup antes de fechar.",
+      "Não foi possível recuperar o salvamento local. Você pode usar o checklist nesta sessão.",
     );
   }
 
-  // Reúne o progresso e a agenda para salvamento local e backup.
+  // Reúne o progresso e a agenda para salvamento automático.
   function snapshot() {
     return {
       app: "atlas-checklist",
@@ -195,9 +195,9 @@
         new Date(lastSaved).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
     } catch (e) {
       storageOK = false;
-      $("save-status").textContent = "Sem salvamento local — salve um backup";
+      $("save-status").textContent = "Salvamento local indisponível";
       notice(
-        "Seu navegador não permitiu salvar as marcações. Use “Salvar backup” antes de fechar para não perder seu progresso.",
+        "Seu navegador não permitiu salvar as marcações. As mudanças podem ser perdidas ao fechar esta página.",
       );
     }
   }
@@ -355,7 +355,8 @@
     thead.append(head);
     const body = node("tbody");
     table.append(thead, body);
-    for (const [i, t] of s.topics.entries()) {
+    const rankedTopics = [...s.topics].sort((a, b) => b.count - a.count);
+    for (const [i, t] of rankedTopics.entries()) {
       const angle = (2 * Math.PI * t.count) / s.total,
         end = start + angle,
         color = palette[i % palette.length],
@@ -410,7 +411,7 @@
             ? "Contagens e classificação: De Questões. "
             : s.exam === "tjsp"
               ? "Classificação preliminar e não oficial. "
-              : "Classificação própria do levantamento anterior. "),
+              : exams[s.exam].classification || "Classificação própria do levantamento anterior. "),
       ),
     );
     const a = node("a", "", s.exam === "enem" ? "Fonte por disciplina" : "Acervo de provas");
@@ -686,7 +687,7 @@
           const paper = exams[s.exam].papers?.find((p) => p.edicao === question.edicao);
           const label = question.rotulo || question.edicao;
           const entry = node("li"),
-            link = node("a", "", label + " · questão " + String(question.questao).padStart(2, "0"));
+            link = node("a", "", label + " · " + (question.referencia || "questão " + String(question.questao).padStart(2, "0")));
           link.href = question.fonte || paper.prova;
           link.target = "_blank";
           link.rel = "noopener";
@@ -891,13 +892,16 @@
   $("subjects").addEventListener("click", (event) => {
     const button = event.target.closest("[data-training]");
     if (!button) return;
-    trainingTopicId = button.dataset.training;
+    openTraining(button.dataset.training);
+  });
+  function openTraining(id) {
+    trainingTopicId = id;
     $("training-topic").textContent = records.get(trainingTopicId).title;
     trainingForm.reset();
     $("training-error").hidden = true;
     renderTrainingHistory();
     trainingDialog.showModal();
-  });
+  }
   $("training-close").addEventListener("click", () => trainingDialog.close());
   trainingForm.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -1143,6 +1147,7 @@
     $("review-options").append(button);
   }
   function stats() {
+    if (currentPage === "exams") updateExamPicker();
     updateReviewCards();
     updateDashboard();
     contentStats();
@@ -1292,6 +1297,7 @@
         Number((tv.t.contents || []).some((c) => items[c.id].pinned && !items[c.id].studied));
       const ordered = [...sv.topics].sort(
         (a, b) =>
+          (currentPage === "exams" ? b.t.count - a.t.count : 0) ||
           (pending ? topicPriority(b) - topicPriority(a) : 0) || comparePins(a.t.id, b.t.id),
       );
       reorder(
@@ -1360,6 +1366,7 @@
   const dayFormat = new Intl.DateTimeFormat("pt-BR", { dateStyle: "full" });
   const monthFormat = new Intl.DateTimeFormat("pt-BR", { month: "long", year: "numeric" });
   const planButtons = [...document.querySelectorAll("[data-plan-topic]")];
+  let calendarPick = null;
   let selectedCalendarDay = dateKey(new Date());
   let planTarget = null;
   function monthOf(date) {
@@ -1373,7 +1380,7 @@
     if (!date) return;
     selectedCalendarDay = key;
     calendarMonth = monthOf(date);
-    history.replaceState(null, "", "#planejamento/" + key);
+    history.replaceState(null, "", "#planejamento/" + key + (calendarPick ? "/agendar/" + calendarPick : ""));
     renderCalendar();
   }
 
@@ -1427,6 +1434,13 @@
       day.setAttribute("aria-pressed", String(key === selectedCalendarDay));
       if (key === today) day.setAttribute("aria-current", "date");
       day.addEventListener("click", () => {
+        if (calendarPick) {
+          const id = calendarPick;
+          calendarPick = null;
+          if (!calendarPlans[key]?.includes(id)) toggleCalendarItem(id, key);
+          $("calendar-pick-topic").hidden = true;
+          toast(plannable.get(id).title + " agendado para " + dayFormat.format(calendarDate(key)));
+        }
         selectCalendarDay(key);
         grid.querySelector('[data-day="' + key + '"]').focus({ preventScroll: true });
       });
@@ -1671,8 +1685,8 @@
       seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
       return seed / 4294967296;
     }
-    const [paper, ink, main] = subjectCardArt[subject.id];
-    const [left, right, a, b] = plates[subject.id];
+    const [paper, ink, main] = subjectCardArt[subject.id] || ["#24374a", "#8ca7bf", "M32 6l23 26-23 26L9 32Z"];
+    const [left, right, a, b] = plates[subject.id] || ["M8 20q12-8 24 0 12-8 24 0v30q-12-8-24 0-12-8-24 0Z", "M10 48l16-24 14 8 14-18", subject.title[0], "✧"];
     const motifs = [main, left, right, a, b];
     const count = backdrop ? 44 : 5 + Math.floor(random() * 4);
     const points = [];
@@ -1854,13 +1868,15 @@
   function rankTopicIncidence(topicId) {
     const ranking = [];
     for (const [key, exam] of Object.entries(exams)) {
-      // O TJSP ocupa uma seção separada no guia de estudos.
-      if (key === "tjsp") continue;
       let count = 0;
       let total = 0;
       let primary = null;
       for (const subject of exam.subjects) {
-        const matches = subject.topics.filter((topic) => topic.guideTopics?.includes(topicId));
+        const matches = subject.topics.filter((topic) => {
+          const ids = topic.guideTopics?.length ? topic.guideTopics
+            : window.atlasDados.incidencias[subject.title]?.[topic.title];
+          return ids?.includes(topicId);
+        });
         if (!matches.length || !subject.total) continue;
         total += subject.total;
         for (const topic of matches) {
@@ -1868,13 +1884,27 @@
           if (!primary || topic.count > primary.topic.count) primary = { subject, topic };
         }
       }
-      const share = count > 0 && total > 0 ? count / total : null;
+      if (!count || !total) continue;
+      const share = count / total;
       ranking.push({ key, name: exam.name, count, total, primary, share });
     }
     return ranking.sort(
-      (a, b) => (b.share ?? -1) - (a.share ?? -1) || a.name.localeCompare(b.name, "pt-BR"),
+      (a, b) => b.share - a.share || a.name.localeCompare(b.name, "pt-BR"),
     );
   }
+
+  const rankingLimit = 10;
+  const rankingMore = $("ranking-more");
+  function toggleRanking(expanded) {
+    const rows = Array.from($("subject-topic-ranking").children);
+    for (const row of rows.slice(rankingLimit)) row.hidden = !expanded;
+    rankingMore.hidden = rows.length <= rankingLimit;
+    rankingMore.setAttribute("aria-expanded", String(expanded));
+    rankingMore.textContent = expanded ? "Ver menos" : "Ver mais (" + (rows.length - rankingLimit) + ")";
+  }
+  rankingMore.addEventListener("click", () => {
+    toggleRanking(rankingMore.getAttribute("aria-expanded") !== "true");
+  });
 
   function showSubjectTopic(subject, topic) {
     const entry = items[topic.id];
@@ -1907,21 +1937,13 @@
 
     const ranking = rankTopicIncidence(topic.id);
     const highlights = $("subject-topic-highlights");
-    highlights.textContent = ranking.filter(result => result.share !== null).slice(0, 3)
+    highlights.textContent = ranking.slice(0, 3)
       .map(result => result.name + " " + incidenceFormat.format(result.share)).join(" \u00b7 ");
     highlights.hidden = !highlights.textContent;
     const list = $("subject-topic-ranking");
     list.replaceChildren();
     for (const result of ranking) {
       const row = node("li");
-      if (result.share === null) {
-        row.append(
-          node("span", "", result.name),
-          node("small", "", "Sem registro de incidência"),
-        );
-        list.append(row);
-        continue;
-      }
       const link = node("a", "", result.name);
       const { subject: examSubject, topic: examTopic } = result.primary;
       link.href = "#vestibulares/" + result.key + "/" + examSubject.id + "/" + examTopic.id;
@@ -1930,8 +1952,10 @@
       row.append(link, percent, count);
       list.append(row);
     }
-    $("subject-topic-ranking-note").textContent =
-      "Estimativa por disciplina na base de cada prova. Uma categoria pode cobrir vários tópicos.";
+    toggleRanking(false);
+    $("subject-topic-ranking-note").textContent = !ranking.length
+      ? "Sem incidência registrada para este tema."
+      : "Estimativa por disciplina na base de cada prova. Uma categoria pode cobrir vários tópicos.";
     $("subject-topic-open").href = "#materias/" + subject.id + "/" + topic.id;
     subjectTopicDialog.showModal();
   }
@@ -1941,9 +1965,64 @@
   });
 
   // Troca a seção exibida conforme o endereço depois de #.
+  const examCards = [...document.querySelectorAll("[data-exam]")];
+  const examCategories = document.querySelectorAll(".exam-categories button");
+  const lastExamByCategory = new Map();
+
+  function updateExamPicker() {
+    const current = selectedExam === "unicamp2" ? "unicamp" : selectedExam;
+    const group = examCards.find(card => card.dataset.exam === current).dataset.group;
+    lastExamByCategory.set(group, selectedExam);
+    for (const tab of examCategories) {
+      tab.setAttribute("aria-pressed", String(tab.dataset.category === group));
+    }
+    for (const card of examCards) {
+      const active = card.dataset.exam === current;
+      card.hidden = card.dataset.group !== group;
+      card.setAttribute("aria-pressed", String(active));
+      if (card.hidden) continue;
+      const exam = exams[active ? selectedExam : card.dataset.exam];
+      const topics = exam.subjects.filter(isVisibleSubject).flatMap(subject => subject.topics);
+      const done = topics.filter(topic => items[topic.id]?.studied).length;
+      const percent = topics.length ? Math.round(100 * done / topics.length) : 0;
+      card.querySelector(".exam-size").textContent = exam.total.toLocaleString("pt-BR") + " questões";
+      const progress = card.querySelector(".exam-progress");
+      progress.style.setProperty("--done", percent + "%");
+      progress.textContent = percent + "%";
+      progress.setAttribute("aria-label", done + " de " + topics.length + " tópicos estudados");
+    }
+  }
+
+  for (const tab of examCategories) {
+    tab.addEventListener("click", () => {
+      const group = tab.dataset.category;
+      location.hash = "vestibulares/" + (lastExamByCategory.get(group) || group);
+    });
+  }
+
   function changePage() {
     const [page, chosen, guideTopics, examTopic] = location.hash.slice(1).split("/");
-    const subjectSpace = page === "visao-geral" ? overviewSubjects.get(chosen) : null;
+    calendarPick = page === "planejamento" && guideTopics === "agendar" && plannable.get(examTopic)?.topic ? examTopic : null;
+    $("calendar-pick-topic").hidden = !calendarPick;
+    if (calendarPick) $("calendar-pick-topic").textContent = "Escolha o dia para estudar " + plannable.get(calendarPick).title + ".";
+    const treePage = page === "arvore";
+    document.body.classList.toggle("skill-page", treePage);
+    $("skill-tree").hidden = !treePage;
+    closeSkillSearch();
+    previewPath.clear();
+    if (skillDialog.open) skillDialog.close();
+    if (treePage) {
+      document.body.classList.remove("atlas-overview-page", "atlas-subject-page", "plan-page");
+      currentPage = "tree";
+      $("sidebar-tree").setAttribute("aria-current","page");
+      $("sidebar-study").removeAttribute("aria-current");
+      $("sidebar-overview").removeAttribute("aria-current");
+      const scoped = treeExams.has(chosen);
+      drawSkills(scoped ? guideTopics : chosen, scoped ? chosen : "geral");
+      return;
+    }
+    $("sidebar-tree").removeAttribute("aria-current");
+    const subjectSpace = page === "visao-geral" ? curriculum.find(s => s.id === chosen) : null;
     currentSubjectSpace = subjectSpace;
     currentPage =
       page === "visao-geral"
@@ -2016,6 +2095,9 @@
     $("exam-section").hidden = !examView;
     if (examView) {
       const e = exams[selectedExam];
+      const isUnicamp = selectedExam === "unicamp" || selectedExam === "unicamp2";
+      $("unicamp-phase-picker").hidden = !isUnicamp;
+      if (isUnicamp) $("unicamp-phase").value = selectedExam;
       $("exam-heading").textContent =
         e.name + " · " + e.subjects.filter(isVisibleSubject).length + " disciplinas exibidas";
       $("exam-period").textContent =
@@ -2049,8 +2131,7 @@
         papers.append(entry);
       }
       $("exam-source").href = e.source;
-      for (const button of document.querySelectorAll("[data-exam]"))
-        button.setAttribute("aria-pressed", String(button.dataset.exam === selectedExam));
+
     }
     $("search").value = "";
     $("filter").value = "all";
@@ -2058,6 +2139,10 @@
     filter();
     if (calendarView || overviewView || subjectSpace || planTarget) {
       $("page-title").focus();
+    }
+    if (subjectSpace && guideTopics) {
+      const topic = subjectSpace.topics.find(t => t.id === guideTopics);
+      if (topic) showSubjectTopic(subjectSpace, topic);
     }
     if (examView && guideTopics) {
       const subject = activeSubjects().find((view) => view.s.id === guideTopics);
@@ -2089,6 +2174,7 @@
 
   // Atualiza a tela e salva após uma marcação do estudante.
   function changed(id) {
+    if (items[id].studied && records.get(id).kind === "topic") items[id].branchesOpened = true;
     const focused = document.activeElement;
     paint(id);
     stats();
@@ -2166,6 +2252,9 @@
   $("nav-exams").addEventListener("click", () => {
     location.hash = "vestibulares/" + selectedExam;
   });
+  $("unicamp-phase").addEventListener("change", (event) => {
+    location.hash = "vestibulares/" + event.target.value;
+  });
   $("exam-section").addEventListener("click", (e) => {
     const b = e.target.closest("[data-exam]");
     if (b) location.hash = "vestibulares/" + b.dataset.exam;
@@ -2181,115 +2270,6 @@
   );
   $("collapse").addEventListener("click", () => activeSubjects().forEach((s) => setOpen(s, false)));
 
-  // Exportação e restauração do progresso em arquivos de backup.
-  $("export").addEventListener("click", () => {
-    const data = snapshot(),
-      blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }),
-      url = URL.createObjectURL(blob),
-      a = document.createElement("a"),
-      date = new Date();
-    a.href = url;
-    a.download =
-      "meu-progresso-" +
-      date.getFullYear() +
-      "-" +
-      String(date.getMonth() + 1).padStart(2, "0") +
-      "-" +
-      String(date.getDate()).padStart(2, "0") +
-      ".json";
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 2000);
-    toast("Backup baixado. Guarde esse arquivo para restaurar suas marcações.");
-  });
-  $("import").addEventListener("click", () => {
-    $("backup-file").value = "";
-    $("backup-file").click();
-  });
-  $("backup-file").addEventListener("change", async () => {
-    const file = $("backup-file").files[0];
-    if (!file) return;
-    try {
-      if (file.size > 12_000_000)
-        throw new Error("O arquivo é muito grande para ser um backup deste checklist.");
-      const data = JSON.parse(await file.text());
-      if (
-        data.app !== "atlas-checklist" ||
-        data.schema !== 1 ||
-        !data.items ||
-        typeof data.items !== "object"
-      )
-        throw new Error("Este arquivo não é um backup válido do checklist.");
-      const accepted = Object.create(null);
-      for (const id of records.keys()) {
-        if (Object.prototype.hasOwnProperty.call(data.items, id)) {
-          if (!validItem(data.items[id]))
-            throw new Error("O backup contém uma marcação inválida. Nenhum dado foi alterado.");
-          accepted[id] = normalizeItem(data.items[id]);
-        }
-      }
-      const values = Object.values(accepted);
-      if (!values.length)
-        throw new Error("O backup não tem conteúdos reconhecidos neste checklist.");
-      pendingRestore = {
-        items: accepted,
-        calendarPlans: Object.hasOwn(data, "calendarPlans")
-          ? readCalendarPlans(data.calendarPlans)
-          : null,
-      };
-      pendingRestore.calendarDone = readCalendarPlans(
-        data.calendarDone,
-        pendingRestore.calendarPlans || {},
-      );
-      if (Object.hasOwn(data, "studyHistory")) {
-        pendingRestore.studyHistory = readCalendarPlans(data.studyHistory, null, studyEntries);
-      }
-      const checked = values.filter((v) => v.studied).length,
-        rated = values.filter((v) => v.stars > 0).length;
-      $("restore-summary").textContent =
-        "Backup com " +
-        values.length +
-        " registros reconhecidos: " +
-        checked +
-        " marcados como estudados e " +
-        rated +
-        " com estrelas. " +
-        (pendingRestore.calendarPlans
-          ? "O calendário deste backup também substituirá o calendário atual. "
-          : "") +
-        "Você quer restaurar este backup?";
-      $("restore-dialog").showModal();
-    } catch (e) {
-      notice(
-        e instanceof SyntaxError
-          ? "Não foi possível ler o arquivo. Escolha um backup .json criado por este checklist."
-          : e.message,
-        true,
-      );
-    }
-  });
-  $("cancel-restore").addEventListener("click", () => {
-    pendingRestore = null;
-    $("restore-dialog").close();
-  });
-  $("restore-dialog").addEventListener("cancel", () => (pendingRestore = null));
-  $("confirm-restore").addEventListener("click", () => {
-    if (!pendingRestore) return;
-    for (const [id, v] of Object.entries(pendingRestore.items)) items[id] = { ...items[id], ...v };
-    if (pendingRestore.calendarPlans) {
-      calendarPlans = pendingRestore.calendarPlans;
-      calendarDone = pendingRestore.calendarDone;
-    }
-    if (pendingRestore.studyHistory) studyHistory = pendingRestore.studyHistory;
-    refreshCalendar();
-    pendingRestore = null;
-    $("restore-dialog").close();
-    for (const id of records.keys()) paint(id);
-    stats();
-    save();
-    filter();
-    toast("Seu progresso foi restaurado.");
-  });
-  $("print").addEventListener("click", () => window.print());
   window.addEventListener("beforeprint", () => {
     for (const sv of activeSubjects())
       if (!sv.article.hidden)
@@ -2317,14 +2297,557 @@
       if (overviewDialog.open) renderOverview();
       stats();
       filter();
+      if (currentPage === "tree") drawSkills(subjectPicker.value, examPicker.value);
       $("save-status").textContent = "Progresso atualizado de outra aba";
     } catch {}
   });
   for (const id of records.keys()) paint(id);
   stats();
+  const subjectPicker = $("tree-subject");
+  const examPicker = $("tree-exam");
+  const treeExams = new Set(["enem", "fuvest", "unesp"]);
+  function treeCurriculum(exam) {
+    if (!treeExams.has(exam)) return curriculum;
+    return exams[exam].subjects.filter(isVisibleSubject).map(section => {
+      const code = section.id.split("--")[1];
+      const id = guideAliases[code] || code;
+      const representatives = new Map();
+      for (const topic of section.topics) {
+        const guide = topic.guideTopics?.[0];
+        if (guide && !representatives.has(guide)) representatives.set(guide, topic.id);
+      }
+      const topics = section.topics.map(topic => {
+        let parent = guideTopicsById.get(topic.guideTopics?.[0])?.prerequisite;
+        while (parent && !representatives.has(parent)) parent = guideTopicsById.get(parent)?.prerequisite;
+        let prerequisite = representatives.get(parent);
+        if (topic.id === "exam-enem--matematica--razao-proporcao-e-grandezas")
+          prerequisite = "exam-enem--matematica--numeros-e-operacoes";
+        return {...topic, prerequisite};
+      });
+      return {id, title: section.title, topics};
+    });
+  }
+  function chooseTree() {
+    location.hash = "arvore/" + (examPicker.value === "geral" ? "" : examPicker.value + "/") + subjectPicker.value;
+  }
+  subjectPicker.onchange = chooseTree;
+  examPicker.onchange = () => {
+    location.hash = examPicker.value === "geral" ? "arvore" : "arvore/" + examPicker.value + "/todas";
+  };
+  const skillField = $("tree-board").parentElement;
+  let drag = null;
+  let suppressTreeClick = false;
+  skillField.addEventListener("pointerdown", e => {
+    if (!e.isPrimary || e.button !== 0 || e.pointerType === "touch") return;
+    suppressTreeClick = false;
+    drag = {id: e.pointerId, x: e.clientX, y: e.clientY,
+      left: skillField.scrollLeft, top: skillField.scrollTop, moving: false};
+  });
+  window.addEventListener("pointermove", e => {
+    if (!drag || drag.id !== e.pointerId) return;
+    if (!(e.buttons & 1)) { finishDrag(e); return; }
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!drag.moving && Math.hypot(dx, dy) < 5) return;
+    if (!drag.moving) {
+      drag.moving = true;
+      skillField.setPointerCapture(e.pointerId);
+      skillField.classList.add("dragging");
+    }
+    skillField.scrollTo(drag.left - dx, drag.top - dy);
+  });
+  function finishDrag(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    suppressTreeClick = drag.moving;
+    drag = null;
+    skillField.classList.remove("dragging");
+    if (skillField.hasPointerCapture(e.pointerId)) skillField.releasePointerCapture(e.pointerId);
+  }
+  window.addEventListener("pointerup", finishDrag);
+  window.addEventListener("pointercancel", finishDrag);
+  skillField.addEventListener("lostpointercapture", finishDrag);
+  skillField.addEventListener("click", e => {
+    if (suppressTreeClick && e.detail > 0) {
+      e.stopImmediatePropagation();
+      e.preventDefault();
+    }
+    suppressTreeClick = false;
+  }, true);
+  const skillDialog = $("skill-options");
+  function editSkill(topic, subject, exam) {
+    $("skill-title").textContent = topic.title;
+    $("skill-schedule").href = "#planejamento/" + dateKey(new Date()) + "/agendar/" + topic.id;
+    const rating = ratingControl(topic.id, "skill-rating");
+    $("skill-mastery").replaceChildren(rating.outer);
+    function updateStars(stars) {
+      rating.radios.forEach((radio,i) => {
+        radio.checked = i + 1 === stars;
+        rating.labels[i].classList.toggle("on", i < stars);
+      });
+      rating.count.textContent = stars ? stars + "/5" : "Sem avaliação";
+    }
+    updateStars(items[topic.id].stars);
+    function setStars(stars) {
+      items[topic.id].stars = stars;
+      updateStars(stars);
+      const bubble = Array.from($("tree-board").querySelectorAll("[data-skill]"))
+        .find(el => el.dataset.skill === topic.id);
+      if (bubble) showSkillMastery(bubble, stars);
+      changed(topic.id);
+    }
+    rating.outer.onchange = e => setStars(Number(e.target.value));
+    rating.clear.onclick = () => setStars(0);
+    const entryForm = $("skill-entry"), toggle = $("skill-training");
+    function showEntry(open) {
+      entryForm.hidden = !open;
+      toggle.setAttribute("aria-expanded", String(open));
+    }
+    function showScore() {
+      const last = items[topic.id].training?.at(-1);
+      $("skill-score").textContent = last ? trainingScore(last) : "";
+    }
+    showScore();
+    entryForm.reset();
+    showEntry(false);
+    toggle.onclick = () => {
+      showEntry(entryForm.hidden);
+      if (!entryForm.hidden) entryForm.elements.attempted.focus();
+    };
+    entryForm.elements.correct.setCustomValidity("");
+    entryForm.oninput = () => entryForm.elements.correct.setCustomValidity("");
+    entryForm.onsubmit = e => {
+      e.preventDefault();
+      const entry = {attempted:entryForm.elements.attempted.valueAsNumber, correct:entryForm.elements.correct.valueAsNumber, date:new Date().toISOString()};
+      if (!validTraining(entry)) {
+        entryForm.elements.correct.setCustomValidity("Os acertos devem caber no total de questões feitas.");
+        entryForm.reportValidity();
+        return;
+      }
+      (items[topic.id].training ??= []).push(entry);
+      changed(topic.id);
+      showScore();
+      entryForm.reset();
+      showEntry(false);
+      toggle.focus();
+    };
+    const links = $("skill-links");
+    links.replaceChildren();
+    const guides = exam === "geral" ? [topic.id] : topic.guideTopics || [];
+    for (const id of new Set(guides)) {
+      const guide = guideTopicsById.get(id);
+      if (!guide) continue;
+      const link = node("a", "skill-guide");
+      link.append(node("span", "", "Ver conteúdos"), node("strong", "", guide.title));
+      link.href = "#visao-geral/" + id.split("--")[0] + "/" + id;
+      link.onclick = () => skillDialog.close();
+      links.append(link);
+    }
+    if (!skillDialog.open) skillDialog.show();
+  }
+  const previewPath = new Set();
+  const searchPanel = $("skill-search"), query = $("skill-query"), hits = $("skill-hits");
+  const tools = $("tree-tools"), findButton = $("skill-find");
+  new ResizeObserver(() => {
+    tools.style.bottom = skillDialog.open ? skillDialog.offsetHeight + 28 + "px" : "";
+  }).observe(skillDialog);
+
+  function closeSkillSearch() {
+    searchPanel.hidden = true;
+    findButton.setAttribute("aria-expanded", "false");
+  }
+  function moveToSkill(target) {
+    if (!target) return;
+    const box = target.getBoundingClientRect(), view = skillField.getBoundingClientRect();
+    skillField.scrollBy({
+      left: box.left + box.width / 2 - view.left - view.width / 2,
+      top: box.top + box.height / 2 - view.top - view.height / 2,
+      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+    });
+  }
+  function recenterTree() {
+    closeSkillSearch();
+    moveToSkill($("tree-board").querySelector(subjectPicker.value === "todas" ? ".tree-hub" : ".skill-origin"));
+  }
+  $("skill-center").onclick = recenterTree;
+  skillField.addEventListener("dblclick", event => {
+    if (!event.target.closest(".skill-node")) recenterTree();
+  });
+
+  function locateSkill(subject, topic) {
+    closeSkillSearch();
+    skillDialog.close();
+    const id = topic?.id || subject.id;
+    const overview = subjectPicker.value === "todas";
+    const key = overview ? "todas" : subject.id;
+    const exam = examPicker.value;
+    if (key !== subjectPicker.value) {
+      history.pushState(null, "", "#arvore/" + (exam === "geral" ? "" : exam + "/") + key);
+    }
+    // Exibe somente o caminho necessário, sem alterar o progresso salvo.
+    previewPath.clear();
+    for (let step = topic; step && !previewPath.has(step.id);) {
+      previewPath.add(step.id);
+      step = subject.topics.find(t => t.id === step.prerequisite);
+    }
+    const left = skillField.scrollLeft, top = skillField.scrollTop;
+    drawSkills(key, exam);
+    skillField.scrollTo(left, top);
+    const target = Array.from($("tree-board").querySelectorAll("[data-skill]")).find(el => el.dataset.skill === id);
+    if (!target) return;
+    target.tabIndex = -1;
+    target.focus({preventScroll:true});
+    moveToSkill(target);
+    target.classList.add("skill-found");
+    setTimeout(() => target.classList.remove("skill-found"), 3200);
+  }
+  function searchSkills() {
+    hits.replaceChildren();
+    const words = normal(query.value.trim()).split(/\s+/);
+    const results = [];
+    for (const subject of treeCurriculum(examPicker.value)) {
+      for (const topic of [null, ...subject.topics]) {
+        const title = topic?.title || subject.title;
+        const label = normal(title + " " + subject.title);
+        if (!words.every(word => label.includes(word))) continue;
+        const hit = node("button", "skill-hit");
+        hit.type = "button";
+        hit.append(node("strong", "", title), node("small", "", topic ? subject.title : "Matéria"));
+        hit.onclick = () => locateSkill(subject, topic);
+        results.push({hit, priority: normal(title).startsWith(words[0]) ? 0 : 1});
+      }
+    }
+    results.sort((a,b) => a.priority - b.priority);
+    hits.append(...results.map(result => result.hit));
+    if (!results.length) hits.append(node("p", "", "Nenhum resultado neste guia."));
+    hits.scrollTop = 0;
+  }
+  findButton.onclick = () => {
+    if (!searchPanel.hidden) return closeSkillSearch();
+    skillDialog.close();
+    searchPanel.hidden = false;
+    findButton.setAttribute("aria-expanded", "true");
+    query.value = "";
+    searchSkills();
+    query.focus();
+  };
+  query.oninput = searchSkills;
+  tools.addEventListener("keydown", event => {
+    if (searchPanel.hidden) return;
+    if (event.key === "Escape") {
+      event.preventDefault();
+      closeSkillSearch();
+      findButton.focus();
+    } else if (event.key === "Enter" && event.target === query) {
+      hits.querySelector("button")?.click();
+    } else if (["ArrowDown","ArrowUp"].includes(event.key)) {
+      event.preventDefault();
+      const next = event.key === "ArrowDown" ?
+        (event.target === query ? hits.querySelector("button") : event.target.nextElementSibling)
+        : event.target.previousElementSibling || query;
+      next?.focus();
+    }
+  });
+  document.addEventListener("pointerdown", event => {
+    if (!searchPanel.hidden && !tools.contains(event.target)) closeSkillSearch();
+  });
+
+  function layoutTree(subject) {
+    const topics = subject.topics;
+    const root = {id: subject.id, title: subject.title};
+    const rootKey = KEY + "-arvore-" + subject.id;
+    let active = topics.some(t => items[t.id].studied || items[t.id].branchesOpened) || openedTrees.has(rootKey);
+    try { active ||= localStorage.getItem(rootKey) === "1"; } catch {}
+    const byId = new Map(topics.map(t => [t.id, t]));
+    const studiedPaths = new Set();
+    for (const topic of topics.filter(t => items[t.id].studied || items[t.id].branchesOpened)) {
+      let step = topic;
+      while (step && !studiedPaths.has(step.id)) {
+        studiedPaths.add(step.id);
+        step = byId.get(step.prerequisite);
+      }
+    }
+    const placements = [];
+    let leaves = 0, height = 0;
+    function place(topic, depth, preview = false) {
+      const isRoot = topic === root;
+      const done = isRoot ? active : items[topic.id].studied;
+      const children = topics.filter(t => (t.prerequisite || subject.id) === topic.id);
+      const visible = done || items[topic.id]?.branchesOpened || studiedPaths.has(topic.id) ? children : children.filter(t => studiedPaths.has(t.id));
+      const branches = children.filter(t => visible.includes(t) || previewPath.has(t.id))
+        .map(t => place(t, depth + 1, !visible.includes(t)));
+      const column = branches.length ? (branches[0].column + branches.at(-1).column)/2 : leaves++;
+      const point = {topic, depth, column, branches, isRoot, done, preview};
+      placements.push(point);
+      height = Math.max(height, depth);
+      return point;
+    }
+    place(root, 0);
+    return {subject, topics, rootKey, active, placements, leaves, height};
+  }
+  function showSkillMastery(bubble, stars) {
+    bubble.dataset.mastery = stars;
+    const state = bubble.querySelector(".skill-action small");
+    if (bubble.classList.contains("skill-done")) {
+      state.textContent = stars ? "✓ Estudado · ★ " + stars + "/5" : "✓ Estudado";
+    }
+  }
+
+  function celebrateTree(subject) {
+    const board = $("tree-board");
+    const notice = node("div", "tree-celebration", "✦ " + subject.title + " · 100% estudado");
+    notice.setAttribute("role", "status");
+    $("skill-tree").querySelector(".tree-celebration")?.remove();
+    $("skill-tree").append(notice);
+    setTimeout(() => notice.remove(), 3300);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    for (const el of board.querySelectorAll("[data-branch]")) {
+      if (el.dataset.branch !== subject.id) continue;
+      const delay = Number(el.dataset.depth) * 150;
+      if (el.matches(".skill-current")) {
+        el.animate([{strokeDashoffset:"12",strokeWidth:6},{strokeDashoffset:"-100",strokeWidth:4}],
+          {duration:620,delay});
+      } else if (el.matches(".skill-node")) {
+        el.animate([{boxShadow:"0 0 0 transparent"},{boxShadow:"0 0 35px 8px #ffcc62bc"},{boxShadow:"0 0 0 transparent"}],
+          {duration:850,delay});
+      }
+    }
+    for (let i=0; i<24; i++) {
+      const spark = node("i", "tree-spark");
+      notice.append(spark);
+      const angle = i * Math.PI / 12;
+      spark.animate([{transform:"translate(0,0)",opacity:1},
+        {transform:"translate("+Math.cos(angle)*165+"px,"+Math.sin(angle)*95+"px)",opacity:0}],
+        {duration:1100,delay:(i%4)*80,fill:"both",easing:"ease-out"});
+    }
+  }
+
+  let treeZoom = null;
+  function drawSkills(key, exam = "geral", anchorId) {
+    const subjects = treeCurriculum(exam);
+    const subject = subjects.find(s => s.id === key) || subjects[0];
+    const overview = exam !== "geral" && key === "todas";
+    if (!overview && key && subject.id !== key) history.replaceState(null, "", "#arvore/" + (exam === "geral" ? "" : exam + "/") + subject.id);
+    examPicker.value = exam;
+    examPicker.title = exam === "geral" ? "Catálogo completo" : exams[exam].period + ". " + exams[exam].note;
+    subjectPicker.replaceChildren(...subjects.map(s => new Option(s.title, s.id)));
+
+    if (exam !== "geral") subjectPicker.prepend(new Option("Visão geral · Todas as matérias", "todas"));
+    subjectPicker.value = overview ? "todas" : subject.id;
+    $("tree-zoom").hidden = false;
+    const art = $("tree-art");
+    if (art.dataset.subject !== (overview ? "todas" : subject.id)) {
+      art.replaceChildren();
+      if (!overview) illustrateSubject(art, subject, true);
+      art.dataset.subject = overview ? "todas" : subject.id;
+    }
+    const board = $("tree-board");
+    const anchorSelector = anchorId && '[data-skill="' + anchorId + '"]';
+    const before = anchorSelector && board.querySelector(anchorSelector)?.getBoundingClientRect();
+    board.classList.remove("tracing");
+    board.replaceChildren();
+    const maps = (overview ? subjects : [subject]).map(layoutTree);
+    if (overview) maps.sort((a,b) => priority(a.subject.id) - priority(b.subject.id));
+    function priority(id) { return id === "matematica" ? 0 : id === "fisica" ? 1 : 2; }
+    const zoom = treeZoom ?? (overview ? 0.6 : 1);
+    zoomPicker.value = String(Math.round(zoom * 100));
+    const sector = 2*Math.PI / maps.length;
+    let extent = 0;
+    for (const [index,map] of maps.entries()) {
+      for (const point of map.placements) {
+        if (overview) {
+          const fraction = (point.column + .5)/map.leaves - .5;
+          const angle = -Math.PI/2 - index*sector + (point.depth ? fraction*sector*.88 : 0);
+          const radius = point.depth ? 470 + Math.max(0, map.leaves - 1)*230/sector + point.depth*210 : 470;
+          point.x = Math.cos(angle)*radius;
+          point.y = Math.sin(angle)*radius;
+          extent = Math.max(extent, Math.abs(point.x)+130,Math.abs(point.y)+130);
+        } else {
+          point.x = point.column*244+122;
+          point.y = (map.height+1)*132+52-point.depth*132;
+        }
+      }
+    }
+    const width = (overview ? extent*2 : maps[0].leaves*244)*zoom;
+    const size = (overview ? extent*2 : (maps[0].height+1)*132+140)*zoom;
+    board.style.width = width+"px"; board.style.height = size+"px";
+    const lines = document.createElementNS("http://www.w3.org/2000/svg","svg");
+    lines.setAttribute("width",width); lines.setAttribute("height",size);
+    lines.setAttribute("aria-hidden","true"); board.append(lines);
+    const x = p => (p.x + extent)*zoom, y = p => (p.y + extent)*zoom;
+    if (overview) {
+      const hub = node("strong","tree-hub",exams[exam].name);
+      hub.style.left = width/2+"px"; hub.style.top = size/2+"px";board.append(hub);
+    }
+    // Sobrepõe as rotas concluídas para que um ramo comum não apague o dourado.
+    const gold = document.createElementNS(lines.namespaceURI, "g");
+    const parents = new Map();
+    function connect(path, completed, destination, branch, depth, parent) {
+      path.dataset.to = destination;
+      path.dataset.branch = branch;
+      path.dataset.depth = depth;
+      if (parent) parents.set(destination, parent);
+      if (!completed) {
+        lines.append(path);
+        return;
+      }
+      const fresh = destination === anchorId;
+      path.classList.add("skill-gold");
+      gold.append(path);
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const pulse = path.cloneNode(false);
+      pulse.setAttribute("class", "skill-current");
+      pulse.setAttribute("pathLength", "100");
+      if (fresh) pulse.classList.add("skill-surge");
+      gold.append(pulse);
+    }
+    for (const {subject,placements,rootKey,active} of maps) {
+    if (overview) {
+      const root = placements.at(-1);
+      const spoke = document.createElementNS(lines.namespaceURI,"path");
+      spoke.setAttribute("d", "M "+width/2+" "+size/2+" L "+x(root)+" "+y(root));
+      connect(spoke, active, root.topic.id, subject.id, 0);
+    }
+    for (const p of placements) {
+      for (const child of p.branches) {
+        const line = document.createElementNS(lines.namespaceURI,"path");
+        const mid = (y(p)+y(child))/2;
+        line.setAttribute("d", overview ? "M "+x(p)+" "+y(p)+" L "+x(child)+" "+y(child) : "M "+x(p)+" "+y(p)+" V "+mid+" H "+x(child)+" V "+y(child));
+        connect(line, p.done && child.done, child.topic.id, subject.id, child.depth, p.topic.id);
+      }
+      const button = document.createElement("button");
+      const bubble = node("div", "");
+      button.className = "skill-action";
+      bubble.className = "skill-node" + (p.isRoot ? " skill-origin" : "") + (p.done ? " skill-done" : "");
+      bubble.style.left = x(p)+"px"; bubble.style.top = y(p)+"px";
+      bubble.style.transform = "translate(-50%, -50%) scale("+zoom+")";
+      bubble.dataset.skill = p.topic.id;
+      if (p.done && anchorId === p.topic.id) bubble.classList.add("skill-arrival");
+      const title = document.createElement("strong"), state = document.createElement("small");
+      title.textContent = p.topic.title;
+      state.textContent = p.isRoot ? (active ? "◆ Matéria desbloqueada" : "◇ Desbloquear matéria") : (p.done ? "✓ Estudado" : "◇ Marcar como estudado");
+      button.append(title,state);
+      bubble.dataset.branch = subject.id;
+      bubble.dataset.depth = p.depth;
+      if (p.isRoot) {
+        const total = subject.topics.length;
+        const done = subject.topics.filter(t => items[t.id].studied).length;
+        const percent = total ? Math.round(done * 100 / total) : 0;
+        const track = node("span", "branch-track");
+        const fill = node("span");
+        fill.style.width = percent + "%";
+        const changedTopic = subject.topics.find(t => t.id === anchorId);
+        if (changedTopic && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          const previous = done + (items[anchorId].studied ? -1 : 1);
+          fill.animate([{width:previous * 100 / total + "%"}, {width:fill.style.width}],
+            {duration:600, easing:"ease-out"});
+        }
+        track.append(fill);
+        state.textContent = (active ? done + " de " + total + " estudados" : "Desbloquear matéria") + " · " + percent + "%";
+        button.append(track);
+      }
+      button.disabled = p.preview || (p.isRoot && p.done);
+      if (p.preview) {
+        bubble.classList.add("skill-preview");
+        state.textContent = "Prévia · Ainda bloqueado";
+      }
+      if (!p.isRoot) button.setAttribute("aria-pressed", String(p.done));
+      button.onclick = () => {
+        if (p.isRoot) {
+          openedTrees.add(rootKey);
+          try { localStorage.setItem(rootKey,"1"); } catch {}
+        } else {
+          items[p.topic.id].studied = !p.done;
+          recordStudy(p.topic.id,dateKey(new Date()),!p.done);
+          changed(p.topic.id);
+        }
+        drawSkills(overview ? "todas" : subject.id, exam, p.topic.id);
+        if (!p.isRoot && !p.done && subject.topics.every(t => items[t.id].studied)) {
+          celebrateTree(subject);
+        }
+
+      };
+      bubble.append(button);
+      if (!p.isRoot) showSkillMastery(bubble, items[p.topic.id].stars);
+      function tracePath() {
+        const chain = new Set();
+        for (let id = p.topic.id; id && !chain.has(id); id = parents.get(id)) chain.add(id);
+        for (const el of board.querySelectorAll("[data-to], [data-skill]")) {
+          el.classList.toggle("on-route", chain.has(el.dataset.to || el.dataset.skill));
+        }
+        board.classList.add("tracing");
+      }
+      const stopTrace = () => board.classList.remove("tracing");
+      bubble.onpointerenter = event => {
+        if (event.pointerType === "mouse" && !event.buttons) tracePath();
+      };
+      bubble.onpointerleave = stopTrace;
+      bubble.addEventListener("focusin", () => { if (bubble.querySelector(":focus-visible")) tracePath(); });
+      bubble.addEventListener("focusout", stopTrace);
+      if (!p.isRoot && !p.preview) {
+        const openDetails = () => editSkill(p.topic, subject, exam);
+        bubble.addEventListener("contextmenu", event => {
+          event.preventDefault();
+          openDetails();
+        });
+        const more = bookButton("Detalhes de " + p.topic.title, openDetails);
+        more.className = "skill-more";
+        more.setAttribute("aria-controls", "skill-options");
+        bubble.append(more);
+      }
+      board.append(bubble);
+    }
+    }
+    lines.append(gold);
+    const viewport = board.parentElement;
+    if (anchorSelector) {
+      const anchor = board.querySelector(anchorSelector);
+      if (before && anchor) {
+        const after = anchor.getBoundingClientRect();
+        viewport.scrollBy(after.left - before.left, after.top - before.top);
+        anchor.querySelector("button")?.focus({preventScroll:true});
+      }
+      return;
+    }
+    if (overview) {
+      viewport.scrollLeft = parseFloat(getComputedStyle(board).borderLeftWidth) + width/2 - viewport.clientWidth/2;
+      viewport.scrollTop = parseFloat(getComputedStyle(board).borderTopWidth) + size/2 - viewport.clientHeight/2;
+      return;
+    }
+    viewport.scrollTop = viewport.scrollHeight - viewport.clientHeight - parseFloat(getComputedStyle(board).borderBottomWidth);
+    viewport.scrollLeft = parseFloat(getComputedStyle(board).borderLeftWidth) + x(maps[0].placements.at(-1)) - viewport.clientWidth/2;
+  }
+  const zoomPicker = $("tree-zoom");
+  for (let percent = 20; percent <= 100; percent += 5)
+    zoomPicker.add(new Option(percent + "%", String(percent)));
+
+  function zoomTree(percent, clientX, clientY) {
+    const next = Math.max(20, Math.min(100, percent)) / 100;
+    const currentZoom = treeZoom ?? (subjectPicker.value === "todas" ? 0.6 : 1);
+    if (next === currentZoom) return;
+    const reference = () => $("tree-board").querySelector(".skill-origin").getBoundingClientRect();
+    const previous = reference();
+    const scale = next / currentZoom;
+    const offsetX = (clientX - previous.left - previous.width / 2) * scale;
+    const offsetY = (clientY - previous.top - previous.height / 2) * scale;
+    treeZoom = next;
+    zoomPicker.value = String(Math.round(next * 100));
+    drawSkills(subjectPicker.value, examPicker.value);
+    const current = reference();
+    skillField.scrollBy(current.left + current.width / 2 + offsetX - clientX,
+      current.top + current.height / 2 + offsetY - clientY);
+  }
+  zoomPicker.onchange = () => {
+    const rect = skillField.getBoundingClientRect();
+    zoomTree(Number(zoomPicker.value), rect.left + rect.width / 2, rect.top + rect.height / 2);
+  };
+  skillField.addEventListener("wheel", event => {
+    if (zoomPicker.hidden || !event.deltaY) return;
+    event.preventDefault();
+    zoomTree(Number(zoomPicker.value) - 5 * Math.sign(event.deltaY), event.clientX, event.clientY);
+  }, {passive: false});
+  const openedTrees = new Set();
   changePage();
   if (lastSaved) $("save-status").textContent = "Progresso recuperado deste navegador";
-  if (!storageOK) $("save-status").textContent = "Salve um backup antes de fechar";
+  if (!storageOK) $("save-status").textContent = "Salvamento local indisponível";
   accountSync?.start(KEY, guestKey, snapshot, data => {
     const value = JSON.stringify(data);
     localStorage.setItem(KEY, value);

@@ -46,7 +46,7 @@
       if (value === null) continue;
       const [name, id, field] = JSON.parse(key);
       if (name === "items" && Object.hasOwn(data.items, id) &&
-          ["studied","stars","pinned","pinnedAt","notes","training"].includes(field)) {
+          ["studied","branchesOpened","stars","pinned","pinnedAt","notes","training"].includes(field)) {
         data.items[id][field] = value;
       } else if (calendars.includes(name)) {
         (data[name][id] ||= []).push(field);

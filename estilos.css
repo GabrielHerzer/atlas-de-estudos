@@ -4034,3 +4034,8 @@ body.skill-page > header.hero, body.skill-page > main.wrap {display:none!importa
   .tree-celebration { animation:tree-finish 3.3s ease both }
   @keyframes tree-finish { 0%,100% { opacity:0 } 12%,85% { opacity:1 } }
 }
+
+@media (max-width: 540px) {
+  .skill-toolbar { flex-direction: column; width: min(265px, calc(100% - 74px)); }
+  #tree-exam, #tree-subject { width: 100%; padding: 8px 12px; font-size: .9rem; }
+}

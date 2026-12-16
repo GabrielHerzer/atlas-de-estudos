@@ -1865,6 +1865,11 @@
     return rating;
   }
 
+  function guideIds(subject, topic) {
+    return topic.guideTopics?.length ? topic.guideTopics
+      : window.atlasDados.incidencias[subject.title]?.[topic.title] || [];
+  }
+
   function rankTopicIncidence(topicId) {
     const ranking = [];
     for (const [key, exam] of Object.entries(exams)) {
@@ -1872,11 +1877,7 @@
       let total = 0;
       let primary = null;
       for (const subject of exam.subjects) {
-        const matches = subject.topics.filter((topic) => {
-          const ids = topic.guideTopics?.length ? topic.guideTopics
-            : window.atlasDados.incidencias[subject.title]?.[topic.title];
-          return ids?.includes(topicId);
-        });
+        const matches = subject.topics.filter(topic => guideIds(subject, topic).includes(topicId));
         if (!matches.length || !subject.total) continue;
         total += subject.total;
         for (const topic of matches) {
@@ -2305,7 +2306,23 @@
   stats();
   const subjectPicker = $("tree-subject");
   const examPicker = $("tree-exam");
-  const treeExams = new Set(["enem", "fuvest", "unesp"]);
+  // O catálogo e a árvore compartilham categorias, provas e fases.
+  const treeExams = new Set();
+  for (const category of examCategories) {
+    const group = document.createElement("optgroup");
+    group.label = category.textContent.trim();
+    for (const card of examCards.filter(c => c.dataset.group === category.dataset.category)) {
+      const key = card.dataset.exam;
+      const options = key === "unicamp" ? $("unicamp-phase").options
+        : [new Option(card.querySelector("strong").textContent, key)];
+      for (const option of options) {
+        treeExams.add(option.value);
+        group.append(new Option(key === "unicamp" ? "Unicamp · " +
+          (option.value === "unicamp" ? "1ª fase" : "2ª fase") : option.text, option.value));
+      }
+    }
+    examPicker.append(group);
+  }
   function treeCurriculum(exam) {
     if (!treeExams.has(exam)) return curriculum;
     return exams[exam].subjects.filter(isVisibleSubject).map(section => {
@@ -2313,16 +2330,17 @@
       const id = guideAliases[code] || code;
       const representatives = new Map();
       for (const topic of section.topics) {
-        const guide = topic.guideTopics?.[0];
+        const guide = guideIds(section, topic)[0];
         if (guide && !representatives.has(guide)) representatives.set(guide, topic.id);
       }
       const topics = section.topics.map(topic => {
-        let parent = guideTopicsById.get(topic.guideTopics?.[0])?.prerequisite;
+        const guideTopics = guideIds(section, topic);
+        let parent = guideTopicsById.get(guideTopics[0])?.prerequisite;
         while (parent && !representatives.has(parent)) parent = guideTopicsById.get(parent)?.prerequisite;
         let prerequisite = representatives.get(parent);
         if (topic.id === "exam-enem--matematica--razao-proporcao-e-grandezas")
           prerequisite = "exam-enem--matematica--numeros-e-operacoes";
-        return {...topic, prerequisite};
+        return {...topic, guideTopics, prerequisite};
       });
       return {id, title: section.title, topics};
     });
@@ -2438,6 +2456,12 @@
       const link = node("a", "skill-guide");
       link.append(node("span", "", "Ver conteúdos"), node("strong", "", guide.title));
       link.href = "#visao-geral/" + id.split("--")[0] + "/" + id;
+      link.onclick = () => skillDialog.close();
+      links.append(link);
+    }
+    if (exam !== "geral") {
+      const link = node("a", "skill-guide", "Ver questões desta prova");
+      link.href = "#vestibulares/" + exam + "/" + topic.id.split("--").slice(0, 2).join("--") + "/" + topic.id;
       link.onclick = () => skillDialog.close();
       links.append(link);
     }
@@ -2627,7 +2651,7 @@
     const overview = exam !== "geral" && key === "todas";
     if (!overview && key && subject.id !== key) history.replaceState(null, "", "#arvore/" + (exam === "geral" ? "" : exam + "/") + subject.id);
     examPicker.value = exam;
-    examPicker.title = exam === "geral" ? "Catálogo completo" : exams[exam].period + ". " + exams[exam].note;
+    examPicker.title = exam === "geral" ? "Catálogo completo" : [exams[exam].period, exams[exam].note || exams[exam].classification].filter(Boolean).join(". ");
     subjectPicker.replaceChildren(...subjects.map(s => new Option(s.title, s.id)));
 
     if (exam !== "geral") subjectPicker.prepend(new Option("Visão geral · Todas as matérias", "todas"));
